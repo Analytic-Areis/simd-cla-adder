@@ -1,0 +1,102 @@
+10/262 chunks, 4.4 min
+20/262 chunks, 9.0 min
+30/262 chunks, 13.5 min
+40/262 chunks, 17.9 min
+50/262 chunks, 22.7 min
+60/262 chunks, 27.3 min
+70/262 chunks, 31.9 min
+80/262 chunks, 36.3 min
+90/262 chunks, 41.0 min
+100/262 chunks, 45.6 min
+110/262 chunks, 49.6 min
+120/262 chunks, 53.9 min
+130/262 chunks, 58.6 min
+140/262 chunks, 63.2 min
+150/262 chunks, 67.6 min
+160/262 chunks, 72.0 min
+170/262 chunks, 76.6 min
+180/262 chunks, 80.6 min
+190/262 chunks, 84.9 min
+200/262 chunks, 89.3 min
+210/262 chunks, 93.7 min
+220/262 chunks, 97.9 min
+230/262 chunks, 101.6 min
+240/262 chunks, 105.3 min
+250/262 chunks, 108.9 min
+260/262 chunks, 112.3 min
+refining 363 pairs
+261632 transitions, 813546 output edges, 134 min
+Euler tour, worst per output:
+  s0  sch LH   340.29 ps  0+14+0 -> 5+12+0
+  s0  sch HL   292.46 ps  8+13+1 -> 8+8+0
+  s0  lay LH   337.60 ps  0+4+1 -> 6+9+0
+  s0  lay HL   309.33 ps  14+1+1 -> 2+14+0
+  s1  sch LH   376.40 ps  6+12+0 -> 11+6+1
+  s1  sch HL   358.50 ps  3+3+1 -> 12+12+1
+  s1  lay LH   429.46 ps  6+14+0 -> 3+10+1
+  s1  lay HL   402.88 ps  1+11+1 -> 2+14+1
+  s2  sch LH   554.01 ps  15+7+0 -> 1+5+1
+  s2  sch HL   589.96 ps  1+9+0 -> 11+13+0
+  s2  lay LH   635.77 ps  11+7+1 -> 13+1+1
+  s2  lay HL   655.23 ps  0+4+1 -> 15+9+0
+  s3  sch LH   615.80 ps  1+9+0 -> 11+13+0
+  s3  sch HL   596.36 ps  3+14+0 -> 5+1+1
+  s3  lay LH   704.19 ps  0+4+0 -> 15+9+0
+  s3  lay HL   677.66 ps  3+14+0 -> 5+1+1
+  c4  sch LH   442.69 ps  4+7+0 -> 12+6+0
+  c4  sch HL   436.16 ps  15+14+1 -> 7+6+1
+  c4  lay LH   496.28 ps  4+7+0 -> 12+6+0
+  c4  lay HL   496.75 ps  15+11+1 -> 7+7+1
+After re-running the slowest pairs from other starting states:
+  s0  sch LH   340.29 ps  0+14+0 -> 5+12+0
+  s0  sch HL   292.46 ps  8+13+1 -> 8+8+0
+  s0  lay LH   337.60 ps  0+4+1 -> 6+9+0
+  s0  lay HL   309.33 ps  14+1+1 -> 2+14+0
+  s1  sch LH   376.40 ps  6+12+0 -> 11+6+1
+  s1  sch HL   358.50 ps  3+3+1 -> 12+12+1
+  s1  lay LH   429.46 ps  6+14+0 -> 3+10+1
+  s1  lay HL   402.88 ps  1+11+1 -> 2+14+1
+  s2  sch LH   555.84 ps  7+15+0 -> 1+5+1
+  s2  sch HL   592.69 ps  9+1+0 -> 11+13+0
+  s2  lay LH   638.44 ps  11+5+0 -> 5+1+1
+  s2  lay HL   660.30 ps  8+5+0 -> 11+13+0
+  s3  sch LH   619.42 ps  9+1+1 -> 15+9+0
+  s3  sch HL   601.55 ps  11+14+0 -> 5+1+1
+  s3  lay LH   709.13 ps  1+1+1 -> 11+13+0
+  s3  lay HL   682.38 ps  11+14+0 -> 5+1+1
+  c4  sch LH   442.69 ps  4+7+0 -> 12+6+0
+  c4  sch HL   436.16 ps  15+14+1 -> 7+6+1
+  c4  lay LH   496.28 ps  4+7+0 -> 12+6+0
+  c4  lay HL   496.75 ps  15+11+1 -> 7+7+1
+Slowest schematic:
+    619.42 ps s3 LH  9+1+1 -> 15+9+0
+    619.32 ps s3 LH  9+1+1 -> 11+13+0
+    618.96 ps s3 LH  1+9+1 -> 11+13+0
+    618.47 ps s3 LH  9+1+0 -> 11+13+0
+    618.45 ps s3 LH  9+0+0 -> 11+13+0
+    618.28 ps s3 LH  13+1+1 -> 15+9+0
+    618.11 ps s3 LH  1+9+0 -> 11+13+0
+    618.01 ps s3 LH  1+13+0 -> 15+9+0
+    617.99 ps s3 LH  5+9+1 -> 11+13+0
+    617.93 ps s3 LH  1+13+1 -> 15+9+0
+    617.90 ps s3 LH  1+13+1 -> 11+13+0
+    617.67 ps s3 LH  1+8+0 -> 15+9+0
+    617.49 ps s3 LH  13+1+0 -> 11+13+0
+    617.44 ps s3 LH  9+5+0 -> 15+9+0
+    617.03 ps s3 LH  8+5+0 -> 11+13+0
+Slowest layout:
+    709.13 ps s3 LH  1+1+1 -> 11+13+0
+    708.97 ps s3 LH  1+1+0 -> 15+9+0
+    708.76 ps s3 LH  5+1+0 -> 11+13+0
+    708.59 ps s3 LH  1+1+1 -> 15+9+0
+    708.39 ps s3 LH  9+0+0 -> 11+13+0
+    707.56 ps s3 LH  0+1+0 -> 11+13+0
+    707.48 ps s3 LH  5+1+0 -> 15+9+0
+    707.22 ps s3 LH  9+1+0 -> 11+13+0
+    707.05 ps s3 LH  1+5+1 -> 11+13+0
+    707.02 ps s3 LH  13+1+0 -> 11+13+0
+    706.95 ps s3 LH  1+8+0 -> 15+9+0
+    706.85 ps s3 LH  1+9+0 -> 11+13+0
+    706.84 ps s3 LH  9+1+1 -> 11+13+0
+    706.83 ps s3 LH  8+5+0 -> 11+13+0
+    706.51 ps s3 LH  4+8+0 -> 11+13+0

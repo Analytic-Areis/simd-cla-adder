@@ -1,0 +1,63 @@
+* nand2_x1_post-layout
+.include ../../spice/models/TSMC_180nm.txt
+.options reltol=1e-4
+VDD vdd gnd 1.8
+* NGSPICE file created from nand2_x1.ext - technology: scmos
+
+
+
+.subckt nand2_x1 i0 i1 y VDD GND
+M1000 GND i1 a_15_16# Gnd CMOSN w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.296p ps=3.24u
+M1001 VDD i0 y VDD CMOSP w=1.8u l=0.18u
++  ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1002 y i1 VDD VDD CMOSP w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.296p ps=3.24u
+M1003 a_15_16# i0 y Gnd CMOSN w=1.8u l=0.18u
++  ad=1.296p pd=3.24u as=1.62p ps=5.4u
+C0 i1 GND 0.00257f
+C1 VDD y 0.07092f
+C2 y GND 0.0333f
+C3 i0 y 0.11385f
+C4 VDD i0 0.06155f
+C5 i0 GND 0
+C6 i1 y 0.13611f
+C7 VDD i1 0.06155f
+C8 a_15_16# y 0
+.ends
+
+
+.subckt nand2_x1x_post i0 i1 y vdd gnd
+X0 i0 i1 y vdd gnd nand2_x1
+.ends
+.subckt tb_x1 a y vdd gnd
+mp y a vdd vdd CMOSP W=1.8e-06 L=1.8e-07 AS=9.72e-13 PS=4.68e-06 AD=9.72e-13 PD=4.68e-06
+mn y a gnd gnd CMOSN W=9.0e-07 L=1.8e-07 AS=4.86e-13 PS=2.88e-06 AD=4.86e-13 PD=2.88e-06
+.ends
+.subckt tb_x2 a y vdd gnd
+mp y a vdd vdd CMOSP W=3.6e-06 L=1.8e-07 AS=1.944e-12 PS=8.28e-06 AD=1.944e-12 PD=8.28e-06
+mn y a gnd gnd CMOSN W=1.8e-06 L=1.8e-07 AS=9.72e-13 PS=4.68e-06 AD=9.72e-13 PD=4.68e-06
+.ends
+Vi0 src_i0 gnd PWL(
++ 0.00000e+00 0.000 1.00000e-09 0.000 1.02000e-09 1.800 2.00000e-09 1.800 2.02000e-09 0.000 4.00000e-09 0.000
++ 4.02000e-09 1.800 7.00000e-09 1.800 7.02000e-09 0.000 9.00000e-09 0.000
++ )
+Xs_i0 src_i0 drv_i0 vdd gnd tb_x1
+Xd_i0 drv_i0 i0 vdd gnd tb_x2
+Vi1 src_i1 gnd PWL(
++ 0.00000e+00 0.000 3.00000e-09 0.000 3.02000e-09 1.800 5.00000e-09 1.800 5.02000e-09 0.000 6.00000e-09 0.000
++ 6.02000e-09 1.800 8.00000e-09 1.800 8.02000e-09 0.000 9.00000e-09 0.000
++ )
+Xs_i1 src_i1 drv_i1 vdd gnd tb_x1
+Xd_i1 drv_i1 i1 vdd gnd tb_x2
+Xl_y y lo_y vdd gnd tb_x1
+X0 i0 i1 y vdd gnd nand2_x1x_post
+.tran 5p 9.00000e-09
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata nand2_x1_post-layout.txt v(i0) v(i1) v(y)
+quit
+.endc
+.end

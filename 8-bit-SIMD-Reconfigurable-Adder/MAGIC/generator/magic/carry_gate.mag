@@ -1,0 +1,50 @@
+magic
+tech scmos
+timestamp 1795632779
+<< nwell >>
+rect -3 74 108 140
+<< metal1 >>
+rect -38 8 -30 136
+rect 0 128 143 136
+rect -38 0 105 8
+rect 135 0 143 128
+<< metal3 >>
+rect 12 59 17 64
+rect 41 59 46 64
+rect 59 55 64 64
+rect 88 55 93 64
+rect 3 41 8 50
+rect 68 41 73 50
+rect 79 41 84 46
+<< m4contact >>
+rect 3 50 8 55
+rect 59 50 64 55
+rect 68 50 73 55
+rect 88 50 93 55
+<< metal4 >>
+rect 8 50 59 55
+rect 73 50 88 55
+use inv_x1  inv_x1_0
+timestamp 1795632725
+transform 1 0 0 0 1 0
+box -3 0 32 140
+use inv_x1  inv_x1_1
+timestamp 1795632725
+transform 1 0 76 0 1 0
+box -3 0 32 140
+use nand2_x1  nand2_x1_0
+timestamp 1795632703
+transform 1 0 29 0 1 0
+box -3 0 50 140
+<< labels >>
+rlabel metal3 43 61 43 61 0 cout_lo
+port 1 nsew
+rlabel metal3 14 61 14 61 0 mode
+port 2 nsew
+rlabel metal3 81 43 81 43 0 cin_hi
+port 3 nsew
+rlabel metal1 139 4 139 4 0 VDD
+port 4 nsew
+rlabel metal1 -34 4 -34 4 0 GND
+port 5 nsew
+<< end >>

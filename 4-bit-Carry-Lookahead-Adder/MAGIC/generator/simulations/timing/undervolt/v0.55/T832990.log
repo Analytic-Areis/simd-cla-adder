@@ -1,0 +1,1425 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * registered system at t=83299.0 ps
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd_core                                  0.55
+vdd                                       0.55
+vtb                                       0.55
+sd_a0                                        0
+d_a0                                      0.55
+sd_a1                                        0
+d_a1                                      0.55
+sd_a2                                        0
+d_a2                                      0.55
+sd_a3                                        0
+d_a3                                      0.55
+sd_b0                                     0.55
+d_b0                               6.22519e-08
+sd_b1                                     0.55
+d_b1                               6.22519e-08
+sd_b2                                     0.55
+d_b2                               6.22519e-08
+sd_b3                                     0.55
+d_b3                               6.22519e-08
+sd_c0                                     0.55
+d_c0                               6.22519e-08
+sc                                           0
+c1                                        0.55
+clk                                5.04872e-08
+x0.x0.x0.oai21_x1_3/b                 0.549999
+x0.x0.x0.oai21_x1_4/b                 0.549999
+x0.x0.x0.oai21_x1_2/b                 0.549999
+x0.x0.x0.oai21_x1_2/a                 0.549999
+x0.x0.x0.aoi21_x1_0/y              3.17071e-07
+x0.x0.x0.nor2_x1_2/y               2.45291e-08
+x0.x0.x0.inv_x1_0/a                   0.549999
+x0.x0.x0.inv_x1_0/y                6.07795e-08
+x0.x0.x0.oai21_x1_3/a                 0.549999
+x0.x0.x0.aoi21_x1_1/y              3.17527e-07
+x0.x0.x0.nor2_x1_3/y               2.45292e-08
+x0.x0.x0.inv_x1_2/a                       0.55
+x0.x0.x0.inv_x1_2/y                6.07776e-08
+x0.x0.x0.inv_x1_1/a                       0.55
+x0.x0.x0.inv_x1_1/y                6.07772e-08
+x0.x0.x0.oai21_x1_5/b                 0.549999
+x0.x0.x0.oai21_x1_5/a                 0.549999
+x0.x0.x0.aoi21_x1_3/y              3.17527e-07
+x0.x0.x0.nor2_x1_5/y               2.45291e-08
+x0.x0.x0.oai21_x1_4/a                 0.549999
+x0.x0.x0.aoi21_x1_2/y              3.17527e-07
+x0.x0.x0.inv_x1_4/a                2.45291e-08
+x0.x0.x0.nand2_x1_1/y              1.18147e-07
+x0.x0.x0.oai21_fnp_x1_0/y                 0.55
+x0.x0.x0.oai21_fnp_x1_0/c          3.36469e-08
+x0.x0.x0.inv_x1_3/a                1.18151e-07
+x0.x0.x0.inv_x1_3/y                       0.55
+x0.x0.x0.inv_x1_4/y                       0.55
+q_s0                                  0.549999
+x0.x0.x0.xor_tg6_x1_0/s               0.549999
+q_s1                                  0.549999
+x0.x0.x0.xor_tg6_x1_1/s               0.549999
+q_s3                                  0.549999
+x0.x0.x0.xor_tg6_x1_3/s               0.549999
+q_s2                                  0.549999
+x0.x0.x0.xor_tg6_x1_2/s               0.549999
+q_c4                                  0.549999
+x0.x0.x0.oai21_x1_0/y                     0.55
+x0.x0.x0.oai21_x1_2/c               1.1815e-07
+x0.x0.x0.oai21_x1_1/y                     0.55
+x0.x0.x0.oai21_x1_5/c              1.18151e-07
+x0.x0.x0.oai21_x1_2/y                 0.549999
+x0.x0.x0.oai21_x1_3/y                 0.549999
+x0.x0.x0.oai21_x1_3/c              1.18151e-07
+x0.x0.x0.oai21_x1_4/y                 0.549999
+x0.x0.x0.nand2_x1_0/y              1.17992e-07
+x0.x0.x0.oai21_x1_5/y                 0.549999
+x0.x0.x0.nor2_x1_1/y                      0.55
+x0.x0.x0.xor_tg6_x1_2/c                   0.55
+x0.x0.x0.oai21_fn_x1_2/c           3.34761e-08
+x0.x0.x0.xor_tg6_x1_3/c                   0.55
+lo_q_s0                            5.53393e-08
+lo_q_s1                            5.53393e-08
+lo_q_s2                            5.53393e-08
+lo_q_s3                            5.53393e-08
+lo_q_c4                            5.53393e-08
+vclk#branch                                  0
+vd_c0#branch                                 0
+vd_b3#branch                                 0
+vd_b2#branch                                 0
+vd_b1#branch                                 0
+vd_b0#branch                                 0
+vd_a3#branch                                 0
+vd_a2#branch                                 0
+vd_a1#branch                                 0
+vd_a0#branch                                 0
+vtb#branch                        -8.33495e-11
+vsense#branch                      9.79868e-10
+vdd#branch                        -9.79868e-10
+
+ Reference value :  2.01676e-07
+ Reference value :  3.56915e-07
+ Reference value :  5.08841e-07
+ Reference value :  6.59606e-07
+ Reference value :  7.88555e-07
+ Reference value :  9.27702e-07
+ Reference value :  1.07869e-06
+ Reference value :  1.21460e-06
+ Reference value :  1.34467e-06
+ Reference value :  1.47872e-06
+ Reference value :  1.61397e-06
+ Reference value :  1.74462e-06
+ Reference value :  1.87578e-06
+ Reference value :  2.01675e-06
+ Reference value :  2.15115e-06
+ Reference value :  2.29073e-06
+ Reference value :  2.41762e-06
+ Reference value :  2.56145e-06
+ Reference value :  2.70722e-06
+ Reference value :  2.85258e-06
+ Reference value :  2.96104e-06
+ Reference value :  3.06888e-06
+ Reference value :  3.19192e-06
+ Reference value :  3.32162e-06
+ Reference value :  3.45693e-06
+ Reference value :  3.57246e-06
+ Reference value :  3.70681e-06
+ Reference value :  3.84365e-06
+ Reference value :  3.97854e-06
+ Reference value :  4.12193e-06
+ Reference value :  4.26156e-06
+ Reference value :  4.40734e-06
+ Reference value :  4.55555e-06
+ Reference value :  4.70671e-06
+ Reference value :  4.86027e-06
+ Reference value :  5.00604e-06
+ Reference value :  5.15751e-06
+ Reference value :  5.31033e-06
+ Reference value :  5.45954e-06
+ Reference value :  5.61517e-06
+ Reference value :  5.76520e-06
+ Reference value :  5.91004e-06
+ Reference value :  6.06017e-06
+ Reference value :  6.21207e-06
+ Reference value :  6.36297e-06
+ Reference value :  6.50401e-06
+ Reference value :  6.65169e-06
+ Reference value :  6.80273e-06
+ Reference value :  6.94464e-06
+ Reference value :  7.08805e-06
+ Reference value :  7.24093e-06
+ Reference value :  7.39280e-06
+ Reference value :  7.54011e-06
+ Reference value :  7.68818e-06
+ Reference value :  7.83011e-06
+ Reference value :  7.97648e-06
+ Reference value :  8.12511e-06
+ Reference value :  8.27931e-06
+ Reference value :  8.43503e-06
+ Reference value :  8.58837e-06
+ Reference value :  8.73983e-06
+ Reference value :  8.88805e-06
+ Reference value :  9.03374e-06
+ Reference value :  9.18282e-06
+ Reference value :  9.32951e-06
+ Reference value :  9.48289e-06
+ Reference value :  9.63869e-06
+ Reference value :  9.78825e-06
+ Reference value :  9.93773e-06
+ Reference value :  1.00851e-05
+ Reference value :  1.02350e-05
+ Reference value :  1.03916e-05
+ Reference value :  1.05465e-05
+ Reference value :  1.06988e-05
+ Reference value :  1.08391e-05
+ Reference value :  1.09821e-05
+ Reference value :  1.11310e-05
+ Reference value :  1.12852e-05
+ Reference value :  1.14381e-05
+ Reference value :  1.15920e-05
+ Reference value :  1.17322e-05
+ Reference value :  1.18723e-05
+ Reference value :  1.20173e-05
+ Reference value :  1.21652e-05
+ Reference value :  1.23185e-05
+ Reference value :  1.24741e-05
+ Reference value :  1.26230e-05
+ Reference value :  1.27710e-05
+ Reference value :  1.29049e-05
+ Reference value :  1.30557e-05
+ Reference value :  1.32067e-05
+ Reference value :  1.33645e-05
+ Reference value :  1.35107e-05
+ Reference value :  1.36508e-05
+ Reference value :  1.37962e-05
+ Reference value :  1.39480e-05
+ Reference value :  1.40985e-05
+ Reference value :  1.42485e-05
+ Reference value :  1.43944e-05
+ Reference value :  1.45407e-05
+ Reference value :  1.46910e-05
+ Reference value :  1.48307e-05
+ Reference value :  1.49779e-05
+ Reference value :  1.51188e-05
+ Reference value :  1.52602e-05
+ Reference value :  1.53995e-05
+ Reference value :  1.55409e-05
+ Reference value :  1.56840e-05
+ Reference value :  1.58192e-05
+ Reference value :  1.59612e-05
+ Reference value :  1.61022e-05
+ Reference value :  1.62386e-05
+ Reference value :  1.63833e-05
+ Reference value :  1.65241e-05
+ Reference value :  1.66627e-05
+ Reference value :  1.68110e-05
+ Reference value :  1.69630e-05
+ Reference value :  1.71077e-05
+ Reference value :  1.72482e-05
+ Reference value :  1.73969e-05
+ Reference value :  1.75443e-05
+ Reference value :  1.76893e-05
+ Reference value :  1.78313e-05
+ Reference value :  1.79828e-05
+ Reference value :  1.81377e-05
+ Reference value :  1.82842e-05
+ Reference value :  1.84252e-05
+ Reference value :  1.85567e-05
+ Reference value :  1.86903e-05
+ Reference value :  1.88361e-05
+ Reference value :  1.89876e-05
+ Reference value :  1.91380e-05
+ Reference value :  1.92858e-05
+ Reference value :  1.94330e-05
+ Reference value :  1.95754e-05
+ Reference value :  1.97237e-05
+ Reference value :  1.98672e-05
+ Reference value :  2.00113e-05
+ Reference value :  2.01515e-05
+ Reference value :  2.02897e-05
+ Reference value :  2.04376e-05
+ Reference value :  2.05859e-05
+ Reference value :  2.07416e-05
+ Reference value :  2.08926e-05
+ Reference value :  2.10458e-05
+ Reference value :  2.11932e-05
+ Reference value :  2.13366e-05
+ Reference value :  2.14808e-05
+ Reference value :  2.16282e-05
+ Reference value :  2.17786e-05
+ Reference value :  2.19202e-05
+ Reference value :  2.20633e-05
+ Reference value :  2.22127e-05
+ Reference value :  2.23641e-05
+ Reference value :  2.25203e-05
+ Reference value :  2.26596e-05
+ Reference value :  2.28034e-05
+ Reference value :  2.29489e-05
+ Reference value :  2.30838e-05
+ Reference value :  2.32239e-05
+ Reference value :  2.33656e-05
+ Reference value :  2.35128e-05
+ Reference value :  2.36567e-05
+ Reference value :  2.38022e-05
+ Reference value :  2.39472e-05
+ Reference value :  2.40944e-05
+ Reference value :  2.42335e-05
+ Reference value :  2.43786e-05
+ Reference value :  2.45161e-05
+ Reference value :  2.46553e-05
+ Reference value :  2.47955e-05
+ Reference value :  2.49396e-05
+ Reference value :  2.50730e-05
+ Reference value :  2.52188e-05
+ Reference value :  2.53589e-05
+ Reference value :  2.54948e-05
+ Reference value :  2.56421e-05
+ Reference value :  2.57861e-05
+ Reference value :  2.59348e-05
+ Reference value :  2.60765e-05
+ Reference value :  2.62213e-05
+ Reference value :  2.63683e-05
+ Reference value :  2.65072e-05
+ Reference value :  2.66435e-05
+ Reference value :  2.67881e-05
+ Reference value :  2.69260e-05
+ Reference value :  2.70628e-05
+ Reference value :  2.72077e-05
+ Reference value :  2.73646e-05
+No. of Data Rows : 69024
+
+  Measurements for Transient Analysis
+
+iavg                =  5.66292e-06 from=  2.49897e-07 to=  2.73221e-05
+
+ngspice-46 done
+
+--- STDERR ---
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a0 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a1 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a2 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_a3 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b0 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b1 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b2 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_b3 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vd_c0 has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+Warning : voltage source vclk has non-increasing PWL time points.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.

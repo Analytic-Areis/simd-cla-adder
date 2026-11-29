@@ -1,0 +1,82 @@
+* xor_tg6_x1_post-layout
+.include ../../spice/models/TSMC_180nm.txt
+.options reltol=1e-4
+VDD vdd gnd 1.8
+* NGSPICE file created from xor_tg6_x1.ext - technology: scmos
+
+
+
+.subckt xor_tg6_x1 p pb c s VDD GND
+M1000 s a_10_16# pb VDD CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1001 s a_10_16# p Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1002 a_10_16# c VDD VDD CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1003 s c pb Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1004 a_10_16# c GND Gnd CMOSN w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1005 s c p VDD CMOSP w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.81p ps=4.5u
+C0 a_10_16# c 0.5744f
+C1 s p 1.08846f
+C2 a_10_16# GND 0.10369f
+C3 VDD p 0.03523f
+C4 c s 0.15174f
+C5 VDD c 0.1969f
+C6 a_10_16# pb 0.7334f
+C7 pb s 1.09057f
+C8 c p 0.01179f
+C9 a_10_16# s 0.34313f
+C10 VDD pb 0.03504f
+C11 a_10_16# VDD 0.37665f
+C12 c GND 0.0025f
+C13 a_10_16# p 0.36791f
+C14 VDD s 0.05988f
+C15 c pb 0.0103f
+.ends
+
+
+.subckt xor_tg6_x1x_post p c pb s vdd gnd
+X0 p pb c s vdd gnd xor_tg6_x1
+.ends
+.subckt tb_x1 a y vdd gnd
+mp y a vdd vdd CMOSP W=1.8e-06 L=1.8e-07 AS=9.72e-13 PS=4.68e-06 AD=9.72e-13 PD=4.68e-06
+mn y a gnd gnd CMOSN W=9.0e-07 L=1.8e-07 AS=4.86e-13 PS=2.88e-06 AD=4.86e-13 PD=2.88e-06
+.ends
+.subckt tb_x2 a y vdd gnd
+mp y a vdd vdd CMOSP W=3.6e-06 L=1.8e-07 AS=1.944e-12 PS=8.28e-06 AD=1.944e-12 PD=8.28e-06
+mn y a gnd gnd CMOSN W=1.8e-06 L=1.8e-07 AS=9.72e-13 PS=4.68e-06 AD=9.72e-13 PD=4.68e-06
+.ends
+Vp src_p gnd PWL(
++ 0.00000e+00 0.000 1.00000e-09 0.000 1.02000e-09 1.800 2.00000e-09 1.800 2.02000e-09 0.000 4.00000e-09 0.000
++ 4.02000e-09 1.800 7.00000e-09 1.800 7.02000e-09 0.000 9.00000e-09 0.000
++ )
+Xs_p src_p drv_p vdd gnd tb_x1
+Xd_p drv_p p vdd gnd tb_x2
+Vc src_c gnd PWL(
++ 0.00000e+00 0.000 3.00000e-09 0.000 3.02000e-09 1.800 5.00000e-09 1.800 5.02000e-09 0.000 6.00000e-09 0.000
++ 6.02000e-09 1.800 8.00000e-09 1.800 8.02000e-09 0.000 9.00000e-09 0.000
++ )
+Xs_c src_c drv_c vdd gnd tb_x1
+Xd_c drv_c c vdd gnd tb_x2
+Vpb src_pb gnd PWL(
++ 0.00000e+00 1.800 1.00000e-09 1.800 1.02000e-09 0.000 2.00000e-09 0.000 2.02000e-09 1.800 4.00000e-09 1.800
++ 4.02000e-09 0.000 7.00000e-09 0.000 7.02000e-09 1.800 9.00000e-09 1.800
++ )
+Xs_pb src_pb drv_pb vdd gnd tb_x1
+Xd_pb drv_pb pb vdd gnd tb_x2
+Xl_s s lo_s vdd gnd tb_x1
+X0 p c pb s vdd gnd xor_tg6_x1x_post
+.tran 5p 9.00000e-09
+
+
+.control
+run
+set color0=black
+set color1=white
+plot v(p)+6 v(c)+4 v(pb)+2 v(s) ylimit -0.5 8 title 'Bhargav-2025102061-5-xor_tg6_x1-post-layout'
+echo PLOT_READY
+.endc
+.end

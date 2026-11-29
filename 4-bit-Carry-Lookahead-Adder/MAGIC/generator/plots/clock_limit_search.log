@@ -1,0 +1,8 @@
+37 slow input changes, 138 vectors in all
+37 slow input changes, 138 vectors in all (the first 27 standard vectors, then each slow change)
+schematic: shortest passing period = 874 ps  ->  fmax = 1.144 GHz
+T =   864p (1.16 GHz): FAIL 2 -> vec53: 1+5+1=7 got 15; vec68: 5+1+1=7 got 15
+T =   874p (1.14 GHz): PASS
+layout: shortest passing period = 998 ps  ->  fmax = 1.002 GHz
+T =   988p (1.01 GHz): FAIL 1 -> vec68: 5+1+1=7 got 15
+T =   998p (1.00 GHz): PASS

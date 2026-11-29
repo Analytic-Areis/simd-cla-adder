@@ -1,0 +1,54 @@
+* Draft 2 candidate B: "c0-last" tree carry-lookahead
+* Every carry is c_k = G[k-1:0] + P[k-1:0].c0. The group terms G, P depend only on a and b,
+* so they are computed in a small tree of 2-input AOI/OAI gates while c0 is still arriving;
+* c0 then passes through ONE AOI21 per carry (Weste & Harris ch. 11: group PG / tree adders).
+.subckt PG4 a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 g0 g1 g2 g3 gb2 VDD GND
+XP0 a0 b0 p0 VDD GND XOR2
+XP1 a1 b1 p1 VDD GND XOR2
+XP2 a2 b2 p2 VDD GND XOR2
+XP3 a3 b3 p3 VDD GND XOR2
+XN0 a0 b0 gb0 VDD GND NAND2
+XN1 a1 b1 gb1 VDD GND NAND2
+XN2 a2 b2 gb2 VDD GND NAND2
+XN3 a3 b3 gb3 VDD GND NAND2
+XG0 gb0 g0 VDD GND INV
+XG1 gb1 g1 VDD GND INV
+XG2 gb2 g2 VDD GND INV
+XG3 gb3 g3 VDD GND INV
+.ends PG4
+
+* outputs: c1b = c1', c2b = c2', c3b = c3' (the sum block uses XNOR for these) and c4 (true)
+.subckt CLA4 p0 p1 p2 p3 g0 g1 g2 g3 gb2 c0 c1b c2b c3b c4 VDD GND
+* level 1: 2-bit groups (bits 1:0 and 3:2), inverted outputs
+XG10 p1 g0 g1 G10b VDD GND AOI21
+XP10 p1 p0 P10b VDD GND NAND2
+XG32 p3 g2 g3 G32b VDD GND AOI21
+XP32 p3 p2 P32b VDD GND NAND2
+* level 2: groups 2:0 and 3:0, true outputs
+XIG10 G10b G10 VDD GND INV
+XIP10 P10b P10 VDD GND INV
+XIP2  p2 pb2 VDD GND INV
+XG20 pb2 G10b gb2 G20 VDD GND OAI21
+XP20 pb2 P10b P20 VDD GND NOR2
+XG30 P32b G10b G32b G30 VDD GND OAI21
+XP30 P32b P10b P30 VDD GND NOR2
+* carries: c0 enters last, on the input next to the output
+XC1 p0  c0 g0  c1b VDD GND AOI21
+XC2 P10 c0 G10 c2b VDD GND AOI21
+XC3 P20 c0 G20 c3b VDD GND AOI21
+XC4 P30 c0 G30 c4b VDD GND AOI21
+XI4 c4b c4 VDD GND INV
+.ends CLA4
+
+.subckt SUM4 p0 p1 p2 p3 c0 c1b c2b c3b s0 s1 s2 s3 VDD GND
+XS0 p0 c0  s0 VDD GND XOR2
+XS1 p1 c1b s1 VDD GND XNOR2
+XS2 p2 c2b s2 VDD GND XNOR2
+XS3 p3 c3b s3 VDD GND XNOR2
+.ends SUM4
+
+.subckt CLA_ADDER4 a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4 VDD GND
+XPG  a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 g0 g1 g2 g3 gb2 VDD GND PG4
+XCLA p0 p1 p2 p3 g0 g1 g2 g3 gb2 c0 c1b c2b c3b c4 VDD GND CLA4
+XSUM p0 p1 p2 p3 c0 c1b c2b c3b s0 s1 s2 s3 VDD GND SUM4
+.ends CLA_ADDER4

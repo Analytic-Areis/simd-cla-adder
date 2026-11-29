@@ -1,0 +1,103 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\providecommand \oddpage@label [2]{}
+\citation{miao}
+\citation{yuan}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{2}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Part I: 4-bit Carry Look-Ahead Adder}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Q1. Proposed structure}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Q2. Design details: topology and sizing}{2}{subsection.2.2}\protected@file@percent }
+\citation{stoj}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Block diagram of the 4-bit CLA.}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:block}{{1}{3}{Block diagram of the 4-bit CLA}{figure.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The prefix carry tree. $G_{1:0}$ and $T_{1:0}$ are shared by $c_2$, $c_3$, $c_4$; $c_0$ enters only at the last gate of each carry.}}{3}{figure.2}\protected@file@percent }
+\newlabel{fig:prefix}{{2}{3}{The prefix carry tree. $G_{1:0}$ and $T_{1:0}$ are shared by $c_2$, $c_3$, $c_4$; $c_0$ enters only at the last gate of each carry}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Unit cells (widths in $\lambda $, $L = 2\lambda $; several values are different stack positions)}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:cells}{{I}{3}{Unit cells (widths in $\lambda $, $L = 2\lambda $; several values are different stack positions)}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Q3. Simulating each block}{3}{subsection.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Gate-level diagrams of the P/G and sum logic (bits 1 to 3 are the same).}}{4}{figure.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Gate-level diagram of the carry block.}}{4}{figure.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Q4. Flip-flop setup, hold and clock-to-Q}{4}{subsection.2.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces TSPC timing, pre-layout ($C_L$ = 43.98 fF)}}{4}{table.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Transistor schematics of the main cells, with every width.}}{5}{figure.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Transistor schematic of the TG6 XOR sum cell.}}{5}{figure.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-E}}Q5. Layout of each block, and post-layout comparison}{5}{subsection.2.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-F}}Q6. Full circuit, worst-case delay and maximum clock}{5}{subsection.2.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Gate delays, worst over every single-input change (ps)}}{5}{table.3}\protected@file@percent }
+\newlabel{tab:gates}{{III}{5}{Gate delays, worst over every single-input change (ps)}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Flip-flop timing, pre- and post-layout (ps)}}{5}{table.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces TSPC flip-flop stage by stage, with every width.}}{6}{figure.7}\protected@file@percent }
+\newlabel{fig:tspc}{{7}{6}{TSPC flip-flop stage by stage, with every width}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Pre-layout NGSPICE plots: inputs at the top, the output at the bottom.}}{6}{figure.8}\protected@file@percent }
+\newlabel{fig:pre}{{8}{6}{Pre-layout NGSPICE plots: inputs at the top, the output at the bottom}{figure.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Clock-to-Q and D-to-Q against the D-to-clock time (schematic); setup is where clock-to-Q has grown 10\%.}}{6}{figure.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-G}}Q7. Floor plan and pitches}{6}{subsection.2.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces MAGIC layouts of the cells (DRC = 0 in every window).}}{7}{figure.10}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces MAGIC layouts of the three blocks, one row each: cell view (top) and expanded (bottom).}}{7}{figure.11}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Pitches}}{7}{table.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-H}}Q8. Complete layout and post-layout simulation}{7}{subsection.2.8}\protected@file@percent }
+\citation{weste,rabaey}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Post-layout NGSPICE plots on the same inputs as the pre-layout plots.}}{8}{figure.12}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Registered adder, pre-layout, 2\,ns clock. From the top: clock, $C_4$, $S_3$ to $S_0$. The additions 7+1+0, 15+0+1, 5+10+0, 12+9+1, 3+6+0, 15+15+1, 0+0+0, 9+7+0 give 8, 16, 15, 22, 9, 31, 0, 16 one clock later.}}{8}{figure.13}\protected@file@percent }
+\newlabel{fig:sys}{{13}{8}{Registered adder, pre-layout, 2\,ns clock. From the top: clock, $C_4$, $S_3$ to $S_0$. The additions 7+1+0, 15+0+1, 5+10+0, 12+9+1, 3+6+0, 15+15+1, 0+0+0, 9+7+0 give 8, 16, 15, 22, 9, 31, 0, 16 one clock later}{figure.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Layout results}}{8}{table.6}\protected@file@percent }
+\newlabel{tab:lay}{{VI}{8}{Layout results}{table.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Schematic against post-layout}}{8}{table.7}\protected@file@percent }
+\newlabel{tab:prepost}{{VII}{8}{Schematic against post-layout}{table.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-I}}Q9. Critical path delay (post-layout)}{8}{subsection.2.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-J}}Q10. Maximum clock frequency (post-layout)}{8}{subsection.2.10}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Floor plan of the registered circuit, to scale.}}{9}{figure.14}\protected@file@percent }
+\newlabel{fig:floor}{{14}{9}{Floor plan of the registered circuit, to scale}{figure.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Complete registered circuit in MAGIC (DRC = 0).}}{9}{figure.15}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Registered adder, post-layout, 2\,ns clock, same additions (0 wrong samples).}}{9}{figure.16}\protected@file@percent }
+\newlabel{fig:syspost}{{16}{9}{Registered adder, post-layout, 2\,ns clock, same additions (0 wrong samples)}{figure.16}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Brief's vector, $A = 1111$, $B = 0000$, $c_0$ toggling, post-layout}}{9}{table.8}\protected@file@percent }
+\newlabel{tab:hint}{{VIII}{9}{Brief's vector, $A = 1111$, $B = 0000$, $c_0$ toggling, post-layout}{table.8}{}}
+\citation{hp}
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Brief's vector after layout, 50\% crossings marked.}}{10}{figure.17}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Worst single-input change after layout.}}{10}{figure.18}\protected@file@percent }
+\newlabel{fig:worst}{{18}{10}{Worst single-input change after layout}{figure.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-K}}Q11. Power (post-layout)}{10}{subsection.2.11}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {19}{\ignorespaces Registered adder, post-layout, at 880.9\,ps (0 wrong samples).}}{10}{figure.19}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {IX}{\ignorespaces Average power at 880.9 ps, post-layout}}{10}{table.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-L}}Supply-voltage scaling (post-layout)}{10}{subsection.2.12}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {20}{\ignorespaces Maximum clock, average power and energy per cycle against VDD, post-layout (log scales).}}{11}{figure.20}\protected@file@percent }
+\newlabel{fig:uv}{{20}{11}{Maximum clock, average power and energy per cycle against VDD, post-layout (log scales)}{figure.20}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {X}{\ignorespaces Registered adder against supply voltage, post-layout}}{11}{table.10}\protected@file@percent }
+\newlabel{tab:uv}{{X}{11}{Registered adder against supply voltage, post-layout}{table.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Part II: SIMD-Reconfigurable 8-bit Adder}{11}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Q1. Design with two 4-bit CLAs}{11}{subsection.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {XI}{\ignorespaces Gating cell alone, cout\_lo to cin\_hi (ps)}}{11}{table.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Q2. Carry-gating cell}{11}{subsection.3.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {21}{\ignorespaces SIMD 8-bit adder: CLA0, the carry-gating cell and CLA1.}}{12}{figure.21}\protected@file@percent }
+\newlabel{fig:simd}{{21}{12}{SIMD 8-bit adder: CLA0, the carry-gating cell and CLA1}{figure.21}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {22}{\ignorespaces Part II layouts in MAGIC (DRC = 0).}}{12}{figure.22}\protected@file@percent }
+\newlabel{fig:simdlay}{{22}{12}{Part II layouts in MAGIC (DRC = 0)}{figure.22}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {23}{\ignorespaces Carry-gating cell.}}{12}{figure.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Q3. Worst-case delay in both modes (post-layout)}{12}{subsection.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {XII}{\ignorespaces Worst-case propagation delay}}{12}{table.12}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {XIII}{\ignorespaces $c_{in}$ to $S_7$ on the brief's vector}}{12}{table.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Q4. Penalties of the gating cell (post-layout)}{12}{subsection.3.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {24}{\ignorespaces The brief's vector after layout. The SIMD carry into CLA1 lags the baseline's by the gate; in mode 1 it stays at 0.}}{13}{figure.24}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {XIV}{\ignorespaces Average power at 1350 ps, post-layout}}{13}{table.14}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {XV}{\ignorespaces Energy-delay product, post-layout}}{13}{table.15}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {XVI}{\ignorespaces Cost of reconfigurability, SIMD mode 0 against the baseline, post-layout}}{13}{table.16}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {XVII}{\ignorespaces Registered 8-bit adders: shortest working clock, and power at a common 1390.6 ps clock}}{13}{table.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Registered 8-bit adders}{14}{subsection.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Verilog HDL}{14}{section.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {XVIII}{\ignorespaces Verilog testbenches (Icarus Verilog)}}{14}{table.18}\protected@file@percent }
+\newlabel{tab:verilog}{{XVIII}{14}{Verilog testbenches (Icarus Verilog)}{table.18}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {25}{\ignorespaces Verilog simulation of the 4-bit CLA on directed vectors; the key below lists each vector and its result.}}{14}{figure.25}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {26}{\ignorespaces Verilog simulation of the SIMD 8-bit adder in both modes. In mode 1 the gated carry into CLA1 stays at 0.}}{14}{figure.26}\protected@file@percent }
+\bibcite{miao}{1}
+\bibcite{yuan}{2}
+\bibcite{weste}{3}
+\bibcite{rabaey}{4}
+\bibcite{stoj}{5}
+\bibcite{hp}{6}
+\@writefile{lof}{\contentsline {figure}{\numberline {27}{\ignorespaces Registered adders in Verilog: the inputs are captured on one clock edge and the sum appears on the next.}}{15}{figure.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusion}{15}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{15}{section*.4}\protected@file@percent }
+\gdef \@abspage@last{15}

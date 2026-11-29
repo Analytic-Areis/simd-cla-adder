@@ -1,0 +1,23 @@
+* Part I Q4 (extra): clock overlap inside the DFF clock buffer (cn vs cp) and D -> master delays
+.include TSMC_180nm.txt
+.include cells.cir
+Vdd VDD gnd 1.8
+VCLK CLK gnd PULSE(0 1.8 0 50p 50p 0.95n 2n)
+* D rises at 1.5 ns (mid low phase, master open), falls at 5.5 ns
+VD D gnd PWL(0 0 1.475n 0 1.525n 1.8 5.475n 1.8 5.525n 0)
+X1 D CLK Q VDD gnd DFF
+XL Q ql VDD gnd LOADINV
+.tran 1p 7n
+.meas tran clk_cn_r TRIG v(clk) VAL=0.9 RISE=2 TARG v(x1.cn) VAL=0.9 FALL=2
+.meas tran clk_cp_r TRIG v(clk) VAL=0.9 RISE=2 TARG v(x1.cp) VAL=0.9 RISE=2
+.meas tran clk_cn_f TRIG v(clk) VAL=0.9 FALL=2 TARG v(x1.cn) VAL=0.9 RISE=2
+.meas tran clk_cp_f TRIG v(clk) VAL=0.9 FALL=2 TARG v(x1.cp) VAL=0.9 FALL=2
+.meas tran d_m   TRIG v(d) VAL=0.9 RISE=1 TARG v(x1.m)  VAL=0.9 RISE=1
+.meas tran d_mb  TRIG v(d) VAL=0.9 RISE=1 TARG v(x1.mb) VAL=0.9 FALL=1
+.meas tran d_mf  TRIG v(d) VAL=0.9 RISE=1 TARG v(x1.mf) VAL=0.9 RISE=1
+.meas tran clk_s TRIG v(clk) VAL=0.9 RISE=1 TD=1.5n TARG v(x1.s) VAL=0.9 FALL=1
+.meas tran clk_q TRIG v(clk) VAL=0.9 RISE=1 TD=1.5n TARG v(q) VAL=0.9 RISE=1
+.control
+run
+.endc
+.end

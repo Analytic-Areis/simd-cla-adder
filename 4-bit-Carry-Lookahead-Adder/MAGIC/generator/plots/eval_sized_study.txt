@@ -1,0 +1,15 @@
+size: 198 transistors, total gate area 80.51 um^2
+handout vector (ps): f_c4=153.2 f_s0=73.8 f_s1=270.2 f_s2=238.6 f_s3=276.9 r_c4=146.4 r_s0=57.9 r_s1=250.9 r_s2=215.8 r_s3=254.3  -> worst 276.9
+power at T = 1 ns (20 vectors): 1.192 mW
+correctness over all sweep states: PASS
+  c4 HL:   381.0 ps  (a3 fall A=7 B=7 c0=1)
+  c4 LH:   399.8 ps  (a3 rise A=13 B=5 c0=0)
+  s0 HL:   277.7 ps  (a0 fall A=10 B=10 c0=0)
+  s0 LH:   337.2 ps  (a0 rise A=1 B=0 c0=0)
+  s1 HL:   308.2 ps  (a0 fall A=14 B=3 c0=0)
+  s1 LH:   339.9 ps  (a1 rise A=2 B=0 c0=0)
+  s2 HL:   533.2 ps  (a1 rise A=3 B=13 c0=0)
+  s2 LH:   499.6 ps  (a1 fall A=1 B=13 c0=1)
+  s3 HL:   549.1 ps  (a1 fall A=9 B=13 c0=1)
+  s3 LH:   553.7 ps  (a1 rise A=7 B=1 c0=0)
+WORST single-input delay: 553.7 ps (a1 rise A=7 B=1 c0=0)

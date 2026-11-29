@@ -1,0 +1,54 @@
+* Draft 2 candidate C: tree carry-lookahead with OR-propagate ("transmit") and c0 entering last.
+* For the carries, the propagate p = a xor b can be replaced by t = a + b (if a = b = 1 then g = 1 anyway),
+* and NOR2 is much faster than XOR2. The XOR p is then only needed by the sum block, off the carry path.
+* Every carry is c_k = G[k-1:0] + T[k-1:0].c0, built from 2-input AOI21/OAI21 gates (alternating
+* inverting levels, no extra inverters on the critical path), with c0 on the input next to the output.
+.subckt PG4 a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 gb0 gb1 gb2 gb3 tb0 tb1 tb2 tb3 VDD GND
+XP0 a0 b0 p0 VDD GND XOR2
+XP1 a1 b1 p1 VDD GND XOR2
+XP2 a2 b2 p2 VDD GND XOR2
+XP3 a3 b3 p3 VDD GND XOR2
+XG0 a0 b0 gb0 VDD GND NAND2
+XG1 a1 b1 gb1 VDD GND NAND2
+XG2 a2 b2 gb2 VDD GND NAND2
+XG3 a3 b3 gb3 VDD GND NAND2
+XT0 a0 b0 tb0 VDD GND NOR2
+XT1 a1 b1 tb1 VDD GND NOR2
+XT2 a2 b2 tb2 VDD GND NOR2
+XT3 a3 b3 tb3 VDD GND NOR2
+.ends PG4
+
+* inputs gb = g', tb = t' (straight from NAND2 / NOR2). outputs c1, c2b = c2', c3, c4
+.subckt CLA4 gb0 gb1 gb2 gb3 tb0 tb1 tb2 tb3 c0 c1 c2b c3 c4 VDD GND
+XC0B c0 c0b VDD GND INV
+* level 1 (complement in, true out): 2-bit groups 1:0 and 3:2
+XG10 tb1 gb0 gb1 G10 VDD GND OAI21
+XT10 tb1 tb0 T10 VDD GND NOR2
+XG32 tb3 gb2 gb3 G32 VDD GND OAI21
+XT32 tb3 tb2 T32 VDD GND NOR2
+* level 2 (true in, complement out): groups 2:0 and 3:0
+XIG2 gb2 g2 VDD GND INV
+XIT2 tb2 t2 VDD GND INV
+XG20 t2  G10 g2  G20b VDD GND AOI21
+XT20 t2  T10 T20b VDD GND NAND2
+XG30 T32 G10 G32 G30b VDD GND AOI21
+XT30 T32 T10 T30b VDD GND NAND2
+* carries c_k = G + T.c0 (c0 or c0' on the input next to the output)
+XC1 tb0  c0b gb0  c1  VDD GND OAI21
+XC2 T10  c0  G10  c2b VDD GND AOI21
+XC3 T20b c0b G20b c3  VDD GND OAI21
+XC4 T30b c0b G30b c4  VDD GND OAI21
+.ends CLA4
+
+.subckt SUM4 p0 p1 p2 p3 c0 c1 c2b c3 s0 s1 s2 s3 VDD GND
+XS0 p0 c0  s0 VDD GND XOR2
+XS1 p1 c1  s1 VDD GND XOR2
+XS2 p2 c2b s2 VDD GND XNOR2
+XS3 p3 c3  s3 VDD GND XOR2
+.ends SUM4
+
+.subckt CLA_ADDER4 a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4 VDD GND
+XPG  a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 gb0 gb1 gb2 gb3 tb0 tb1 tb2 tb3 VDD GND PG4
+XCLA gb0 gb1 gb2 gb3 tb0 tb1 tb2 tb3 c0 c1 c2b c3 c4 VDD GND CLA4
+XSUM p0 p1 p2 p3 c0 c1 c2b c3 s0 s1 s2 s3 VDD GND SUM4
+.ends CLA_ADDER4

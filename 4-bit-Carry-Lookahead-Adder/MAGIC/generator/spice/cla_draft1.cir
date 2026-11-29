@@ -1,0 +1,173 @@
+* 4-bit carry look-ahead adder: P/G block, CLA (carry) block, sum block, and the full adder
+* Uses INV / AND2 / XOR2 from cells.cir. Include TSMC_180nm.txt and cells.cir first.
+* Pin order is always: inputs..., outputs..., VDD, GND
+
+* ---------------- P/G block: p_i = a_i xor b_i, g_i = a_i . b_i ----------------
+.subckt PG4 a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 g0 g1 g2 g3 VDD GND
+XP0 a0 b0 p0 VDD GND XOR2
+XP1 a1 b1 p1 VDD GND XOR2
+XP2 a2 b2 p2 VDD GND XOR2
+XP3 a3 b3 p3 VDD GND XOR2
+XG0 a0 b0 g0 VDD GND AND2
+XG1 a1 b1 g1 VDD GND AND2
+XG2 a2 b2 g2 VDD GND AND2
+XG3 a3 b3 g3 VDD GND AND2
+.ends PG4
+
+* ---------------- CLA block: one complex gate + inverter per carry ----------------
+
+* c1 = g0 + p0c0
+* Output is c1' (complex gate), followed by an inverter. Each transistor's width =
+* (longest series chain it sits in) x unit, so every path pulls as hard as one unit device.
+.subckt CARRY1 g0 p0 c0 c1 VDD GND
+* pull-down (series = AND, parallel = OR): g0 || p0.c0
+Mng0 y g0 GND GND CMOSN L={L} W={1*Wn}
++ AS={2.5*1*Wn*L} AD={2.5*1*Wn*L} PS={5*L+2*1*Wn} PD={5*L+2*1*Wn}
+Mnp0 y p0 x0 GND CMOSN L={L} W={2*Wn}
++ AS={2.5*2*Wn*L} AD={2.5*2*Wn*L} PS={5*L+2*2*Wn} PD={5*L+2*2*Wn}
+Mnc0 x0 c0 GND GND CMOSN L={L} W={2*Wn}
++ AS={2.5*2*Wn*L} AD={2.5*2*Wn*L} PS={5*L+2*2*Wn} PD={5*L+2*2*Wn}
+* pull-up (dual: series <-> parallel): g0'.(p0' || c0')
+Mpg0 m0 g0 VDD VDD CMOSP L={L} W={2*Wp}
++ AS={2.5*2*Wp*L} AD={2.5*2*Wp*L} PS={5*L+2*2*Wp} PD={5*L+2*2*Wp}
+Mpp0 y p0 m0 VDD CMOSP L={L} W={2*Wp}
++ AS={2.5*2*Wp*L} AD={2.5*2*Wp*L} PS={5*L+2*2*Wp} PD={5*L+2*2*Wp}
+Mpc0 y c0 m0 VDD CMOSP L={L} W={2*Wp}
++ AS={2.5*2*Wp*L} AD={2.5*2*Wp*L} PS={5*L+2*2*Wp} PD={5*L+2*2*Wp}
+XI y c1 VDD GND INV
+.ends CARRY1
+
+* c2 = g1 + p1g0 + p1p0c0
+* Output is c2' (complex gate), followed by an inverter. Each transistor's width =
+* (longest series chain it sits in) x unit, so every path pulls as hard as one unit device.
+.subckt CARRY2 g0 g1 p0 p1 c0 c2 VDD GND
+* pull-down (series = AND, parallel = OR): g1 || p1.(g0 || p0.c0)
+Mng1 y g1 GND GND CMOSN L={L} W={1*Wn}
++ AS={2.5*1*Wn*L} AD={2.5*1*Wn*L} PS={5*L+2*1*Wn} PD={5*L+2*1*Wn}
+Mnp1 y p1 x1 GND CMOSN L={L} W={3*Wn}
++ AS={2.5*3*Wn*L} AD={2.5*3*Wn*L} PS={5*L+2*3*Wn} PD={5*L+2*3*Wn}
+Mng0 x1 g0 GND GND CMOSN L={L} W={2*Wn}
++ AS={2.5*2*Wn*L} AD={2.5*2*Wn*L} PS={5*L+2*2*Wn} PD={5*L+2*2*Wn}
+Mnp0 x1 p0 x0 GND CMOSN L={L} W={3*Wn}
++ AS={2.5*3*Wn*L} AD={2.5*3*Wn*L} PS={5*L+2*3*Wn} PD={5*L+2*3*Wn}
+Mnc0 x0 c0 GND GND CMOSN L={L} W={3*Wn}
++ AS={2.5*3*Wn*L} AD={2.5*3*Wn*L} PS={5*L+2*3*Wn} PD={5*L+2*3*Wn}
+* pull-up (dual: series <-> parallel): g1'.(p1' || g0'.(p0' || c0'))
+Mpg1 m1 g1 VDD VDD CMOSP L={L} W={3*Wp}
++ AS={2.5*3*Wp*L} AD={2.5*3*Wp*L} PS={5*L+2*3*Wp} PD={5*L+2*3*Wp}
+Mpp1 y p1 m1 VDD CMOSP L={L} W={2*Wp}
++ AS={2.5*2*Wp*L} AD={2.5*2*Wp*L} PS={5*L+2*2*Wp} PD={5*L+2*2*Wp}
+Mpg0 m0 g0 m1 VDD CMOSP L={L} W={3*Wp}
++ AS={2.5*3*Wp*L} AD={2.5*3*Wp*L} PS={5*L+2*3*Wp} PD={5*L+2*3*Wp}
+Mpp0 y p0 m0 VDD CMOSP L={L} W={3*Wp}
++ AS={2.5*3*Wp*L} AD={2.5*3*Wp*L} PS={5*L+2*3*Wp} PD={5*L+2*3*Wp}
+Mpc0 y c0 m0 VDD CMOSP L={L} W={3*Wp}
++ AS={2.5*3*Wp*L} AD={2.5*3*Wp*L} PS={5*L+2*3*Wp} PD={5*L+2*3*Wp}
+XI y c2 VDD GND INV
+.ends CARRY2
+
+* c3 = g2 + p2g1 + p2p1g0 + p2p1p0c0
+* Output is c3' (complex gate), followed by an inverter. Each transistor's width =
+* (longest series chain it sits in) x unit, so every path pulls as hard as one unit device.
+.subckt CARRY3 g0 g1 g2 p0 p1 p2 c0 c3 VDD GND
+* pull-down (series = AND, parallel = OR): g2 || p2.(g1 || p1.(g0 || p0.c0))
+Mng2 y g2 GND GND CMOSN L={L} W={1*Wn}
++ AS={2.5*1*Wn*L} AD={2.5*1*Wn*L} PS={5*L+2*1*Wn} PD={5*L+2*1*Wn}
+Mnp2 y p2 x2 GND CMOSN L={L} W={4*Wn}
++ AS={2.5*4*Wn*L} AD={2.5*4*Wn*L} PS={5*L+2*4*Wn} PD={5*L+2*4*Wn}
+Mng1 x2 g1 GND GND CMOSN L={L} W={2*Wn}
++ AS={2.5*2*Wn*L} AD={2.5*2*Wn*L} PS={5*L+2*2*Wn} PD={5*L+2*2*Wn}
+Mnp1 x2 p1 x1 GND CMOSN L={L} W={4*Wn}
++ AS={2.5*4*Wn*L} AD={2.5*4*Wn*L} PS={5*L+2*4*Wn} PD={5*L+2*4*Wn}
+Mng0 x1 g0 GND GND CMOSN L={L} W={3*Wn}
++ AS={2.5*3*Wn*L} AD={2.5*3*Wn*L} PS={5*L+2*3*Wn} PD={5*L+2*3*Wn}
+Mnp0 x1 p0 x0 GND CMOSN L={L} W={4*Wn}
++ AS={2.5*4*Wn*L} AD={2.5*4*Wn*L} PS={5*L+2*4*Wn} PD={5*L+2*4*Wn}
+Mnc0 x0 c0 GND GND CMOSN L={L} W={4*Wn}
++ AS={2.5*4*Wn*L} AD={2.5*4*Wn*L} PS={5*L+2*4*Wn} PD={5*L+2*4*Wn}
+* pull-up (dual: series <-> parallel): g2'.(p2' || g1'.(p1' || g0'.(p0' || c0')))
+Mpg2 m2 g2 VDD VDD CMOSP L={L} W={4*Wp}
++ AS={2.5*4*Wp*L} AD={2.5*4*Wp*L} PS={5*L+2*4*Wp} PD={5*L+2*4*Wp}
+Mpp2 y p2 m2 VDD CMOSP L={L} W={2*Wp}
++ AS={2.5*2*Wp*L} AD={2.5*2*Wp*L} PS={5*L+2*2*Wp} PD={5*L+2*2*Wp}
+Mpg1 m1 g1 m2 VDD CMOSP L={L} W={4*Wp}
++ AS={2.5*4*Wp*L} AD={2.5*4*Wp*L} PS={5*L+2*4*Wp} PD={5*L+2*4*Wp}
+Mpp1 y p1 m1 VDD CMOSP L={L} W={3*Wp}
++ AS={2.5*3*Wp*L} AD={2.5*3*Wp*L} PS={5*L+2*3*Wp} PD={5*L+2*3*Wp}
+Mpg0 m0 g0 m1 VDD CMOSP L={L} W={4*Wp}
++ AS={2.5*4*Wp*L} AD={2.5*4*Wp*L} PS={5*L+2*4*Wp} PD={5*L+2*4*Wp}
+Mpp0 y p0 m0 VDD CMOSP L={L} W={4*Wp}
++ AS={2.5*4*Wp*L} AD={2.5*4*Wp*L} PS={5*L+2*4*Wp} PD={5*L+2*4*Wp}
+Mpc0 y c0 m0 VDD CMOSP L={L} W={4*Wp}
++ AS={2.5*4*Wp*L} AD={2.5*4*Wp*L} PS={5*L+2*4*Wp} PD={5*L+2*4*Wp}
+XI y c3 VDD GND INV
+.ends CARRY3
+
+* c4 = g3 + p3g2 + p3p2g1 + p3p2p1g0 + p3p2p1p0c0
+* Output is c4' (complex gate), followed by an inverter. Each transistor's width =
+* (longest series chain it sits in) x unit, so every path pulls as hard as one unit device.
+.subckt CARRY4 g0 g1 g2 g3 p0 p1 p2 p3 c0 c4 VDD GND
+* pull-down (series = AND, parallel = OR): g3 || p3.(g2 || p2.(g1 || p1.(g0 || p0.c0)))
+Mng3 y g3 GND GND CMOSN L={L} W={1*Wn}
++ AS={2.5*1*Wn*L} AD={2.5*1*Wn*L} PS={5*L+2*1*Wn} PD={5*L+2*1*Wn}
+Mnp3 y p3 x3 GND CMOSN L={L} W={5*Wn}
++ AS={2.5*5*Wn*L} AD={2.5*5*Wn*L} PS={5*L+2*5*Wn} PD={5*L+2*5*Wn}
+Mng2 x3 g2 GND GND CMOSN L={L} W={2*Wn}
++ AS={2.5*2*Wn*L} AD={2.5*2*Wn*L} PS={5*L+2*2*Wn} PD={5*L+2*2*Wn}
+Mnp2 x3 p2 x2 GND CMOSN L={L} W={5*Wn}
++ AS={2.5*5*Wn*L} AD={2.5*5*Wn*L} PS={5*L+2*5*Wn} PD={5*L+2*5*Wn}
+Mng1 x2 g1 GND GND CMOSN L={L} W={3*Wn}
++ AS={2.5*3*Wn*L} AD={2.5*3*Wn*L} PS={5*L+2*3*Wn} PD={5*L+2*3*Wn}
+Mnp1 x2 p1 x1 GND CMOSN L={L} W={5*Wn}
++ AS={2.5*5*Wn*L} AD={2.5*5*Wn*L} PS={5*L+2*5*Wn} PD={5*L+2*5*Wn}
+Mng0 x1 g0 GND GND CMOSN L={L} W={4*Wn}
++ AS={2.5*4*Wn*L} AD={2.5*4*Wn*L} PS={5*L+2*4*Wn} PD={5*L+2*4*Wn}
+Mnp0 x1 p0 x0 GND CMOSN L={L} W={5*Wn}
++ AS={2.5*5*Wn*L} AD={2.5*5*Wn*L} PS={5*L+2*5*Wn} PD={5*L+2*5*Wn}
+Mnc0 x0 c0 GND GND CMOSN L={L} W={5*Wn}
++ AS={2.5*5*Wn*L} AD={2.5*5*Wn*L} PS={5*L+2*5*Wn} PD={5*L+2*5*Wn}
+* pull-up (dual: series <-> parallel): g3'.(p3' || g2'.(p2' || g1'.(p1' || g0'.(p0' || c0'))))
+Mpg3 m3 g3 VDD VDD CMOSP L={L} W={5*Wp}
++ AS={2.5*5*Wp*L} AD={2.5*5*Wp*L} PS={5*L+2*5*Wp} PD={5*L+2*5*Wp}
+Mpp3 y p3 m3 VDD CMOSP L={L} W={2*Wp}
++ AS={2.5*2*Wp*L} AD={2.5*2*Wp*L} PS={5*L+2*2*Wp} PD={5*L+2*2*Wp}
+Mpg2 m2 g2 m3 VDD CMOSP L={L} W={5*Wp}
++ AS={2.5*5*Wp*L} AD={2.5*5*Wp*L} PS={5*L+2*5*Wp} PD={5*L+2*5*Wp}
+Mpp2 y p2 m2 VDD CMOSP L={L} W={3*Wp}
++ AS={2.5*3*Wp*L} AD={2.5*3*Wp*L} PS={5*L+2*3*Wp} PD={5*L+2*3*Wp}
+Mpg1 m1 g1 m2 VDD CMOSP L={L} W={5*Wp}
++ AS={2.5*5*Wp*L} AD={2.5*5*Wp*L} PS={5*L+2*5*Wp} PD={5*L+2*5*Wp}
+Mpp1 y p1 m1 VDD CMOSP L={L} W={4*Wp}
++ AS={2.5*4*Wp*L} AD={2.5*4*Wp*L} PS={5*L+2*4*Wp} PD={5*L+2*4*Wp}
+Mpg0 m0 g0 m1 VDD CMOSP L={L} W={5*Wp}
++ AS={2.5*5*Wp*L} AD={2.5*5*Wp*L} PS={5*L+2*5*Wp} PD={5*L+2*5*Wp}
+Mpp0 y p0 m0 VDD CMOSP L={L} W={5*Wp}
++ AS={2.5*5*Wp*L} AD={2.5*5*Wp*L} PS={5*L+2*5*Wp} PD={5*L+2*5*Wp}
+Mpc0 y c0 m0 VDD CMOSP L={L} W={5*Wp}
++ AS={2.5*5*Wp*L} AD={2.5*5*Wp*L} PS={5*L+2*5*Wp} PD={5*L+2*5*Wp}
+XI y c4 VDD GND INV
+.ends CARRY4
+
+* all four carries computed in parallel from p, g and c0
+.subckt CLA4 p0 p1 p2 p3 g0 g1 g2 g3 c0 c1 c2 c3 c4 VDD GND
+XC1 g0 p0 c0 c1 VDD GND CARRY1
+XC2 g0 g1 p0 p1 c0 c2 VDD GND CARRY2
+XC3 g0 g1 g2 p0 p1 p2 c0 c3 VDD GND CARRY3
+XC4 g0 g1 g2 g3 p0 p1 p2 p3 c0 c4 VDD GND CARRY4
+.ends CLA4
+
+* ---------------- Sum block: s_i = p_i xor c_i ----------------
+.subckt SUM4 p0 p1 p2 p3 c0 c1 c2 c3 s0 s1 s2 s3 VDD GND
+XS0 p0 c0 s0 VDD GND XOR2
+XS1 p1 c1 s1 VDD GND XOR2
+XS2 p2 c2 s2 VDD GND XOR2
+XS3 p3 c3 s3 VDD GND XOR2
+.ends SUM4
+
+* ---------------- Complete 4-bit CLA adder (Fig. 1(ii)) ----------------
+.subckt CLA_ADDER4 a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4 VDD GND
+XPG  a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 g0 g1 g2 g3 VDD GND PG4
+XCLA p0 p1 p2 p3 g0 g1 g2 g3 c0 c1 c2 c3 c4 VDD GND CLA4
+XSUM p0 p1 p2 p3 c0 c1 c2 c3 s0 s1 s2 s3 VDD GND SUM4
+.ends CLA_ADDER4
+

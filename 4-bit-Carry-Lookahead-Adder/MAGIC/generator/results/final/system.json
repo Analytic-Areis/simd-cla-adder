@@ -1,0 +1,146 @@
+{
+ "layout": {
+  "drc": 0,
+  "lvs": true,
+  "lvs_message": "match: 332 merged devices, 199 nets",
+  "width_lambda": 1270,
+  "height_lambda": 728,
+  "area_um2": 7488.9
+ },
+ "placements": [],
+ "vectors": 324,
+ "wire_cap_ff": 679.2,
+ "schematic": {
+  "min_period_ps": 757.8,
+  "fmax_ghz": 1.3196,
+  "errors_at_limit": 0,
+  "pavg_mw_random": 3.5666,
+  "history": [
+   [
+    875.0,
+    0
+   ],
+   [
+    687.5,
+    80
+   ],
+   [
+    781.25,
+    0
+   ],
+   [
+    734.38,
+    21
+   ],
+   [
+    757.81,
+    0
+   ],
+   [
+    746.09,
+    8
+   ],
+   [
+    751.95,
+    6
+   ],
+   [
+    754.88,
+    2
+   ]
+  ]
+ },
+ "postlayout": {
+  "min_period_ps": 880.9,
+  "fmax_ghz": 1.1353,
+  "errors_at_limit": 0,
+  "pavg_mw_random": 3.6014,
+  "history": [
+   [
+    875.0,
+    6
+   ],
+   [
+    1062.5,
+    0
+   ],
+   [
+    968.75,
+    0
+   ],
+   [
+    921.88,
+    0
+   ],
+   [
+    898.44,
+    0
+   ],
+   [
+    886.72,
+    0
+   ],
+   [
+    880.86,
+    0
+   ],
+   [
+    877.93,
+    2
+   ]
+  ]
+ },
+ "course": {
+  "tpd_max_ps": 693.74,
+  "tsetup_ps": 28.0,
+  "thold_ps": 41.0,
+  "tcq_ps": 172.6,
+  "T_course_ps": 762.7,
+  "fmax_course_ghz": 1.3111,
+  "T_physical_ps": 894.3,
+  "fmax_physical_ghz": 1.1181,
+  "errors_at_course_formula": 202,
+  "note_at_course_formula": "vector 4: q_s2=1.80, wanted 0",
+  "pavg_mw_at_course_formula": 4.0873
+ },
+ "power": {
+  "period_ps": 880.9,
+  "frequency_ghz": 1.1352,
+  "vdd": 1.8,
+  "critical_and_random": {
+   "cycles": 324,
+   "errors": 0,
+   "pavg_mw": 3.6012,
+   "energy_per_cycle_pj": 3.172,
+   "pdp_fj": 2498.3,
+   "interval_ns": [
+    2.643,
+    288.935
+   ]
+  },
+  "hint_vector_toggling": {
+   "cycles": 80,
+   "errors": 0,
+   "pavg_mw": 2.4127,
+   "energy_per_cycle_pj": 2.125,
+   "pdp_fj": 1673.79,
+   "interval_ns": [
+    2.643,
+    73.996
+   ]
+  },
+  "inputs_constant": {
+   "cycles": 40,
+   "errors": 0,
+   "pavg_mw": 0.8311,
+   "energy_per_cycle_pj": 0.732,
+   "pdp_fj": 576.59,
+   "interval_ns": [
+    2.643,
+    38.76
+   ]
+  }
+ },
+ "adp_um2_ps_adder": 2706696.0,
+ "adp_um2_ps_registered": 5195349.0
+}

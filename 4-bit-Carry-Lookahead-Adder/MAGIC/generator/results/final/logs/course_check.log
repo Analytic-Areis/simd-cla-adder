@@ -1,0 +1,30 @@
+{
+ "method": "all 261,632 ordered input-state pairs on each netlist (1 ns per state), then the 300 slowest re-run at 2 ns per state from a settled start and after 3 random 20-state histories; highest kept",
+ "changes": 261632,
+ "functional_errors_post": 0,
+ "functional_errors_sch": 0,
+ "tpd_max_ps": 693.74,
+ "tpd_max_sch_ps": 610.79,
+ "worst": {
+  "before": "A=0001 B=0001 C0=1",
+  "after": "A=1111 B=1001 C0=0",
+  "output": "s3",
+  "out_edge": "rise",
+  "inputs_changed": 5,
+  "timed_from": "c0 fall"
+ },
+ "worst_sch": {
+  "before": "A=0001 B=0001 C0=1",
+  "after": "A=1111 B=1001 C0=0",
+  "output": "s3",
+  "inputs_changed": 5
+ },
+ "tsetup_ps": 28.0,
+ "thold_ps": 41.0,
+ "tcq_ps": 172.6,
+ "T_course_ps": 762.74,
+ "fmax_course_ghz": 1.3111,
+ "errors_at_course_formula": 114,
+ "T_physical_ps": 894.34,
+ "fmax_physical_ghz": 1.1181
+}

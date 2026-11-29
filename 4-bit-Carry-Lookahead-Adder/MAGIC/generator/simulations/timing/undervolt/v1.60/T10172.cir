@@ -1,0 +1,2098 @@
+* Registered system at T=1017.2 ps
+.include ../../../../spice/models/TSMC_180nm.txt
+.options reltol=1e-4
+VDD vdd_core gnd 1.6
+Vsense vdd_core vdd 0
+VTB vtb gnd 1.6
+.subckt cla4_reg_1clk d_a0 d_a1 d_a2 d_a3 d_b0 d_b1 d_b2 d_b3 d_c0 q_s0 q_s1 q_s2 q_s3 q_c4 clk vdd gnd
+X0 d_a0 d_a1 d_a2 d_a3 d_b0 d_b1 d_b2 d_b3 d_c0 clk clk clk clk clk q_s0 q_s1 q_s2 q_s3 q_c4 vdd gnd cla4_reg
+.ends
+* NGSPICE file created from cla4_reg.ext - technology: scmos
+
+.subckt cla4_reg d_a0 d_a1 d_a2 d_a3 d_b0 d_b1 d_b2 d_b3 d_c0 clk_r0 clk_r1 clk_r2  clk_r3 clk_r4 q_s0 q_s1 q_s2 q_s3 q_c4 VDD GND
+M1000 VDD dff_tspc_opt_12/a_12_60# oai21_x1_3/b VDD CMOSP w=2.7u l=0.18u   ad=1.944p pd=4.14u as=2.43p ps=7.2u
+M1001 dff_tspc_opt_12/a_12_60# clk_r4 dff_tspc_opt_12/a_123_16# Gnd CMOSN w=2.25u l=0.18u   ad=2.025p pd=6.3u as=1.5471p ps=3.69u
+M1002 dff_tspc_opt_12/a_123_16# dff_tspc_opt_12/a_87_16# GND Gnd CMOSN w=1.98u l=0.18u   ad=1.5471p pd=3.69u as=1.782p ps=5.76u
+M1003 dff_tspc_opt_12/a_69_16# clk_r4 GND Gnd CMOSN w=2.52u l=0.18u   ad=1.62p pd=3.96u as=1.377p ps=3.96u
+M1004 dff_tspc_opt_12/a_39_16# d_b1 dff_tspc_opt_12/a_33_90# VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=1.944p ps=4.14u
+M1005 dff_tspc_opt_12/a_33_90# clk_r4 VDD VDD CMOSP w=2.7u l=0.18u   ad=1.944p pd=4.14u as=1.944p ps=4.14u
+M1006 GND dff_tspc_opt_12/a_12_60# oai21_x1_3/b Gnd CMOSN w=2.97u l=0.18u   ad=2.673p pd=7.74u as=2.673p ps=7.74u
+M1007 dff_tspc_opt_12/a_87_16# dff_tspc_opt_12/a_39_16# dff_tspc_opt_12/a_69_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=1.62p ps=3.96u
+M1008 VDD clk_r4 dff_tspc_opt_12/a_87_16# VDD CMOSP w=0.54u l=0.18u   ad=1.3608p pd=4.14u as=0.486p ps=2.88u
+M1009 dff_tspc_opt_12/a_12_60# dff_tspc_opt_12/a_87_16# VDD VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=1.3608p ps=4.14u
+M1010 GND d_b1 dff_tspc_opt_12/a_39_16# Gnd CMOSN w=0.9u l=0.18u   ad=1.377p pd=3.96u as=0.81p ps=3.6u
+M1011 VDD dff_tspc_opt_13/a_12_60# oai21_x1_4/b VDD CMOSP w=2.7u l=0.18u   ad=0.21403n pd=0.56772m as=2.43p ps=7.2u
+M1012 dff_tspc_opt_13/a_12_60# clk_r4 dff_tspc_opt_13/a_123_16# Gnd CMOSN w=2.25u l=0.18u   ad=2.025p pd=6.3u as=3.0942p ps=7.38u
+M1013 dff_tspc_opt_13/a_123_16# dff_tspc_opt_13/a_87_16# GND Gnd CMOSN w=1.98u l=0.18u   ad=0 pd=0 as=0.15746n ps=0.4914m
+M1014 dff_tspc_opt_13/a_69_16# clk_r4 GND Gnd CMOSN w=2.52u l=0.18u   ad=3.24p pd=7.92u as=0 ps=0
+M1015 dff_tspc_opt_13/a_39_16# d_b2 dff_tspc_opt_13/a_33_90# VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=3.888p ps=8.28u
+M1016 dff_tspc_opt_13/a_33_90# clk_r4 VDD VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1017 GND dff_tspc_opt_13/a_12_60# oai21_x1_4/b Gnd CMOSN w=2.97u l=0.18u   ad=0 pd=0 as=2.673p ps=7.74u
+M1018 dff_tspc_opt_13/a_87_16# dff_tspc_opt_13/a_39_16# dff_tspc_opt_13/a_69_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1019 VDD clk_r4 dff_tspc_opt_13/a_87_16# VDD CMOSP w=0.54u l=0.18u   ad=0 pd=0 as=0.486p ps=2.88u
+M1020 dff_tspc_opt_13/a_12_60# dff_tspc_opt_13/a_87_16# VDD VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=0 ps=0
+M1021 GND d_b2 dff_tspc_opt_13/a_39_16# Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1022 GND oai21_x1_2/b aoi21_x1_0/a_15_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.053p pd=3.24u as=1.296p ps=3.24u
+M1023 VDD oai21_x1_2/a aoi21_x1_0/a_3_80# VDD CMOSP w=3.6u l=0.18u   ad=2.592p pd=5.04u as=3.24p ps=9u
+M1024 aoi21_x1_0/a_15_16# oai21_x1_2/a aoi21_x1_0/y Gnd CMOSN w=1.8u l=0.18u   ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1025 aoi21_x1_0/y nor2_x1_2/y aoi21_x1_0/a_3_80# VDD CMOSP w=3.6u l=0.18u   ad=3.24p pd=9u as=2.592p ps=5.04u
+M1026 aoi21_x1_0/a_3_80# oai21_x1_2/b VDD VDD CMOSP w=3.6u l=0.18u   ad=2.592p pd=5.04u as=2.592p ps=5.04u
+M1027 aoi21_x1_0/y nor2_x1_2/y GND Gnd CMOSN w=0.9u l=0.18u   ad=0.81p pd=3.6u as=1.053p ps=3.24u
+M1028 VDD inv_x1_0/a inv_x1_0/y VDD CMOSP w=1.8u l=0.18u   ad=1.62p pd=5.4u as=1.62p ps=5.4u
+M1029 GND inv_x1_0/a inv_x1_0/y Gnd CMOSN w=0.9u l=0.18u   ad=0.81p pd=3.6u as=0.81p ps=3.6u
+M1030 GND oai21_x1_3/b aoi21_x1_1/a_15_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=2.592p ps=6.48u
+M1031 VDD oai21_x1_3/a aoi21_x1_1/a_3_80# VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=8.424p ps=19.08u
+M1032 aoi21_x1_1/a_15_16# oai21_x1_3/a aoi21_x1_1/y Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=2.835p ps=11.7u
+M1033 aoi21_x1_1/y nor2_x1_3/y aoi21_x1_1/a_3_80# VDD CMOSP w=3.6u l=0.18u   ad=4.05p pd=13.5u as=0 ps=0
+M1034 aoi21_x1_1/a_3_80# oai21_x1_3/b VDD VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1035 aoi21_x1_1/y nor2_x1_3/y GND Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1036 VDD inv_x1_2/a inv_x1_2/y VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=1.62p ps=5.4u
+M1037 GND inv_x1_2/a inv_x1_2/y Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1038 VDD inv_x1_1/a inv_x1_1/y VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=1.62p ps=5.4u
+M1039 GND inv_x1_1/a inv_x1_1/y Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1040 GND oai21_x1_5/b aoi21_x1_3/a_15_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=2.592p ps=6.48u
+M1041 VDD oai21_x1_5/a aoi21_x1_3/a_3_80# VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=8.424p ps=19.08u
+M1042 aoi21_x1_3/a_15_16# oai21_x1_5/a aoi21_x1_3/y Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=2.835p ps=11.7u
+M1043 aoi21_x1_3/y nor2_x1_5/y aoi21_x1_3/a_3_80# VDD CMOSP w=3.6u l=0.18u   ad=4.05p pd=13.5u as=0 ps=0
+M1044 aoi21_x1_3/a_3_80# oai21_x1_5/b VDD VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1045 aoi21_x1_3/y nor2_x1_5/y GND Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1046 GND oai21_x1_4/b aoi21_x1_2/a_15_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=2.592p ps=6.48u
+M1047 VDD oai21_x1_4/a aoi21_x1_2/a_3_80# VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=8.424p ps=19.08u
+M1048 aoi21_x1_2/a_15_16# oai21_x1_4/a aoi21_x1_2/y Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=2.835p ps=11.7u
+M1049 aoi21_x1_2/y inv_x1_4/a aoi21_x1_2/a_3_80# VDD CMOSP w=3.6u l=0.18u   ad=4.05p pd=13.5u as=0 ps=0
+M1050 aoi21_x1_2/a_3_80# oai21_x1_4/b VDD VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1051 aoi21_x1_2/y inv_x1_4/a GND Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1052 oai21_fnp_x1_0/a_3_16# inv_x1_0/y GND Gnd CMOSN w=1.8u l=0.18u   ad=1.296p pd=3.24u as=1.296p ps=3.24u
+M1053 oai21_fnp_x1_0/a_15_80# nand2_x1_1/y oai21_fnp_x1_0/y VDD CMOSP w=3.6u l=0.18u   ad=2.592p pd=5.04u as=3.24p ps=9u
+M1054 oai21_fnp_x1_0/y oai21_fnp_x1_0/c VDD VDD CMOSP w=1.8u l=0.18u   ad=1.62p pd=5.4u as=2.106p ps=5.04u
+M1055 GND nand2_x1_1/y oai21_fnp_x1_0/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1056 VDD inv_x1_0/y oai21_fnp_x1_0/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=2.106p pd=5.04u as=2.592p ps=5.04u
+M1057 oai21_fnp_x1_0/y oai21_fnp_x1_0/c oai21_fnp_x1_0/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=1.296p ps=3.24u
+M1058 VDD inv_x1_3/a inv_x1_3/y VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=1.62p ps=5.4u
+M1059 GND inv_x1_3/a inv_x1_3/y Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1060 VDD inv_x1_4/a inv_x1_4/y VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=1.62p ps=5.4u
+M1061 GND inv_x1_4/a inv_x1_4/y Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1062 VDD dff_tspc_opt_0/a_12_60# q_s0 VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=2.43p ps=7.2u
+M1063 dff_tspc_opt_0/a_12_60# clk_r0 dff_tspc_opt_0/a_123_16# Gnd CMOSN w=2.25u l=0.18u   ad=2.025p pd=6.3u as=3.0942p ps=7.38u
+M1064 dff_tspc_opt_0/a_123_16# dff_tspc_opt_0/a_87_16# GND Gnd CMOSN w=1.98u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1065 dff_tspc_opt_0/a_69_16# clk_r0 GND Gnd CMOSN w=2.52u l=0.18u   ad=3.24p pd=7.92u as=0 ps=0
+M1066 dff_tspc_opt_0/a_39_16# xor_tg6_x1_0/s dff_tspc_opt_0/a_33_90# VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=3.888p ps=8.28u
+M1067 dff_tspc_opt_0/a_33_90# clk_r0 VDD VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1068 GND dff_tspc_opt_0/a_12_60# q_s0 Gnd CMOSN w=2.97u l=0.18u   ad=0 pd=0 as=2.673p ps=7.74u
+M1069 dff_tspc_opt_0/a_87_16# dff_tspc_opt_0/a_39_16# dff_tspc_opt_0/a_69_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1070 VDD clk_r0 dff_tspc_opt_0/a_87_16# VDD CMOSP w=0.54u l=0.18u   ad=0 pd=0 as=0.486p ps=2.88u
+M1071 dff_tspc_opt_0/a_12_60# dff_tspc_opt_0/a_87_16# VDD VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=0 ps=0
+M1072 GND xor_tg6_x1_0/s dff_tspc_opt_0/a_39_16# Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1073 VDD dff_tspc_opt_1/a_12_60# q_s1 VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=2.43p ps=7.2u
+M1074 dff_tspc_opt_1/a_12_60# clk_r0 dff_tspc_opt_1/a_123_16# Gnd CMOSN w=2.25u l=0.18u   ad=2.025p pd=6.3u as=3.0942p ps=7.38u
+M1075 dff_tspc_opt_1/a_123_16# dff_tspc_opt_1/a_87_16# GND Gnd CMOSN w=1.98u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1076 dff_tspc_opt_1/a_69_16# clk_r0 GND Gnd CMOSN w=2.52u l=0.18u   ad=3.24p pd=7.92u as=0 ps=0
+M1077 dff_tspc_opt_1/a_39_16# xor_tg6_x1_1/s dff_tspc_opt_1/a_33_90# VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=3.888p ps=8.28u
+M1078 dff_tspc_opt_1/a_33_90# clk_r0 VDD VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1079 GND dff_tspc_opt_1/a_12_60# q_s1 Gnd CMOSN w=2.97u l=0.18u   ad=0 pd=0 as=2.673p ps=7.74u
+M1080 dff_tspc_opt_1/a_87_16# dff_tspc_opt_1/a_39_16# dff_tspc_opt_1/a_69_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1081 VDD clk_r0 dff_tspc_opt_1/a_87_16# VDD CMOSP w=0.54u l=0.18u   ad=0 pd=0 as=0.486p ps=2.88u
+M1082 dff_tspc_opt_1/a_12_60# dff_tspc_opt_1/a_87_16# VDD VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=0 ps=0
+M1083 GND xor_tg6_x1_1/s dff_tspc_opt_1/a_39_16# Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1084 VDD dff_tspc_opt_3/a_12_60# q_s3 VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=2.43p ps=7.2u
+M1085 dff_tspc_opt_3/a_12_60# clk_r0 dff_tspc_opt_3/a_123_16# Gnd CMOSN w=2.25u l=0.18u   ad=2.025p pd=6.3u as=3.0942p ps=7.38u
+M1086 dff_tspc_opt_3/a_123_16# dff_tspc_opt_3/a_87_16# GND Gnd CMOSN w=1.98u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1087 dff_tspc_opt_3/a_69_16# clk_r0 GND Gnd CMOSN w=2.52u l=0.18u   ad=3.24p pd=7.92u as=0 ps=0
+M1088 dff_tspc_opt_3/a_39_16# xor_tg6_x1_3/s dff_tspc_opt_3/a_33_90# VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=3.888p ps=8.28u
+M1089 dff_tspc_opt_3/a_33_90# clk_r0 VDD VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1090 GND dff_tspc_opt_3/a_12_60# q_s3 Gnd CMOSN w=2.97u l=0.18u   ad=0 pd=0 as=2.673p ps=7.74u
+M1091 dff_tspc_opt_3/a_87_16# dff_tspc_opt_3/a_39_16# dff_tspc_opt_3/a_69_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1092 VDD clk_r0 dff_tspc_opt_3/a_87_16# VDD CMOSP w=0.54u l=0.18u   ad=0 pd=0 as=0.486p ps=2.88u
+M1093 dff_tspc_opt_3/a_12_60# dff_tspc_opt_3/a_87_16# VDD VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=0 ps=0
+M1094 GND xor_tg6_x1_3/s dff_tspc_opt_3/a_39_16# Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1095 VDD dff_tspc_opt_2/a_12_60# q_s2 VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=2.43p ps=7.2u
+M1096 dff_tspc_opt_2/a_12_60# clk_r0 dff_tspc_opt_2/a_123_16# Gnd CMOSN w=2.25u l=0.18u   ad=2.025p pd=6.3u as=3.0942p ps=7.38u
+M1097 dff_tspc_opt_2/a_123_16# dff_tspc_opt_2/a_87_16# GND Gnd CMOSN w=1.98u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1098 dff_tspc_opt_2/a_69_16# clk_r0 GND Gnd CMOSN w=2.52u l=0.18u   ad=3.24p pd=7.92u as=0 ps=0
+M1099 dff_tspc_opt_2/a_39_16# xor_tg6_x1_2/s dff_tspc_opt_2/a_33_90# VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=3.888p ps=8.28u
+M1100 dff_tspc_opt_2/a_33_90# clk_r0 VDD VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1101 GND dff_tspc_opt_2/a_12_60# q_s2 Gnd CMOSN w=2.97u l=0.18u   ad=0 pd=0 as=2.673p ps=7.74u
+M1102 dff_tspc_opt_2/a_87_16# dff_tspc_opt_2/a_39_16# dff_tspc_opt_2/a_69_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1103 VDD clk_r0 dff_tspc_opt_2/a_87_16# VDD CMOSP w=0.54u l=0.18u   ad=0 pd=0 as=0.486p ps=2.88u
+M1104 dff_tspc_opt_2/a_12_60# dff_tspc_opt_2/a_87_16# VDD VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=0 ps=0
+M1105 GND xor_tg6_x1_2/s dff_tspc_opt_2/a_39_16# Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1106 VDD dff_tspc_opt_4/a_12_60# inv_x1_0/a VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=2.43p ps=7.2u
+M1107 dff_tspc_opt_4/a_12_60# clk_r1 dff_tspc_opt_4/a_123_16# Gnd CMOSN w=2.25u l=0.18u   ad=2.025p pd=6.3u as=3.0942p ps=7.38u
+M1108 dff_tspc_opt_4/a_123_16# dff_tspc_opt_4/a_87_16# GND Gnd CMOSN w=1.98u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1109 dff_tspc_opt_4/a_69_16# clk_r1 GND Gnd CMOSN w=2.52u l=0.18u   ad=3.24p pd=7.92u as=0 ps=0
+M1110 dff_tspc_opt_4/a_39_16# d_c0 dff_tspc_opt_4/a_33_90# VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=3.888p ps=8.28u
+M1111 dff_tspc_opt_4/a_33_90# clk_r1 VDD VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1112 GND dff_tspc_opt_4/a_12_60# inv_x1_0/a Gnd CMOSN w=2.97u l=0.18u   ad=0 pd=0 as=2.673p ps=7.74u
+M1113 dff_tspc_opt_4/a_87_16# dff_tspc_opt_4/a_39_16# dff_tspc_opt_4/a_69_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1114 VDD clk_r1 dff_tspc_opt_4/a_87_16# VDD CMOSP w=0.54u l=0.18u   ad=0 pd=0 as=0.486p ps=2.88u
+M1115 dff_tspc_opt_4/a_12_60# dff_tspc_opt_4/a_87_16# VDD VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=0 ps=0
+M1116 GND d_c0 dff_tspc_opt_4/a_39_16# Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1117 VDD dff_tspc_opt_5/a_12_60# q_c4 VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=2.43p ps=7.2u
+M1118 dff_tspc_opt_5/a_12_60# clk_r1 dff_tspc_opt_5/a_123_16# Gnd CMOSN w=2.25u l=0.18u   ad=2.025p pd=6.3u as=3.0942p ps=7.38u
+M1119 dff_tspc_opt_5/a_123_16# dff_tspc_opt_5/a_87_16# GND Gnd CMOSN w=1.98u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1120 dff_tspc_opt_5/a_69_16# clk_r1 GND Gnd CMOSN w=2.52u l=0.18u   ad=3.24p pd=7.92u as=0 ps=0
+M1121 dff_tspc_opt_5/a_39_16# oai21_fnp_x1_0/y dff_tspc_opt_5/a_33_90# VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=3.888p ps=8.28u
+M1122 dff_tspc_opt_5/a_33_90# clk_r1 VDD VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1123 GND dff_tspc_opt_5/a_12_60# q_c4 Gnd CMOSN w=2.97u l=0.18u   ad=0 pd=0 as=2.673p ps=7.74u
+M1124 dff_tspc_opt_5/a_87_16# dff_tspc_opt_5/a_39_16# dff_tspc_opt_5/a_69_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1125 VDD clk_r1 dff_tspc_opt_5/a_87_16# VDD CMOSP w=0.54u l=0.18u   ad=0 pd=0 as=0.486p ps=2.88u
+M1126 dff_tspc_opt_5/a_12_60# dff_tspc_opt_5/a_87_16# VDD VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=0 ps=0
+M1127 GND oai21_fnp_x1_0/y dff_tspc_opt_5/a_39_16# Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1128 VDD dff_tspc_opt_6/a_12_60# oai21_x1_5/b VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=2.43p ps=7.2u
+M1129 dff_tspc_opt_6/a_12_60# clk_r2 dff_tspc_opt_6/a_123_16# Gnd CMOSN w=2.25u l=0.18u   ad=2.025p pd=6.3u as=3.0942p ps=7.38u
+M1130 dff_tspc_opt_6/a_123_16# dff_tspc_opt_6/a_87_16# GND Gnd CMOSN w=1.98u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1131 dff_tspc_opt_6/a_69_16# clk_r2 GND Gnd CMOSN w=2.52u l=0.18u   ad=3.24p pd=7.92u as=0 ps=0
+M1132 dff_tspc_opt_6/a_39_16# d_b3 dff_tspc_opt_6/a_33_90# VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=3.888p ps=8.28u
+M1133 dff_tspc_opt_6/a_33_90# clk_r2 VDD VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1134 GND dff_tspc_opt_6/a_12_60# oai21_x1_5/b Gnd CMOSN w=2.97u l=0.18u   ad=0 pd=0 as=2.673p ps=7.74u
+M1135 dff_tspc_opt_6/a_87_16# dff_tspc_opt_6/a_39_16# dff_tspc_opt_6/a_69_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1136 VDD clk_r2 dff_tspc_opt_6/a_87_16# VDD CMOSP w=0.54u l=0.18u   ad=0 pd=0 as=0.486p ps=2.88u
+M1137 dff_tspc_opt_6/a_12_60# dff_tspc_opt_6/a_87_16# VDD VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=0 ps=0
+M1138 GND d_b3 dff_tspc_opt_6/a_39_16# Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1139 oai21_x1_0/a_3_16# inv_x1_0/y oai21_x1_0/y Gnd CMOSN w=1.8u l=0.18u   ad=1.296p pd=3.24u as=1.296p ps=3.24u
+M1140 oai21_x1_0/a_15_80# nor2_x1_2/y VDD VDD CMOSP w=3.6u l=0.18u   ad=2.592p pd=5.04u as=3.24p ps=9u
+M1141 VDD oai21_x1_2/c oai21_x1_0/y VDD CMOSP w=1.8u l=0.18u   ad=1.62p pd=5.4u as=2.106p ps=5.04u
+M1142 oai21_x1_0/y nor2_x1_2/y oai21_x1_0/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1143 oai21_x1_0/y inv_x1_0/y oai21_x1_0/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=2.106p pd=5.04u as=2.592p ps=5.04u
+M1144 GND oai21_x1_2/c oai21_x1_0/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=1.296p ps=3.24u
+M1145 VDD dff_tspc_opt_7/a_12_60# oai21_x1_5/a VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=2.43p ps=7.2u
+M1146 dff_tspc_opt_7/a_12_60# clk_r3 dff_tspc_opt_7/a_123_16# Gnd CMOSN w=2.25u l=0.18u   ad=2.025p pd=6.3u as=3.0942p ps=7.38u
+M1147 dff_tspc_opt_7/a_123_16# dff_tspc_opt_7/a_87_16# GND Gnd CMOSN w=1.98u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1148 dff_tspc_opt_7/a_69_16# clk_r3 GND Gnd CMOSN w=2.52u l=0.18u   ad=3.24p pd=7.92u as=0 ps=0
+M1149 dff_tspc_opt_7/a_39_16# d_a3 dff_tspc_opt_7/a_33_90# VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=3.888p ps=8.28u
+M1150 dff_tspc_opt_7/a_33_90# clk_r3 VDD VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1151 GND dff_tspc_opt_7/a_12_60# oai21_x1_5/a Gnd CMOSN w=2.97u l=0.18u   ad=0 pd=0 as=2.673p ps=7.74u
+M1152 dff_tspc_opt_7/a_87_16# dff_tspc_opt_7/a_39_16# dff_tspc_opt_7/a_69_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1153 VDD clk_r3 dff_tspc_opt_7/a_87_16# VDD CMOSP w=0.54u l=0.18u   ad=0 pd=0 as=0.486p ps=2.88u
+M1154 dff_tspc_opt_7/a_12_60# dff_tspc_opt_7/a_87_16# VDD VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=0 ps=0
+M1155 GND d_a3 dff_tspc_opt_7/a_39_16# Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1156 oai21_x1_1/a_3_16# inv_x1_3/a oai21_x1_1/y Gnd CMOSN w=1.8u l=0.18u   ad=4.212p pd=11.88u as=2.592p ps=6.48u
+M1157 oai21_x1_1/a_15_80# nor2_x1_5/y VDD VDD CMOSP w=3.6u l=0.18u   ad=5.184p pd=10.08u as=0 ps=0
+M1158 VDD oai21_x1_5/c oai21_x1_1/y VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=4.212p ps=10.08u
+M1159 oai21_x1_1/y nor2_x1_5/y oai21_x1_1/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1160 oai21_x1_1/y inv_x1_3/a oai21_x1_1/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1161 GND oai21_x1_5/c oai21_x1_1/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1162 VDD dff_tspc_opt_8/a_12_60# oai21_x1_2/a VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=2.43p ps=7.2u
+M1163 dff_tspc_opt_8/a_12_60# clk_r4 dff_tspc_opt_8/a_123_16# Gnd CMOSN w=2.25u l=0.18u   ad=2.025p pd=6.3u as=3.0942p ps=7.38u
+M1164 dff_tspc_opt_8/a_123_16# dff_tspc_opt_8/a_87_16# GND Gnd CMOSN w=1.98u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1165 dff_tspc_opt_8/a_69_16# clk_r4 GND Gnd CMOSN w=2.52u l=0.18u   ad=3.24p pd=7.92u as=0 ps=0
+M1166 dff_tspc_opt_8/a_39_16# d_a0 dff_tspc_opt_8/a_33_90# VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=3.888p ps=8.28u
+M1167 dff_tspc_opt_8/a_33_90# clk_r4 VDD VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1168 GND dff_tspc_opt_8/a_12_60# oai21_x1_2/a Gnd CMOSN w=2.97u l=0.18u   ad=0 pd=0 as=2.673p ps=7.74u
+M1169 dff_tspc_opt_8/a_87_16# dff_tspc_opt_8/a_39_16# dff_tspc_opt_8/a_69_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1170 VDD clk_r4 dff_tspc_opt_8/a_87_16# VDD CMOSP w=0.54u l=0.18u   ad=0 pd=0 as=0.486p ps=2.88u
+M1171 dff_tspc_opt_8/a_12_60# dff_tspc_opt_8/a_87_16# VDD VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=0 ps=0
+M1172 GND d_a0 dff_tspc_opt_8/a_39_16# Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1173 oai21_x1_2/a_3_16# oai21_x1_2/b oai21_x1_2/y Gnd CMOSN w=1.8u l=0.18u   ad=4.212p pd=11.88u as=2.997p ps=9.18u
+M1174 oai21_x1_2/a_15_80# oai21_x1_2/a VDD VDD CMOSP w=3.6u l=0.18u   ad=5.184p pd=10.08u as=0 ps=0
+M1175 VDD oai21_x1_2/c oai21_x1_2/y VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=5.022p ps=14.58u
+M1176 oai21_x1_2/y oai21_x1_2/a oai21_x1_2/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1177 oai21_x1_2/y oai21_x1_2/b oai21_x1_2/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1178 GND oai21_x1_2/c oai21_x1_2/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1179 VDD dff_tspc_opt_9/a_12_60# oai21_x1_3/a VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=2.43p ps=7.2u
+M1180 dff_tspc_opt_9/a_12_60# clk_r4 dff_tspc_opt_9/a_123_16# Gnd CMOSN w=2.25u l=0.18u   ad=2.025p pd=6.3u as=3.0942p ps=7.38u
+M1181 dff_tspc_opt_9/a_123_16# dff_tspc_opt_9/a_87_16# GND Gnd CMOSN w=1.98u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1182 dff_tspc_opt_9/a_69_16# clk_r4 GND Gnd CMOSN w=2.52u l=0.18u   ad=3.24p pd=7.92u as=0 ps=0
+M1183 dff_tspc_opt_9/a_39_16# d_a1 dff_tspc_opt_9/a_33_90# VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=3.888p ps=8.28u
+M1184 dff_tspc_opt_9/a_33_90# clk_r4 VDD VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1185 GND dff_tspc_opt_9/a_12_60# oai21_x1_3/a Gnd CMOSN w=2.97u l=0.18u   ad=0 pd=0 as=2.673p ps=7.74u
+M1186 dff_tspc_opt_9/a_87_16# dff_tspc_opt_9/a_39_16# dff_tspc_opt_9/a_69_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1187 VDD clk_r4 dff_tspc_opt_9/a_87_16# VDD CMOSP w=0.54u l=0.18u   ad=0 pd=0 as=0.486p ps=2.88u
+M1188 dff_tspc_opt_9/a_12_60# dff_tspc_opt_9/a_87_16# VDD VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=0 ps=0
+M1189 GND d_a1 dff_tspc_opt_9/a_39_16# Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1190 oai21_x1_3/a_3_16# oai21_x1_3/b oai21_x1_3/y Gnd CMOSN w=1.8u l=0.18u   ad=4.212p pd=11.88u as=2.997p ps=9.18u
+M1191 oai21_x1_3/a_15_80# oai21_x1_3/a VDD VDD CMOSP w=3.6u l=0.18u   ad=5.184p pd=10.08u as=0 ps=0
+M1192 VDD oai21_x1_3/c oai21_x1_3/y VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=5.022p ps=14.58u
+M1193 oai21_x1_3/y oai21_x1_3/a oai21_x1_3/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1194 oai21_x1_3/y oai21_x1_3/b oai21_x1_3/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1195 GND oai21_x1_3/c oai21_x1_3/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1196 oai21_x1_4/a_3_16# oai21_x1_4/b oai21_x1_4/y Gnd CMOSN w=1.8u l=0.18u   ad=4.212p pd=11.88u as=2.997p ps=9.18u
+M1197 oai21_x1_4/a_15_80# oai21_x1_4/a VDD VDD CMOSP w=3.6u l=0.18u   ad=5.184p pd=10.08u as=0 ps=0
+M1198 VDD inv_x1_3/a oai21_x1_4/y VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=5.022p ps=14.58u
+M1199 oai21_x1_4/y oai21_x1_4/a oai21_x1_4/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1200 oai21_x1_4/y oai21_x1_4/b oai21_x1_4/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1201 GND inv_x1_3/a oai21_x1_4/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1202 GND inv_x1_2/a nand2_x1_0/a_15_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=1.296p ps=3.24u
+M1203 VDD inv_x1_4/y nand2_x1_0/y VDD CMOSP w=1.8u l=0.18u   ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1204 nand2_x1_0/y inv_x1_2/a VDD VDD CMOSP w=1.8u l=0.18u   ad=1.62p pd=5.4u as=1.296p ps=3.24u
+M1205 nand2_x1_0/a_15_16# inv_x1_4/y nand2_x1_0/y Gnd CMOSN w=1.8u l=0.18u   ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1206 oai21_x1_5/a_3_16# oai21_x1_5/b oai21_x1_5/y Gnd CMOSN w=1.8u l=0.18u   ad=4.212p pd=11.88u as=2.997p ps=9.18u
+M1207 oai21_x1_5/a_15_80# oai21_x1_5/a VDD VDD CMOSP w=3.6u l=0.18u   ad=5.184p pd=10.08u as=0 ps=0
+M1208 VDD oai21_x1_5/c oai21_x1_5/y VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=5.022p ps=14.58u
+M1209 oai21_x1_5/y oai21_x1_5/a oai21_x1_5/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1210 oai21_x1_5/y oai21_x1_5/b oai21_x1_5/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1211 GND oai21_x1_5/c oai21_x1_5/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1212 GND oai21_x1_2/b nand2_x1_2/a_15_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=2.592p ps=6.48u
+M1213 VDD oai21_x1_2/a oai21_x1_2/c VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=3.24p ps=10.8u
+M1214 oai21_x1_2/c oai21_x1_2/b VDD VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1215 nand2_x1_2/a_15_16# oai21_x1_2/a oai21_x1_2/c Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=1.62p ps=5.4u
+M1216 GND inv_x1_2/a nand2_x1_1/a_15_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=2.592p ps=6.48u
+M1217 VDD nor2_x1_1/y nand2_x1_1/y VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=3.24p ps=10.8u
+M1218 nand2_x1_1/y inv_x1_2/a VDD VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1219 nand2_x1_1/a_15_16# nor2_x1_1/y nand2_x1_1/y Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=1.62p ps=5.4u
+M1220 GND oai21_x1_3/b nand2_x1_3/a_15_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=2.592p ps=6.48u
+M1221 VDD oai21_x1_3/a oai21_x1_3/c VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=3.24p ps=10.8u
+M1222 oai21_x1_3/c oai21_x1_3/b VDD VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1223 nand2_x1_3/a_15_16# oai21_x1_3/a oai21_x1_3/c Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=1.62p ps=5.4u
+M1224 GND oai21_x1_4/b nand2_x1_4/a_15_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=2.592p ps=6.48u
+M1225 VDD oai21_x1_4/a inv_x1_3/a VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=3.24p ps=10.8u
+M1226 inv_x1_3/a oai21_x1_4/b VDD VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1227 nand2_x1_4/a_15_16# oai21_x1_4/a inv_x1_3/a Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=1.62p ps=5.4u
+M1228 GND oai21_x1_5/b nand2_x1_5/a_15_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=2.592p ps=6.48u
+M1229 VDD oai21_x1_5/a oai21_x1_5/c VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=3.24p ps=10.8u
+M1230 oai21_x1_5/c oai21_x1_5/b VDD VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1231 nand2_x1_5/a_15_16# oai21_x1_5/a oai21_x1_5/c Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=1.62p ps=5.4u
+M1232 oai21_fn_x1_0/a_3_16# oai21_x1_2/c GND Gnd CMOSN w=1.8u l=0.18u   ad=1.296p pd=3.24u as=1.296p ps=3.24u
+M1233 oai21_fn_x1_0/a_15_80# nor2_x1_3/y VDD VDD CMOSP w=3.6u l=0.18u   ad=2.592p pd=5.04u as=3.24p ps=9u
+M1234 VDD oai21_x1_3/c inv_x1_1/a VDD CMOSP w=1.8u l=0.18u   ad=1.62p pd=5.4u as=2.106p ps=5.04u
+M1235 GND nor2_x1_3/y oai21_fn_x1_0/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1236 inv_x1_1/a oai21_x1_2/c oai21_fn_x1_0/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=2.106p pd=5.04u as=2.592p ps=5.04u
+M1237 inv_x1_1/a oai21_x1_3/c oai21_fn_x1_0/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=1.296p ps=3.24u
+M1238 oai21_fn_x1_1/a_3_16# inv_x1_0/y GND Gnd CMOSN w=1.8u l=0.18u   ad=4.212p pd=11.88u as=0 ps=0
+M1239 oai21_fn_x1_1/a_15_80# inv_x1_2/y VDD VDD CMOSP w=3.6u l=0.18u   ad=5.184p pd=10.08u as=0 ps=0
+M1240 VDD inv_x1_1/y xor_tg6_x1_2/c VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=4.212p ps=10.08u
+M1241 GND inv_x1_2/y oai21_fn_x1_1/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1242 xor_tg6_x1_2/c inv_x1_0/y oai21_fn_x1_1/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1243 xor_tg6_x1_2/c inv_x1_1/y oai21_fn_x1_1/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1244 xor_tg6_x1_0/s xor_tg6_x1_0/a_10_16# oai21_x1_2/y VDD CMOSP w=1.8u l=0.18u   ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1245 xor_tg6_x1_0/s xor_tg6_x1_0/a_10_16# aoi21_x1_0/y Gnd CMOSN w=0.9u l=0.18u   ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1246 xor_tg6_x1_0/a_10_16# inv_x1_0/a VDD VDD CMOSP w=1.8u l=0.18u   ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1247 xor_tg6_x1_0/s inv_x1_0/a oai21_x1_2/y Gnd CMOSN w=0.9u l=0.18u   ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1248 xor_tg6_x1_0/a_10_16# inv_x1_0/a GND Gnd CMOSN w=0.9u l=0.18u   ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1249 xor_tg6_x1_0/s inv_x1_0/a aoi21_x1_0/y VDD CMOSP w=1.8u l=0.18u   ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1250 oai21_fn_x1_2/a_3_16# inv_x1_0/y GND Gnd CMOSN w=1.8u l=0.18u   ad=4.212p pd=11.88u as=0 ps=0
+M1251 oai21_fn_x1_2/a_15_80# nand2_x1_0/y VDD VDD CMOSP w=3.6u l=0.18u   ad=5.184p pd=10.08u as=0 ps=0
+M1252 VDD oai21_fn_x1_2/c xor_tg6_x1_3/c VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=4.212p ps=10.08u
+M1253 GND nand2_x1_0/y oai21_fn_x1_2/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1254 xor_tg6_x1_3/c inv_x1_0/y oai21_fn_x1_2/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1255 xor_tg6_x1_3/c oai21_fn_x1_2/c oai21_fn_x1_2/a_3_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1256 xor_tg6_x1_2/s xor_tg6_x1_2/a_10_16# oai21_x1_4/y VDD CMOSP w=1.8u l=0.18u   ad=1.62p pd=9u as=0 ps=0
+M1257 xor_tg6_x1_2/s xor_tg6_x1_2/a_10_16# aoi21_x1_2/y Gnd CMOSN w=0.9u l=0.18u   ad=0.81p pd=5.4u as=0 ps=0
+M1258 xor_tg6_x1_2/a_10_16# xor_tg6_x1_2/c VDD VDD CMOSP w=1.8u l=0.18u   ad=0.81p pd=4.5u as=0 ps=0
+M1259 xor_tg6_x1_2/s xor_tg6_x1_2/c oai21_x1_4/y Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1260 xor_tg6_x1_2/a_10_16# xor_tg6_x1_2/c GND Gnd CMOSN w=0.9u l=0.18u   ad=0.405p pd=2.7u as=0 ps=0
+M1261 xor_tg6_x1_2/s xor_tg6_x1_2/c aoi21_x1_2/y VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1262 xor_tg6_x1_1/s xor_tg6_x1_1/a_10_16# oai21_x1_3/y VDD CMOSP w=1.8u l=0.18u   ad=1.62p pd=9u as=0 ps=0
+M1263 xor_tg6_x1_1/s xor_tg6_x1_1/a_10_16# aoi21_x1_1/y Gnd CMOSN w=0.9u l=0.18u   ad=0.81p pd=5.4u as=0 ps=0
+M1264 xor_tg6_x1_1/a_10_16# oai21_x1_0/y VDD VDD CMOSP w=1.8u l=0.18u   ad=0.81p pd=4.5u as=0 ps=0
+M1265 xor_tg6_x1_1/s oai21_x1_0/y oai21_x1_3/y Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1266 xor_tg6_x1_1/a_10_16# oai21_x1_0/y GND Gnd CMOSN w=0.9u l=0.18u   ad=0.405p pd=2.7u as=0 ps=0
+M1267 xor_tg6_x1_1/s oai21_x1_0/y aoi21_x1_1/y VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1268 xor_tg6_x1_3/s xor_tg6_x1_3/a_10_16# oai21_x1_5/y VDD CMOSP w=1.8u l=0.18u   ad=1.62p pd=9u as=0 ps=0
+M1269 xor_tg6_x1_3/s xor_tg6_x1_3/a_10_16# aoi21_x1_3/y Gnd CMOSN w=0.9u l=0.18u   ad=0.81p pd=5.4u as=0 ps=0
+M1270 xor_tg6_x1_3/a_10_16# xor_tg6_x1_3/c VDD VDD CMOSP w=1.8u l=0.18u   ad=0.81p pd=4.5u as=0 ps=0
+M1271 xor_tg6_x1_3/s xor_tg6_x1_3/c oai21_x1_5/y Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1272 xor_tg6_x1_3/a_10_16# xor_tg6_x1_3/c GND Gnd CMOSN w=0.9u l=0.18u   ad=0.405p pd=2.7u as=0 ps=0
+M1273 xor_tg6_x1_3/s xor_tg6_x1_3/c aoi21_x1_3/y VDD CMOSP w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1274 inv_x1_2/a nor2_x1_2/y GND Gnd CMOSN w=0.9u l=0.18u   ad=0.81p pd=3.6u as=0.648p ps=2.34u
+M1275 nor2_x1_0/a_15_80# nor2_x1_3/y VDD VDD CMOSP w=3.6u l=0.18u   ad=2.592p pd=5.04u as=3.24p ps=9u
+M1276 GND nor2_x1_3/y inv_x1_2/a Gnd CMOSN w=0.9u l=0.18u   ad=0.648p pd=2.34u as=0.81p ps=3.6u
+M1277 inv_x1_2/a nor2_x1_2/y nor2_x1_0/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=3.24p pd=9u as=2.592p ps=5.04u
+M1278 nor2_x1_1/y inv_x1_4/a GND Gnd CMOSN w=0.9u l=0.18u   ad=1.62p pd=7.2u as=0 ps=0
+M1279 nor2_x1_1/a_15_80# nor2_x1_5/y VDD VDD CMOSP w=3.6u l=0.18u   ad=5.184p pd=10.08u as=0 ps=0
+M1280 GND nor2_x1_5/y nor2_x1_1/y Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1281 nor2_x1_1/y inv_x1_4/a nor2_x1_1/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=3.24p pd=9u as=0 ps=0
+M1282 nor2_x1_2/y oai21_x1_2/b GND Gnd CMOSN w=0.9u l=0.18u   ad=1.62p pd=7.2u as=0 ps=0
+M1283 nor2_x1_2/a_15_80# oai21_x1_2/a VDD VDD CMOSP w=3.6u l=0.18u   ad=5.184p pd=10.08u as=0 ps=0
+M1284 GND oai21_x1_2/a nor2_x1_2/y Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1285 nor2_x1_2/y oai21_x1_2/b nor2_x1_2/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=3.24p pd=9u as=0 ps=0
+M1286 nor2_x1_3/y oai21_x1_3/b GND Gnd CMOSN w=0.9u l=0.18u   ad=1.62p pd=7.2u as=0 ps=0
+M1287 nor2_x1_3/a_15_80# oai21_x1_3/a VDD VDD CMOSP w=3.6u l=0.18u   ad=5.184p pd=10.08u as=0 ps=0
+M1288 GND oai21_x1_3/a nor2_x1_3/y Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1289 nor2_x1_3/y oai21_x1_3/b nor2_x1_3/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=3.24p pd=9u as=0 ps=0
+M1290 inv_x1_4/a oai21_x1_4/b GND Gnd CMOSN w=0.9u l=0.18u   ad=1.62p pd=7.2u as=0 ps=0
+M1291 nor2_x1_4/a_15_80# oai21_x1_4/a VDD VDD CMOSP w=3.6u l=0.18u   ad=5.184p pd=10.08u as=0 ps=0
+M1292 GND oai21_x1_4/a inv_x1_4/a Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1293 inv_x1_4/a oai21_x1_4/b nor2_x1_4/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=3.24p pd=9u as=0 ps=0
+M1294 oai21_fn_x1_2/c inv_x1_1/a aoi21_fnp_x1_0/a_15_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.053p pd=3.24u as=1.296p ps=3.24u
+M1295 oai21_fn_x1_2/c inv_x1_4/y aoi21_fnp_x1_0/a_3_80# VDD CMOSP w=3.6u l=0.18u   ad=2.592p pd=5.04u as=3.24p ps=9u
+M1296 aoi21_fnp_x1_0/a_15_16# inv_x1_4/y GND Gnd CMOSN w=1.8u l=0.18u   ad=1.296p pd=3.24u as=1.62p ps=5.4u
+M1297 VDD inv_x1_3/y aoi21_fnp_x1_0/a_3_80# VDD CMOSP w=3.6u l=0.18u   ad=3.24p pd=9u as=2.592p ps=5.04u
+M1298 aoi21_fnp_x1_0/a_3_80# inv_x1_1/a oai21_fn_x1_2/c VDD CMOSP w=3.6u l=0.18u   ad=2.592p pd=5.04u as=2.592p ps=5.04u
+M1299 GND inv_x1_3/y oai21_fn_x1_2/c Gnd CMOSN w=0.9u l=0.18u   ad=0.81p pd=3.6u as=1.053p ps=3.24u
+M1300 VDD dff_tspc_opt_10/a_12_60# oai21_x1_4/a VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=2.43p ps=7.2u
+M1301 dff_tspc_opt_10/a_12_60# clk_r4 dff_tspc_opt_10/a_123_16# Gnd CMOSN w=2.25u l=0.18u   ad=2.025p pd=6.3u as=3.0942p ps=7.38u
+M1302 dff_tspc_opt_10/a_123_16# dff_tspc_opt_10/a_87_16# GND Gnd CMOSN w=1.98u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1303 dff_tspc_opt_10/a_69_16# clk_r4 GND Gnd CMOSN w=2.52u l=0.18u   ad=3.24p pd=7.92u as=0 ps=0
+M1304 dff_tspc_opt_10/a_39_16# d_a2 dff_tspc_opt_10/a_33_90# VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=3.888p ps=8.28u
+M1305 dff_tspc_opt_10/a_33_90# clk_r4 VDD VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1306 GND dff_tspc_opt_10/a_12_60# oai21_x1_4/a Gnd CMOSN w=2.97u l=0.18u   ad=0 pd=0 as=2.673p ps=7.74u
+M1307 dff_tspc_opt_10/a_87_16# dff_tspc_opt_10/a_39_16# dff_tspc_opt_10/a_69_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1308 VDD clk_r4 dff_tspc_opt_10/a_87_16# VDD CMOSP w=0.54u l=0.18u   ad=0 pd=0 as=0.486p ps=2.88u
+M1309 dff_tspc_opt_10/a_12_60# dff_tspc_opt_10/a_87_16# VDD VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=0 ps=0
+M1310 GND d_a2 dff_tspc_opt_10/a_39_16# Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+M1311 nor2_x1_5/y oai21_x1_5/b GND Gnd CMOSN w=0.9u l=0.18u   ad=1.62p pd=7.2u as=0 ps=0
+M1312 nor2_x1_5/a_15_80# oai21_x1_5/a VDD VDD CMOSP w=3.6u l=0.18u   ad=5.184p pd=10.08u as=0 ps=0
+M1313 GND oai21_x1_5/a nor2_x1_5/y Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1314 nor2_x1_5/y oai21_x1_5/b nor2_x1_5/a_15_80# VDD CMOSP w=3.6u l=0.18u   ad=3.24p pd=9u as=0 ps=0
+M1315 oai21_fnp_x1_0/c inv_x1_1/a aoi21_fnp_x1_1/a_15_16# Gnd CMOSN w=1.8u l=0.18u   ad=2.106p pd=6.48u as=2.592p ps=6.48u
+M1316 oai21_fnp_x1_0/c nor2_x1_1/y aoi21_fnp_x1_1/a_3_80# VDD CMOSP w=3.6u l=0.18u   ad=5.184p pd=10.08u as=8.424p ps=19.08u
+M1317 aoi21_fnp_x1_1/a_15_16# nor2_x1_1/y GND Gnd CMOSN w=1.8u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1318 VDD oai21_x1_1/y aoi21_fnp_x1_1/a_3_80# VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1319 aoi21_fnp_x1_1/a_3_80# inv_x1_1/a oai21_fnp_x1_0/c VDD CMOSP w=3.6u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1320 GND oai21_x1_1/y oai21_fnp_x1_0/c Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1321 VDD dff_tspc_opt_11/a_12_60# oai21_x1_2/b VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=2.43p ps=7.2u
+M1322 dff_tspc_opt_11/a_12_60# clk_r4 dff_tspc_opt_11/a_123_16# Gnd CMOSN w=2.25u l=0.18u   ad=2.025p pd=6.3u as=3.0942p ps=7.38u
+M1323 dff_tspc_opt_11/a_123_16# dff_tspc_opt_11/a_87_16# GND Gnd CMOSN w=1.98u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1324 dff_tspc_opt_11/a_69_16# clk_r4 GND Gnd CMOSN w=2.52u l=0.18u   ad=3.24p pd=7.92u as=0 ps=0
+M1325 dff_tspc_opt_11/a_39_16# d_b0 dff_tspc_opt_11/a_33_90# VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=3.888p ps=8.28u
+M1326 dff_tspc_opt_11/a_33_90# clk_r4 VDD VDD CMOSP w=2.7u l=0.18u   ad=0 pd=0 as=0 ps=0
+M1327 GND dff_tspc_opt_11/a_12_60# oai21_x1_2/b Gnd CMOSN w=2.97u l=0.18u   ad=0 pd=0 as=2.673p ps=7.74u
+M1328 dff_tspc_opt_11/a_87_16# dff_tspc_opt_11/a_39_16# dff_tspc_opt_11/a_69_16# Gnd CMOSN w=1.8u l=0.18u   ad=1.62p pd=5.4u as=0 ps=0
+M1329 VDD clk_r4 dff_tspc_opt_11/a_87_16# VDD CMOSP w=0.54u l=0.18u   ad=0 pd=0 as=0.486p ps=2.88u
+M1330 dff_tspc_opt_11/a_12_60# dff_tspc_opt_11/a_87_16# VDD VDD CMOSP w=2.7u l=0.18u   ad=2.43p pd=7.2u as=0 ps=0
+M1331 GND d_b0 dff_tspc_opt_11/a_39_16# Gnd CMOSN w=0.9u l=0.18u   ad=0 pd=0 as=0.81p ps=3.6u
+C0 inv_x1_1/a oai21_x1_5/y 0.50051f
+C1 GND dff_tspc_opt_6/a_39_16# 0
+C3 inv_x1_4/a GND 0.1301f
+C4 nor2_x1_2/y aoi21_x1_3/y 0.32005f
+C5 inv_x1_0/y GND 0.0082f
+C6 dff_tspc_opt_4/a_87_16# aoi21_x1_2/y 0.00314f
+C7 dff_tspc_opt_4/a_123_16# oai21_x1_4/y 0.0072f
+C8 inv_x1_4/a nor2_x1_1/y 0.14285f
+C9 dff_tspc_opt_10/a_12_60# dff_tspc_opt_10/a_39_16# 0.01457f
+C10 inv_x1_0/y nor2_x1_1/y 0.02378f
+C11 xor_tg6_x1_3/c oai21_fn_x1_2/c 0.25379f
+C12 oai21_fnp_x1_0/a_3_16# nand2_x1_1/y 0.04812f
+C13 xor_tg6_x1_1/a_10_16# aoi21_x1_3/y 0.00252f
+C14 oai21_fn_x1_1/a_15_80# inv_x1_2/a 0.00717f
+C15 dff_tspc_opt_5/a_12_60# dff_tspc_opt_5/a_39_16# 0.01457f
+C16 GND oai21_x1_0/a_3_16# 0.05891f
+C17 VDD d_a3 0.03948f
+C18 VDD dff_tspc_opt_4/a_39_16# 0.16541f
+C19 inv_x1_4/y oai21_x1_5/y 0.0112f
+C20 VDD d_a2 0.03948f
+C21 GND aoi21_x1_2/y 0.05576f
+C22 inv_x1_1/y xor_tg6_x1_2/c 0.23024f
+C23 GND d_a0 0.00466f
+C24 VDD nand2_x1_1/y 0.32629f
+C25 dff_tspc_opt_2/a_33_90# xor_tg6_x1_2/s 0.00322f
+C26 dff_tspc_opt_2/a_12_60# q_s2 0.1502f
+C27 inv_x1_3/y GND 0.00329f
+C28 oai21_x1_4/a_15_80# oai21_x1_3/b 0.00843f
+C29 GND dff_tspc_opt_11/a_39_16# 0
+C30 VDD q_s0 0.02281f
+C31 dff_tspc_opt_4/a_39_16# oai21_x1_4/y 0.00262f
+C32 dff_tspc_opt_4/a_12_60# aoi21_x1_2/y 0.00474f
+C33 xor_tg6_x1_3/s aoi21_x1_3/y 1.09174f
+C34 VDD inv_x1_2/y 0.17668f
+C35 oai21_x1_5/c oai21_x1_1/y 0.11916f
+C36 dff_tspc_opt_12/a_12_60# dff_tspc_opt_12/a_87_16# 0.20812f
+C37 aoi21_x1_0/a_15_16# aoi21_x1_0/y 0.00291f
+C38 oai21_x1_3/b nor2_x1_4/a_15_80# 0.0072f
+C40 oai21_x1_2/b oai21_x1_3/y 0.00384f
+C42 dff_tspc_opt_6/a_12_60# oai21_x1_5/y 0
+C43 nor2_x1_5/y oai21_x1_4/b 0.00314f
+C44 inv_x1_3/a aoi21_x1_3/y 0.02573f
+C45 GND xor_tg6_x1_2/c 0.00801f
+C47 oai21_fnp_x1_0/y nand2_x1_1/y 0.54739f
+C48 VDD oai21_x1_5/y 0.16658f
+C49 aoi21_x1_1/a_15_16# aoi21_x1_1/y 0
+C51 aoi21_x1_1/a_3_80# oai21_x1_2/b 0.01018f
+C52 nand2_x1_0/y oai21_fn_x1_2/c 0.05122f
+C53 oai21_x1_3/c aoi21_x1_1/y 0.00412f
+C54 oai21_x1_2/a oai21_x1_3/c 0
+C55 oai21_x1_3/a_15_80# oai21_x1_4/a 0.00674f
+C56 xor_tg6_x1_3/s xor_tg6_x1_3/c 0.16415f
+C57 xor_tg6_x1_2/s aoi21_x1_2/y 1.15903f
+C58 inv_x1_4/a inv_x1_2/a 0.8868f
+C59 nor2_x1_2/y oai21_x1_2/b 0.21745f
+C60 inv_x1_0/y inv_x1_2/a 0.02133f
+C61 nor2_x1_5/y oai21_x1_5/c 0.07614f
+C62 GND oai21_x1_5/a 0.12104f
+C63 oai21_x1_3/y oai21_fn_x1_2/c 0.00158f
+C64 aoi21_x1_0/a_3_80# oai21_x1_2/y 0
+C65 aoi21_x1_3/a_3_80# oai21_x1_4/b 0.00831f
+C66 inv_x1_0/y oai21_fn_x1_1/a_3_16# 0.00572f
+C69 oai21_x1_3/c inv_x1_1/a 0.20284f
+C70 VDD dff_tspc_opt_7/a_39_16# 0.16541f
+C71 GND dff_tspc_opt_3/a_87_16# 0.00273f
+C72 q_c4 xor_tg6_x1_3/c 0.41551f
+C73 oai21_fnp_x1_0/y oai21_x1_5/y 0.00305f
+C74 oai21_x1_2/c oai21_x1_3/c 0.02156f
+C75 oai21_x1_2/a_15_80# oai21_x1_2/a 0.00258f
+C76 inv_x1_4/a aoi21_x1_1/y 0.01442f
+C77 VDD dff_tspc_opt_10/a_39_16# 0.16541f
+C79 VDD xor_tg6_x1_3/a_10_16# 0.37665f
+C80 inv_x1_4/a oai21_x1_2/a 0.01324f
+C81 oai21_x1_4/b nor2_x1_5/a_15_80# 0.00432f
+C82 dff_tspc_opt_6/a_12_60# d_b3 0.01973f
+C83 GND dff_tspc_opt_8/a_39_16# 0
+C84 dff_tspc_opt_2/a_12_60# dff_tspc_opt_2/a_87_16# 0.20812f
+C85 oai21_x1_3/a oai21_x1_4/a 0.16279f
+C86 VDD d_b3 0.03948f
+C87 oai21_x1_2/a_3_16# oai21_x1_3/c 0
+C88 VDD dff_tspc_opt_0/a_87_16# 0.09665f
+C89 xor_tg6_x1_2/s xor_tg6_x1_2/c 0.16146f
+C90 inv_x1_0/a aoi21_x1_0/y 0.03364f
+C91 inv_x1_3/y inv_x1_2/a 0.00206f
+C92 aoi21_x1_2/a_15_16# aoi21_x1_3/y 0.00715f
+C93 inv_x1_4/a inv_x1_1/a 0.02581f
+C94 inv_x1_0/y inv_x1_1/a 0.02818f
+C95 aoi21_x1_2/y aoi21_x1_1/y 1.43804f
+C96 xor_tg6_x1_1/a_10_16# oai21_x1_3/y 0.73388f
+C97 nor2_x1_3/y nor2_x1_0/a_15_80# 0.0085f
+C98 oai21_x1_3/b nor2_x1_3/a_15_80# 0.00995f
+C100 inv_x1_4/a oai21_x1_2/c 0.02909f
+C101 oai21_x1_2/a aoi21_x1_2/y 0.00223f
+C102 nor2_x1_3/y oai21_x1_3/c 0.07614f
+C103 inv_x1_0/y oai21_x1_2/c 0.00613f
+C104 GND dff_tspc_opt_3/a_12_60# 0.0048f
+C106 dff_tspc_opt_1/a_39_16# xor_tg6_x1_1/s 0.13301f
+C109 inv_x1_4/a oai21_x1_0/y 0.00424f
+C110 inv_x1_0/y oai21_x1_0/y 0.21089f
+C111 inv_x1_3/a oai21_x1_2/b 0.00206f
+C112 oai21_x1_0/a_3_16# oai21_x1_2/c 0.00342f
+C113 xor_tg6_x1_2/c inv_x1_2/a 0.0042f
+C114 nand2_x1_1/a_15_16# oai21_fnp_x1_0/c 0.00254f
+C115 dff_tspc_opt_6/a_39_16# dff_tspc_opt_6/a_87_16# 0.29224f
+C116 oai21_fn_x1_1/a_3_16# xor_tg6_x1_2/c 0.0646f
+C117 inv_x1_4/a inv_x1_4/y 0.11722f
+C118 oai21_x1_2/c aoi21_x1_2/y 0.02507f
+C119 oai21_x1_3/a_15_80# oai21_x1_3/a 0
+C120 oai21_x1_0/a_3_16# oai21_x1_0/y 0.14343f
+C121 inv_x1_0/y inv_x1_4/y 0.02404f
+C122 VDD dff_tspc_opt_0/a_12_60# 0.06543f
+C123 d_c0 oai21_x1_2/y 0
+C124 oai21_x1_5/b oai21_x1_5/a 0.00877f
+C125 VDD d_b0 0.03948f
+C126 nor2_x1_1/y aoi21_fnp_x1_1/a_15_16# 0.00866f
+C127 aoi21_fnp_x1_0/a_3_80# oai21_fn_x1_2/c 0.12014f
+C128 inv_x1_3/y inv_x1_1/a 0.00384f
+C129 inv_x1_4/a nor2_x1_3/y 0.02641f
+C130 GND oai21_x1_4/a 0.00874f
+C131 oai21_x1_3/y aoi21_fnp_x1_0/a_3_80# 0.02508f
+C132 inv_x1_0/y nor2_x1_3/y 0.00614f
+C133 inv_x1_3/a nand2_x1_0/y 0
+C134 VDD oai21_x1_3/c 0.56805f
+C135 aoi21_x1_2/y oai21_x1_0/y 0.03409f
+C136 dff_tspc_opt_4/a_87_16# inv_x1_0/a 0.00207f
+C138 oai21_x1_3/a aoi21_x1_0/y 0.00162f
+C140 GND xor_tg6_x1_1/s 0.01071f
+C142 oai21_x1_2/a_3_16# aoi21_x1_2/y 0.01066f
+C143 nor2_x1_2/y oai21_fn_x1_0/a_3_16# 0.01502f
+C144 inv_x1_4/y aoi21_fnp_x1_0/a_15_16# 0.01053f
+C145 inv_x1_3/a oai21_fn_x1_2/c 0
+C146 dff_tspc_opt_7/a_12_60# oai21_x1_5/a 0.15042f
+C147 inv_x1_0/y oai21_fnp_x1_0/a_3_16# 0.00511f
+C148 inv_x1_3/a oai21_x1_3/y 0.02128f
+C149 GND oai21_fn_x1_2/a_3_16# 0.11831f
+C150 dff_tspc_opt_6/a_12_60# dff_tspc_opt_6/a_39_16# 0.01457f
+C151 inv_x1_1/a xor_tg6_x1_2/c 0.00151f
+C152 nor2_x1_3/y aoi21_x1_2/y 0.0239f
+C153 oai21_x1_3/c oai21_x1_4/y 0.01019f
+C154 GND inv_x1_0/a 0.01256f
+C155 VDD dff_tspc_opt_6/a_39_16# 0.16541f
+C156 inv_x1_3/y inv_x1_4/y 0.02266f
+C157 dff_tspc_opt_11/a_12_60# d_b0 0.01973f
+C158 VDD inv_x1_4/a 0.30521f
+C159 dff_tspc_opt_4/a_87_16# aoi21_x1_0/y 0.00357f
+C160 VDD inv_x1_0/y 0.11708f
+C161 inv_x1_4/a oai21_fn_x1_0/a_15_80# 0.00587f
+C162 xor_tg6_x1_2/c oai21_x1_0/y 0.09268f
+C164 dff_tspc_opt_4/a_12_60# inv_x1_0/a 0.22963f
+C166 oai21_x1_5/c oai21_x1_5/y 0.25777f
+C167 nor2_x1_5/y aoi21_x1_3/y 0.44084f
+C168 VDD q_s3 0.02318f
+C169 d_c0 aoi21_x1_3/y 0
+C170 dff_tspc_opt_5/a_12_60# xor_tg6_x1_3/c 0
+C171 inv_x1_4/a oai21_x1_4/y 0.03164f
+C172 GND aoi21_x1_0/y 0.01398f
+C173 dff_tspc_opt_13/a_12_60# dff_tspc_opt_13/a_87_16# 0.20812f
+C174 VDD aoi21_x1_2/y 0.28134f
+C175 aoi21_x1_0/a_3_80# oai21_x1_2/b 0.16717f
+C177 VDD d_a0 0.03948f
+C178 inv_x1_0/y oai21_fnp_x1_0/y 0.03609f
+C179 dff_tspc_opt_11/a_39_16# dff_tspc_opt_11/a_87_16# 0.29224f
+C180 VDD inv_x1_3/y 0.17668f
+C181 dff_tspc_opt_13/a_87_16# GND 0.00273f
+C182 dff_tspc_opt_4/a_39_16# oai21_x1_2/y 0.00352f
+C183 dff_tspc_opt_4/a_12_60# aoi21_x1_0/y 0.00208f
+C184 VDD dff_tspc_opt_11/a_39_16# 0.16541f
+C185 aoi21_x1_3/a_3_80# aoi21_x1_3/y 0.15894f
+C186 GND oai21_x1_3/a 0.00874f
+C187 GND d_a1 0.00466f
+C188 oai21_x1_4/y aoi21_x1_2/y 1.5732f
+C189 GND dff_tspc_opt_1/a_39_16# 0
+C191 inv_x1_1/y GND 0.00291f
+C193 VDD xor_tg6_x1_2/c 0.24364f
+C194 oai21_x1_4/a dff_tspc_opt_10/a_12_60# 0.15022f
+C195 oai21_x1_4/a aoi21_x1_1/y 0.00419f
+C196 GND dff_tspc_opt_4/a_87_16# 0.00273f
+C197 dff_tspc_opt_11/a_12_60# dff_tspc_opt_11/a_39_16# 0.01457f
+C198 dff_tspc_opt_13/a_12_60# GND 0.0048f
+C199 xor_tg6_x1_1/s aoi21_x1_1/y 1.13763f
+C200 dff_tspc_opt_9/a_39_16# d_a1 0.11427f
+C202 VDD oai21_x1_5/a 0.27228f
+C203 xor_tg6_x1_2/a_10_16# aoi21_x1_2/y 0.37856f
+C204 xor_tg6_x1_2/c oai21_x1_4/y 0.02131f
+C205 oai21_x1_2/b nor2_x1_3/a_15_80# 0.00675f
+C206 dff_tspc_opt_4/a_12_60# dff_tspc_opt_4/a_87_16# 0.20812f
+C207 aoi21_x1_3/a_15_16# oai21_x1_5/b 0.0076f
+C208 dff_tspc_opt_0/a_12_60# q_s1 0.24358f
+C210 aoi21_x1_0/a_3_80# nor2_x1_2/y 0.52965f
+C211 VDD dff_tspc_opt_3/a_87_16# 0.09665f
+C212 aoi21_x1_2/a_3_80# inv_x1_4/a 0.54324f
+C213 inv_x1_0/a aoi21_x1_1/y 0.01973f
+C214 dff_tspc_opt_4/a_39_16# aoi21_x1_3/y 0.00478f
+C216 GND nor2_x1_1/y 0.24499f
+C218 VDD dff_tspc_opt_8/a_39_16# 0.16541f
+C219 GND dff_tspc_opt_4/a_12_60# 0.06372f
+C220 dff_tspc_opt_3/a_39_16# xor_tg6_x1_3/s 0.13301f
+C221 oai21_x1_4/a_3_16# oai21_x1_4/y 0.12057f
+C222 d_b1 GND 0.00466f
+C223 xor_tg6_x1_1/s oai21_x1_0/y 0.1618f
+C224 aoi21_x1_2/a_3_80# aoi21_x1_2/y 0.15894f
+C225 inv_x1_4/a oai21_x1_4/b 0.21999f
+C227 GND dff_tspc_opt_9/a_39_16# 0
+C228 aoi21_x1_0/y aoi21_x1_1/y 0.00246f
+C229 xor_tg6_x1_2/a_10_16# xor_tg6_x1_2/c 0.57796f
+C230 oai21_x1_4/a nor2_x1_3/y 0.00555f
+C231 oai21_x1_2/a aoi21_x1_0/y 0.01074f
+C233 oai21_x1_3/a_3_16# oai21_x1_3/c 0.00633f
+C234 VDD dff_tspc_opt_3/a_12_60# 0.06543f
+C235 inv_x1_0/a oai21_x1_0/y 0.09379f
+C236 inv_x1_1/y inv_x1_2/a 0.63752f
+C237 dff_tspc_opt_8/a_12_60# d_a0 0.01973f
+C238 inv_x1_1/y oai21_fn_x1_1/a_3_16# 0.01063f
+C239 oai21_x1_5/y aoi21_x1_3/y 0.01075f
+C240 inv_x1_4/a oai21_x1_5/c 0.01064f
+C241 GND dff_tspc_opt_7/a_87_16# 0.00273f
+C242 oai21_x1_4/b aoi21_x1_2/y 0.00569f
+C243 oai21_x1_3/a aoi21_x1_1/y 0.01482f
+C244 inv_x1_0/y oai21_x1_5/c 0.00306f
+C245 GND xor_tg6_x1_2/s 0.01017f
+C246 oai21_x1_2/a oai21_x1_3/a 0.05409f
+C247 nand2_x1_1/a_15_16# nand2_x1_1/y 0
+C248 oai21_x1_2/c aoi21_x1_0/y 0.01413f
+C249 GND dff_tspc_opt_10/a_87_16# 0.00273f
+C251 VDD oai21_x1_4/a 0.23067f
+C252 aoi21_x1_0/y oai21_x1_0/y 0.00117f
+C253 oai21_x1_2/b nor2_x1_2/a_15_80# 0.00901f
+C254 GND oai21_x1_5/b 0.02196f
+C255 oai21_x1_3/b oai21_x1_3/c 0.14383f
+C256 oai21_x1_2/a_3_16# aoi21_x1_0/y 0.19067f
+C257 VDD xor_tg6_x1_1/s 0.11687f
+C258 dff_tspc_opt_4/a_87_16# aoi21_x1_1/y 0
+C259 oai21_x1_2/c oai21_x1_3/a 0
+C260 GND inv_x1_2/a 0.00692f
+C261 GND oai21_fn_x1_1/a_3_16# 0.0594f
+C262 dff_tspc_opt_8/a_39_16# dff_tspc_opt_8/a_87_16# 0.29224f
+C263 inv_x1_2/a nor2_x1_1/y 0.00444f
+C264 inv_x1_1/y inv_x1_1/a 0.11709f
+C265 xor_tg6_x1_3/a_10_16# aoi21_x1_3/y 0.37089f
+C266 xor_tg6_x1_3/c oai21_x1_5/y 0.02256f
+C267 dff_tspc_opt_5/a_33_90# oai21_fnp_x1_0/y 0.0025f
+C268 dff_tspc_opt_5/a_12_60# q_c4 0.1502f
+C269 inv_x1_3/a oai21_x1_1/y 0.19715f
+C270 GND dff_tspc_opt_7/a_12_60# 0.0048f
+C271 oai21_x1_3/c oai21_x1_2/y 0
+C272 nand2_x1_4/a_15_16# aoi21_x1_2/y 0.00719f
+C273 oai21_x1_4/a oai21_x1_4/y 0.07861f
+C276 oai21_x1_3/a_3_16# aoi21_x1_2/y 0.00873f
+C277 VDD inv_x1_0/a 0.33482f
+C278 GND dff_tspc_opt_10/a_12_60# 0.0048f
+C279 dff_tspc_opt_12/a_39_16# GND 0
+C280 xor_tg6_x1_1/s oai21_x1_4/y 0.01234f
+C281 GND aoi21_x1_1/y 0.0151f
+C282 inv_x1_4/a oai21_x1_3/b 0.65692f
+C283 GND oai21_x1_2/a 0.00874f
+C284 oai21_x1_5/a_3_16# oai21_x1_5/y 0.14308f
+C285 oai21_x1_4/b oai21_x1_5/a 0.11892f
+C286 oai21_x1_3/a nor2_x1_3/y 0.009f
+C287 nand2_x1_3/a_15_16# oai21_x1_3/c 0
+C288 dff_tspc_opt_0/a_87_16# xor_tg6_x1_0/s 0
+C290 oai21_x1_4/a_3_16# oai21_x1_4/b 0.00464f
+C291 dff_tspc_opt_4/a_12_60# aoi21_x1_1/y 0.00533f
+C292 inv_x1_0/a oai21_x1_4/y 0.00771f
+C293 dff_tspc_opt_4/a_87_16# oai21_x1_0/y 0.00308f
+C295 inv_x1_4/a oai21_x1_2/y 0.01713f
+C296 dff_tspc_opt_8/a_12_60# dff_tspc_opt_8/a_39_16# 0.01457f
+C297 GND inv_x1_1/a 0.00273f
+C298 dff_tspc_opt_12/a_39_16# d_b1 0.11427f
+C299 VDD aoi21_x1_0/y 0.30408f
+C300 xor_tg6_x1_3/a_10_16# xor_tg6_x1_3/c 0.57968f
+C301 inv_x1_1/a nor2_x1_1/y 0.00383f
+C302 inv_x1_3/a nor2_x1_5/y 0.18727f
+C303 GND oai21_x1_2/c 0.07007f
+C304 oai21_x1_3/b aoi21_x1_2/y 0.00556f
+C305 oai21_x1_1/y oai21_fnp_x1_0/c 0.05184f
+C306 GND dff_tspc_opt_2/a_39_16# 0
+C309 nor2_x1_2/y nor2_x1_2/a_15_80# 0
+C310 oai21_x1_5/c oai21_x1_5/a 0.11735f
+C311 aoi21_fnp_x1_1/a_3_80# oai21_fnp_x1_0/c 0.12014f
+C312 oai21_x1_5/c oai21_x1_4/a_3_16# 0
+C313 GND oai21_x1_0/y 0.00802f
+C314 dff_tspc_opt_13/a_87_16# VDD 0.09665f
+C315 inv_x1_2/y oai21_x1_3/y 0.08577f
+C316 aoi21_x1_1/a_15_16# aoi21_x1_3/y 0.00715f
+C317 dff_tspc_opt_7/a_12_60# dff_tspc_opt_7/a_87_16# 0.20812f
+C318 VDD oai21_x1_3/a 0.22526f
+C319 oai21_x1_2/y aoi21_x1_2/y 0.01736f
+C320 oai21_x1_3/c aoi21_x1_3/y 0.33491f
+C321 aoi21_x1_0/y oai21_x1_4/y 0.0031f
+C322 VDD d_a1 0.03948f
+C323 GND dff_tspc_opt_6/a_87_16# 0.00273f
+C324 nand2_x1_0/y oai21_x1_5/y 0.0065f
+C325 inv_x1_4/y GND 0.07613f
+C326 dff_tspc_opt_0/a_12_60# xor_tg6_x1_0/s 0.01973f
+C327 VDD dff_tspc_opt_1/a_39_16# 0.16541f
+C328 dff_tspc_opt_4/a_69_16# aoi21_x1_2/y 0.00555f
+C329 dff_tspc_opt_4/a_12_60# oai21_x1_0/y 0.00252f
+C331 VDD inv_x1_1/y 0.0971f
+C332 dff_tspc_opt_10/a_12_60# dff_tspc_opt_10/a_87_16# 0.20812f
+C333 GND nor2_x1_3/y 0.13902f
+C334 oai21_x1_5/y oai21_fn_x1_2/c 0.0112f
+C335 aoi21_x1_2/a_3_80# oai21_x1_4/a 0.14493f
+C336 dff_tspc_opt_5/a_12_60# dff_tspc_opt_5/a_87_16# 0.20812f
+C337 inv_x1_3/a oai21_x1_1/a_15_80# 0.0043f
+C338 nand2_x1_3/a_15_16# aoi21_x1_2/y 0.00719f
+C339 oai21_x1_3/a oai21_x1_4/y 0.043f
+C342 VDD dff_tspc_opt_4/a_87_16# 0.09665f
+C343 oai21_fnp_x1_0/a_3_16# GND 0.11831f
+C344 inv_x1_4/a aoi21_x1_3/y 0.01915f
+C345 dff_tspc_opt_13/a_12_60# VDD 0.06543f
+C347 xor_tg6_x1_0/a_10_16# aoi21_x1_2/y 0.00137f
+C348 GND dff_tspc_opt_6/a_12_60# 0.0048f
+C349 dff_tspc_opt_2/a_39_16# xor_tg6_x1_2/s 0.13301f
+C350 oai21_x1_4/a oai21_x1_4/b 0.30413f
+C351 dff_tspc_opt_0/a_39_16# dff_tspc_opt_0/a_87_16# 0.29224f
+C352 GND dff_tspc_opt_11/a_87_16# 0.00273f
+C353 dff_tspc_opt_4/a_87_16# oai21_x1_4/y 0.00477f
+C354 VDD nor2_x1_1/y 0.09149f
+C355 aoi21_x1_2/y aoi21_x1_3/y 1.3426f
+C356 inv_x1_1/a inv_x1_2/a 0.2113f
+C358 oai21_x1_2/a aoi21_x1_1/y 0.00952f
+C359 oai21_x1_1/y aoi21_fnp_x1_1/a_3_80# 0.11484f
+C361 VDD dff_tspc_opt_4/a_12_60# 0.06543f
+C362 oai21_x1_5/c oai21_x1_4/a 0
+C363 xor_tg6_x1_0/s aoi21_x1_2/y 0.01085f
+C364 GND oai21_x1_4/y 0.02484f
+C365 inv_x1_4/a xor_tg6_x1_3/c 0.00423f
+C367 d_b1 VDD 0.03948f
+C368 inv_x1_0/y xor_tg6_x1_3/c 0.1442f
+C370 oai21_fn_x1_1/a_15_80# oai21_x1_3/y 0
+C371 VDD dff_tspc_opt_9/a_39_16# 0.16541f
+C372 GND oai21_fnp_x1_0/y 0.01017f
+C373 oai21_x1_2/b oai21_x1_3/c 0.00451f
+C374 dff_tspc_opt_0/a_12_60# dff_tspc_opt_0/a_39_16# 0.01457f
+C375 oai21_x1_2/c aoi21_x1_1/y 0.01414f
+C376 GND dff_tspc_opt_11/a_12_60# 0.0048f
+C378 dff_tspc_opt_4/a_12_60# oai21_x1_4/y 0.00477f
+C379 xor_tg6_x1_3/s oai21_x1_5/y 1.09172f
+C380 inv_x1_4/y inv_x1_2/a 0.00262f
+C381 oai21_x1_2/c oai21_x1_2/a 0.13366f
+C382 nor2_x1_5/y oai21_x1_1/y 0.03595f
+C383 xor_tg6_x1_2/c aoi21_x1_3/y 0.04461f
+C384 oai21_x1_0/y aoi21_x1_1/y 0.02432f
+C385 nor2_x1_3/y inv_x1_2/a 0.00584f
+C387 VDD dff_tspc_opt_7/a_87_16# 0.09665f
+C388 oai21_x1_2/a_3_16# aoi21_x1_1/y 0
+C389 VDD xor_tg6_x1_2/s 0.12815f
+C390 oai21_x1_2/a_15_80# oai21_x1_2/b 0.00904f
+C391 dff_tspc_opt_8/a_12_60# oai21_x1_3/a 0.24374f
+C392 oai21_x1_2/c inv_x1_1/a 0.14222f
+C393 oai21_x1_2/a_3_16# oai21_x1_2/a 0.00503f
+C394 inv_x1_3/a oai21_x1_5/y 0.01025f
+C395 VDD dff_tspc_opt_10/a_87_16# 0.09665f
+C396 GND xor_tg6_x1_2/a_10_16# 0.10369f
+C397 inv_x1_4/a oai21_x1_2/b 0.01285f
+C398 nand2_x1_1/y oai21_fnp_x1_0/c 0.00561f
+C400 dff_tspc_opt_6/a_12_60# oai21_x1_5/b 0.15045f
+C401 GND dff_tspc_opt_8/a_87_16# 0.00273f
+C402 oai21_x1_3/c oai21_x1_3/y 0.24742f
+C403 oai21_x1_5/a aoi21_x1_3/y 0.00803f
+C404 nor2_x1_3/y aoi21_x1_1/y 0.39315f
+C406 oai21_x1_4/a_3_16# aoi21_x1_3/y 0.01063f
+C407 oai21_x1_3/b oai21_x1_4/a 0.06469f
+C408 VDD oai21_x1_5/b 0.15779f
+C409 oai21_x1_2/c oai21_x1_0/y 0.11859f
+C410 xor_tg6_x1_3/s xor_tg6_x1_3/a_10_16# 0.35313f
+C411 xor_tg6_x1_2/s oai21_x1_4/y 1.09206f
+C412 inv_x1_4/y inv_x1_1/a 0.0056f
+C413 oai21_x1_2/c oai21_x1_2/a_3_16# 0.00682f
+C414 oai21_x1_1/a_3_16# oai21_x1_5/c 0.00342f
+C415 VDD inv_x1_2/a 0.28573f
+C416 inv_x1_4/a nand2_x1_0/y 0.00361f
+C417 xor_tg6_x1_2/c xor_tg6_x1_3/c 0.09268f
+C419 inv_x1_0/y nand2_x1_0/y 0.01512f
+C420 nor2_x1_3/y inv_x1_1/a 0.01107f
+C421 oai21_x1_2/b aoi21_x1_2/y 0.00223f
+C423 VDD dff_tspc_opt_7/a_12_60# 0.06543f
+C426 oai21_x1_2/c nor2_x1_3/y 0.22786f
+C427 inv_x1_4/a oai21_fn_x1_2/c 0.00748f
+C428 nor2_x1_2/y oai21_x1_3/c 0
+C429 inv_x1_0/y oai21_fn_x1_2/c 0.0125f
+C430 inv_x1_4/a oai21_x1_3/y 0.02775f
+C431 VDD dff_tspc_opt_10/a_12_60# 0.06543f
+C432 oai21_x1_5/y oai21_fnp_x1_0/c 0.0021f
+C433 dff_tspc_opt_13/a_39_16# d_b2 0.11427f
+C434 dff_tspc_opt_12/a_39_16# VDD 0.16541f
+C435 inv_x1_0/y oai21_x1_3/y 0.0113f
+C436 aoi21_x1_0/a_15_16# aoi21_x1_3/y 0.00715f
+C437 VDD aoi21_x1_1/y 0.28134f
+C438 oai21_fnp_x1_0/y oai21_x1_5/b 0.63502f
+C439 GND dff_tspc_opt_8/a_12_60# 0.0048f
+C440 VDD oai21_x1_2/a 0.2007f
+C441 dff_tspc_opt_13/a_12_60# oai21_x1_4/b 0.15022f
+C442 GND dff_tspc_opt_5/a_39_16# 0
+C443 aoi21_x1_3/a_3_80# nor2_x1_5/y 0.52645f
+C444 oai21_x1_3/a_15_80# oai21_x1_3/b 0.00995f
+C445 oai21_x1_3/a_3_16# oai21_x1_3/a 0.00503f
+C446 aoi21_x1_1/a_3_80# inv_x1_4/a 0.01105f
+C448 xor_tg6_x1_2/s xor_tg6_x1_2/a_10_16# 0.35279f
+C449 inv_x1_0/a oai21_x1_2/y 0.03217f
+C450 aoi21_fnp_x1_0/a_15_16# oai21_fn_x1_2/c 0
+C451 oai21_x1_1/a_15_80# nor2_x1_5/y 0.0085f
+C452 GND oai21_x1_4/b 0.01292f
+C453 inv_x1_4/y nand2_x1_0/a_15_16# 0.00427f
+C454 VDD inv_x1_1/a 0.11133f
+C455 aoi21_x1_2/y oai21_x1_3/y 0.01775f
+C456 oai21_x1_4/y aoi21_x1_1/y 0.8858f
+C457 inv_x1_4/a nor2_x1_2/y 0.32655f
+C458 nand2_x1_2/a_15_16# aoi21_x1_2/y 0.00717f
+C459 oai21_x1_2/a oai21_x1_4/y 0.04182f
+C460 oai21_fn_x1_0/a_3_16# oai21_x1_3/c 0.00342f
+C461 inv_x1_0/y nor2_x1_2/y 0.38399f
+C462 VDD oai21_x1_2/c 0.53773f
+C463 dff_tspc_opt_1/a_12_60# xor_tg6_x1_1/s 0.01973f
+C464 oai21_x1_5/a_3_16# oai21_x1_5/a 0.00503f
+C465 VDD dff_tspc_opt_2/a_39_16# 0.16541f
+C466 oai21_x1_2/c oai21_fn_x1_0/a_15_80# 0.0043f
+C467 inv_x1_3/y oai21_fn_x1_2/c 0.0724f
+C468 inv_x1_3/y oai21_x1_3/y 0.0015f
+C469 VDD oai21_x1_0/y 0.27579f
+C470 oai21_x1_0/a_3_16# nor2_x1_2/y 0.02293f
+C471 dff_tspc_opt_6/a_12_60# dff_tspc_opt_6/a_87_16# 0.20812f
+C472 GND oai21_x1_5/c 0.25441f
+C473 oai21_x1_2/y aoi21_x1_0/y 1.56858f
+C474 oai21_x1_4/a aoi21_x1_3/y 0.00221f
+C476 q_s3 dff_tspc_opt_2/a_12_60# 0.24358f
+C477 oai21_x1_3/a oai21_x1_3/b 0.03436f
+C478 VDD dff_tspc_opt_6/a_87_16# 0.09665f
+C479 nor2_x1_2/y aoi21_x1_2/y 0.0149f
+C480 oai21_x1_2/c oai21_x1_4/y 0.00979f
+C481 VDD inv_x1_4/y 0.23453f
+C482 xor_tg6_x1_1/s aoi21_x1_3/y 0.00393f
+C483 oai21_x1_5/b nand2_x1_5/a_15_16# 0
+C484 inv_x1_0/a xor_tg6_x1_0/a_10_16# 0.57756f
+C485 inv_x1_0/y oai21_fn_x1_0/a_3_16# 0
+C486 VDD nor2_x1_3/y 0.14663f
+C487 oai21_x1_4/y oai21_x1_0/y 0.00349f
+C488 aoi21_x1_2/y xor_tg6_x1_1/a_10_16# 0.0015f
+C489 xor_tg6_x1_2/c oai21_x1_3/y 0.00152f
+C490 dff_tspc_opt_4/a_33_90# inv_x1_0/a 0.0072f
+C492 dff_tspc_opt_4/a_39_16# d_c0 0.11427f
+C493 inv_x1_4/a oai21_x1_0/a_15_80# 0.00722f
+C494 oai21_fn_x1_0/a_15_80# nor2_x1_3/y 0.0085f
+C495 oai21_x1_3/a oai21_x1_2/y 0.0026f
+C496 xor_tg6_x1_0/s xor_tg6_x1_1/s 0.06185f
+C498 dff_tspc_opt_1/a_39_16# dff_tspc_opt_1/a_87_16# 0.29224f
+C499 oai21_x1_1/y oai21_x1_5/y 0.00207f
+C500 inv_x1_0/a aoi21_x1_3/y 0.31149f
+C501 dff_tspc_opt_5/a_33_90# xor_tg6_x1_3/c 0.00378f
+C502 inv_x1_4/a aoi21_fnp_x1_0/a_3_80# 0.00896f
+C503 inv_x1_0/y aoi21_fnp_x1_0/a_3_80# 0.01439f
+C504 oai21_x1_5/y aoi21_fnp_x1_1/a_3_80# 0.00303f
+C505 nor2_x1_3/y oai21_x1_4/y 0.00829f
+C507 xor_tg6_x1_0/a_10_16# aoi21_x1_0/y 0.37142f
+C508 xor_tg6_x1_0/s inv_x1_0/a 0.1618f
+C510 VDD dff_tspc_opt_6/a_12_60# 0.06543f
+C511 inv_x1_3/a inv_x1_4/a 0.07329f
+C512 dff_tspc_opt_9/a_12_60# oai21_x1_4/a 0.24374f
+C513 inv_x1_0/y inv_x1_3/a 0.00495f
+C514 dff_tspc_opt_4/a_87_16# oai21_x1_2/y 0.00208f
+C515 oai21_x1_5/b oai21_x1_4/b 0.00113f
+C516 VDD dff_tspc_opt_11/a_87_16# 0.09665f
+C517 aoi21_x1_3/a_15_16# aoi21_x1_3/y 0.0072f
+C518 GND oai21_x1_3/b 0.01292f
+C519 oai21_fn_x1_2/a_15_80# oai21_x1_5/y 0
+C520 aoi21_x1_0/y aoi21_x1_3/y 0.03118f
+C521 oai21_fn_x1_2/a_3_16# xor_tg6_x1_3/c 0.0646f
+C523 oai21_fnp_x1_0/a_3_16# oai21_fnp_x1_0/y 0.15894f
+C524 GND dff_tspc_opt_1/a_87_16# 0.00273f
+C525 dff_tspc_opt_1/a_12_60# dff_tspc_opt_1/a_39_16# 0.01457f
+C526 nor2_x1_5/y oai21_x1_5/y 0.02051f
+C527 inv_x1_3/y aoi21_fnp_x1_0/a_3_80# 0.11397f
+C528 dff_tspc_opt_8/a_12_60# oai21_x1_2/a 0.15022f
+C529 GND oai21_x1_2/y 0.01042f
+C530 inv_x1_3/a aoi21_x1_2/y 0.01484f
+C531 xor_tg6_x1_0/s aoi21_x1_0/y 1.09064f
+C533 oai21_x1_5/b oai21_x1_5/c 0.21112f
+C534 VDD oai21_x1_4/y 0.04561f
+C535 oai21_x1_3/a aoi21_x1_3/y 0.00221f
+C537 oai21_x1_5/c inv_x1_2/a 0.01025f
+C538 nor2_x1_5/y nor2_x1_1/a_15_80# 0.0085f
+C539 oai21_x1_2/b oai21_x1_4/a 0.3067f
+C540 VDD oai21_fnp_x1_0/y 0.11298f
+C541 inv_x1_3/a inv_x1_3/y 0.11733f
+C542 dff_tspc_opt_11/a_12_60# dff_tspc_opt_11/a_87_16# 0.20812f
+C543 dff_tspc_opt_4/a_12_60# oai21_x1_2/y 0.00209f
+C544 inv_x1_0/y oai21_fnp_x1_0/c 0.00136f
+C545 VDD dff_tspc_opt_11/a_12_60# 0.06543f
+C547 GND dff_tspc_opt_1/a_12_60# 0.0048f
+C549 oai21_x1_1/a_15_80# oai21_x1_5/y 0
+C550 oai21_x1_1/a_3_16# xor_tg6_x1_3/c 0.17754f
+C551 dff_tspc_opt_4/a_87_16# aoi21_x1_3/y 0.00207f
+C552 inv_x1_4/a nor2_x1_4/a_15_80# 0.00715f
+C553 GND xor_tg6_x1_0/a_10_16# 0.10369f
+C555 VDD xor_tg6_x1_2/a_10_16# 0.37665f
+C557 oai21_x1_4/a oai21_x1_3/y 0.00331f
+C558 VDD dff_tspc_opt_8/a_87_16# 0.09665f
+C559 oai21_x1_3/a_3_16# aoi21_x1_1/y 0.19056f
+C560 nand2_x1_0/y oai21_fn_x1_2/a_3_16# 0.0622f
+C561 oai21_x1_5/c inv_x1_1/a 0.01068f
+C562 oai21_x1_3/a_15_80# oai21_x1_2/b 0.00672f
+C563 dff_tspc_opt_9/a_12_60# oai21_x1_3/a 0.15022f
+C564 aoi21_x1_0/a_3_80# inv_x1_4/a 0.01109f
+C565 xor_tg6_x1_1/s oai21_x1_3/y 1.09172f
+C566 dff_tspc_opt_9/a_12_60# d_a1 0.01973f
+C567 GND aoi21_x1_3/y 0.08591f
+C568 aoi21_x1_2/a_15_16# aoi21_x1_2/y 0.00722f
+C569 oai21_fn_x1_2/a_3_16# oai21_fn_x1_2/c 0.01652f
+C570 aoi21_x1_1/a_3_80# oai21_x1_4/a 0.01143f
+C571 inv_x1_3/a oai21_x1_4/a_3_16# 0.00703f
+C572 GND dff_tspc_opt_9/a_87_16# 0.00273f
+C573 xor_tg6_x1_2/a_10_16# oai21_x1_4/y 0.74536f
+C574 oai21_x1_2/b aoi21_x1_0/y 0.00734f
+C576 xor_tg6_x1_0/s GND 0.01017f
+C577 dff_tspc_opt_4/a_12_60# aoi21_x1_3/y 0.0042f
+C579 VDD aoi21_x1_2/a_3_80# 0.02102f
+C581 inv_x1_4/a oai21_x1_1/y 0.00356f
+C582 nand2_x1_1/y oai21_x1_5/y 0.05049f
+C583 oai21_x1_3/b aoi21_x1_1/y 0.01247f
+C584 inv_x1_0/y oai21_x1_1/y 0.2568f
+C585 VDD dff_tspc_opt_8/a_12_60# 0.06543f
+C586 dff_tspc_opt_3/a_12_60# xor_tg6_x1_3/s 0.01973f
+C587 oai21_x1_2/b oai21_x1_3/a 0.02389f
+C588 VDD dff_tspc_opt_5/a_39_16# 0.16541f
+C589 inv_x1_0/y aoi21_fnp_x1_1/a_3_80# 0.01438f
+C590 GND xor_tg6_x1_3/c 0.00801f
+C591 xor_tg6_x1_1/s xor_tg6_x1_1/a_10_16# 0.35271f
+C592 dff_tspc_opt_9/a_39_16# dff_tspc_opt_9/a_87_16# 0.29224f
+C593 aoi21_x1_2/a_3_80# oai21_x1_4/y 0.00368f
+C595 dff_tspc_opt_7/a_39_16# d_a3 0.11427f
+C596 inv_x1_0/a nor2_x1_2/y 0.01026f
+C597 GND dff_tspc_opt_9/a_12_60# 0.0048f
+C598 VDD oai21_x1_4/b 0.21696f
+C599 oai21_x1_2/y aoi21_x1_1/y 1.17877f
+C600 nand2_x1_1/a_15_16# nor2_x1_1/y 0.00237f
+C601 nand2_x1_2/a_15_16# aoi21_x1_0/y 0.00287f
+C602 oai21_x1_2/a oai21_x1_2/y 0.03667f
+C604 VDD q_s1 0.02318f
+C605 dff_tspc_opt_4/a_69_16# aoi21_x1_1/y 0
+C606 xor_tg6_x1_2/s aoi21_x1_3/y 0.00393f
+C608 inv_x1_4/a nor2_x1_3/a_15_80# 0.00715f
+C609 dff_tspc_opt_10/a_39_16# d_a2 0.11427f
+C610 inv_x1_4/a oai21_fn_x1_2/a_15_80# 0.0072f
+C611 dff_tspc_opt_5/a_39_16# oai21_fnp_x1_0/y 0.13519f
+C612 inv_x1_4/a nor2_x1_5/y 0.02126f
+C613 oai21_x1_4/b oai21_x1_4/y 0.24976f
+C614 oai21_x1_3/a oai21_x1_3/y 0.03571f
+C616 inv_x1_0/y nor2_x1_5/y 0.00614f
+C617 VDD oai21_x1_5/c 0.56805f
+C618 dff_tspc_opt_3/a_39_16# dff_tspc_opt_3/a_87_16# 0.29224f
+C619 oai21_x1_5/b aoi21_x1_3/y 0.16107f
+C621 oai21_x1_2/c oai21_x1_2/y 0.16494f
+C622 nor2_x1_2/y aoi21_x1_0/y 0.34488f
+C623 dff_tspc_opt_12/a_87_16# GND 0.00273f
+C624 dff_tspc_opt_9/a_12_60# dff_tspc_opt_9/a_39_16# 0.01457f
+C625 inv_x1_1/y oai21_x1_3/y 0.01091f
+C626 inv_x1_3/a oai21_x1_4/a 0.11766f
+C628 GND oai21_x1_2/b 0.01292f
+C629 oai21_x1_5/y nor2_x1_1/a_15_80# 0
+C630 aoi21_x1_1/a_3_80# oai21_x1_3/a 0.14053f
+C631 xor_tg6_x1_0/a_10_16# aoi21_x1_1/y 0.02422f
+C632 oai21_x1_2/y oai21_x1_0/y 0.00117f
+C634 oai21_x1_3/b nor2_x1_3/y 0.14918f
+C635 dff_tspc_opt_0/a_39_16# GND 0
+C637 oai21_x1_5/c oai21_x1_4/y 0
+C638 oai21_x1_2/a_3_16# oai21_x1_2/y 0.13909f
+C639 d_c0 aoi21_x1_2/y 0
+C640 dff_tspc_opt_8/a_12_60# dff_tspc_opt_8/a_87_16# 0.20812f
+C641 GND nand2_x1_0/y 0.09645f
+C642 aoi21_x1_1/y aoi21_x1_3/y 0.02952f
+C643 xor_tg6_x1_3/a_10_16# oai21_x1_5/y 0.73388f
+C644 inv_x1_4/a oai21_x1_1/a_15_80# 0.00585f
+C645 oai21_x1_2/a aoi21_x1_3/y 0.00221f
+C646 GND dff_tspc_opt_2/a_87_16# 0.00273f
+C647 dff_tspc_opt_3/a_12_60# dff_tspc_opt_3/a_39_16# 0.01457f
+C649 GND oai21_fn_x1_2/c 0.01233f
+C650 aoi21_fnp_x1_1/a_15_16# oai21_fnp_x1_0/c 0
+C651 dff_tspc_opt_12/a_12_60# GND 0.0048f
+C652 xor_tg6_x1_0/s aoi21_x1_1/y 0.01085f
+C653 GND oai21_x1_3/y 0.01123f
+C654 xor_tg6_x1_3/c inv_x1_2/a 0.0042f
+C655 VDD oai21_x1_3/b 0.22189f
+C656 xor_tg6_x1_0/a_10_16# oai21_x1_0/y 0.00173f
+C657 dff_tspc_opt_0/a_33_90# xor_tg6_x1_0/s 0.00322f
+C659 dff_tspc_opt_0/a_12_60# q_s0 0.1502f
+C660 oai21_x1_2/c aoi21_x1_3/y 0.02535f
+C661 oai21_x1_4/a_15_80# oai21_x1_4/a 0.00258f
+C662 VDD dff_tspc_opt_1/a_87_16# 0.09665f
+C663 dff_tspc_opt_4/a_123_16# aoi21_x1_2/y 0.00662f
+C665 inv_x1_4/a nor2_x1_2/a_15_80# 0.00718f
+C666 oai21_x1_5/b oai21_x1_5/a_3_16# 0.02067f
+C667 dff_tspc_opt_12/a_12_60# d_b1 0.01973f
+C668 VDD oai21_x1_2/y 0.07935f
+C669 aoi21_x1_2/a_3_80# oai21_x1_4/b 0.15924f
+C670 oai21_x1_0/y aoi21_x1_3/y 0.2852f
+C671 oai21_x1_4/a nor2_x1_4/a_15_80# 0.00886f
+C673 inv_x1_3/a oai21_x1_1/a_3_16# 0.00464f
+C674 GND nor2_x1_2/y 0.12868f
+C675 oai21_x1_3/b oai21_x1_4/y 0.04298f
+C676 GND dff_tspc_opt_2/a_12_60# 0.0048f
+C679 oai21_x1_2/a_3_16# aoi21_x1_3/y 0.01059f
+C681 nor2_x1_5/y oai21_x1_5/a 0.00913f
+C682 oai21_x1_5/c nand2_x1_5/a_15_16# 0
+C683 xor_tg6_x1_0/s oai21_x1_0/y 0.00234f
+C684 GND xor_tg6_x1_1/a_10_16# 0.10369f
+C686 oai21_x1_3/b dff_tspc_opt_11/a_12_60# 0.24374f
+C687 inv_x1_0/y nand2_x1_1/y 0.01507f
+C688 inv_x1_1/a xor_tg6_x1_3/c 0.00151f
+C689 nor2_x1_3/y aoi21_x1_3/y 0.02796f
+C690 oai21_x1_2/y oai21_x1_4/y 0.00346f
+C691 inv_x1_2/y inv_x1_4/a 0.00208f
+C692 VDD dff_tspc_opt_1/a_12_60# 0.06543f
+C693 dff_tspc_opt_4/a_69_16# oai21_x1_4/y 0.0072f
+C694 dff_tspc_opt_4/a_39_16# aoi21_x1_2/y 0.00206f
+C696 inv_x1_0/y inv_x1_2/y 0.01275f
+C697 GND oai21_fn_x1_0/a_3_16# 0.11831f
+C698 dff_tspc_opt_12/a_39_16# dff_tspc_opt_12/a_87_16# 0.29224f
+C699 VDD xor_tg6_x1_0/a_10_16# 0.37665f
+C700 aoi21_x1_3/a_3_80# oai21_x1_5/a 0.13585f
+C701 oai21_x1_2/b dff_tspc_opt_10/a_12_60# 0.24374f
+C703 oai21_x1_1/y aoi21_fnp_x1_1/a_15_16# 0
+C704 oai21_x1_2/b aoi21_x1_1/y 0.01253f
+C705 nand2_x1_0/y inv_x1_2/a 0.1406f
+C708 GND xor_tg6_x1_3/s 0.01017f
+C710 oai21_x1_2/a oai21_x1_2/b 0.30411f
+C711 oai21_x1_5/c oai21_x1_4/b 0.00304f
+C712 inv_x1_4/a oai21_x1_5/y 0.01025f
+C714 inv_x1_2/a oai21_fn_x1_2/c 0.00801f
+C715 inv_x1_0/y oai21_x1_5/y 0.01196f
+C716 VDD aoi21_x1_3/y 0.35954f
+C717 oai21_x1_3/y inv_x1_2/a 0.30768f
+C719 xor_tg6_x1_0/a_10_16# oai21_x1_4/y 0.00347f
+C720 oai21_fn_x1_1/a_3_16# oai21_x1_3/y 0.01956f
+C721 VDD dff_tspc_opt_9/a_87_16# 0.09665f
+C722 dff_tspc_opt_2/a_12_60# xor_tg6_x1_2/s 0.01973f
+C723 dff_tspc_opt_0/a_12_60# dff_tspc_opt_0/a_87_16# 0.20812f
+C724 inv_x1_3/a GND 0.18499f
+C725 VDD xor_tg6_x1_0/s 0.17416f
+C726 inv_x1_4/a nor2_x1_1/a_15_80# 0.00779f
+C727 oai21_x1_2/c oai21_x1_2/b 0.14017f
+C728 oai21_fnp_x1_0/a_15_80# oai21_x1_5/y 0
+C729 dff_tspc_opt_12/a_12_60# dff_tspc_opt_12/a_39_16# 0.01457f
+C730 aoi21_x1_2/a_3_80# oai21_x1_3/b 0.01067f
+C731 aoi21_x1_0/a_3_80# aoi21_x1_0/y 0.15894f
+C732 oai21_x1_3/y aoi21_x1_1/y 0
+C733 oai21_x1_4/y aoi21_x1_3/y 0.53018f
+C737 nand2_x1_0/y inv_x1_1/a 0.00478f
+C738 nor2_x1_2/y inv_x1_2/a 0.2047f
+C739 VDD q_s2 0.02318f
+C740 oai21_x1_2/a_3_16# oai21_x1_2/b 0.00464f
+C741 xor_tg6_x1_0/s oai21_x1_4/y 0.01234f
+C742 inv_x1_3/y oai21_x1_5/y 0.04818f
+C744 VDD xor_tg6_x1_3/c 0.26241f
+C745 aoi21_x1_1/a_3_80# aoi21_x1_1/y 0.17511f
+C746 inv_x1_1/a oai21_fn_x1_2/c 0.11633f
+C748 dff_tspc_opt_6/a_39_16# d_b3 0.11427f
+C749 inv_x1_1/a oai21_x1_3/y 0.30905f
+C750 VDD dff_tspc_opt_9/a_12_60# 0.06543f
+C751 dff_tspc_opt_2/a_39_16# dff_tspc_opt_2/a_87_16# 0.29224f
+C752 oai21_x1_2/b nor2_x1_3/y 0.00349f
+C753 oai21_x1_3/b oai21_x1_4/b 0.00167f
+C754 nor2_x1_2/y aoi21_x1_1/y 0.02356f
+C755 GND oai21_fnp_x1_0/c 0.00498f
+C756 nor2_x1_2/y oai21_x1_2/a 0.04179f
+C757 oai21_x1_2/c nand2_x1_2/a_15_16# 0
+C758 nor2_x1_1/y oai21_fnp_x1_0/c 0.22899f
+C759 inv_x1_4/a oai21_fn_x1_1/a_15_80# 0.0072f
+C760 oai21_x1_1/a_3_16# oai21_x1_1/y 0.12627f
+C761 inv_x1_4/y nand2_x1_0/y 0.13118f
+C762 xor_tg6_x1_2/a_10_16# aoi21_x1_3/y 0.00252f
+C763 xor_tg6_x1_1/a_10_16# aoi21_x1_1/y 0.39446f
+C764 oai21_x1_0/y oai21_x1_3/y 0.0103f
+C765 d_c0 inv_x1_0/a 0
+C767 GND dff_tspc_opt_3/a_39_16# 0
+C770 oai21_fnp_x1_0/y xor_tg6_x1_3/c 0
+C771 nand2_x1_0/a_15_16# nand2_x1_0/y 0
+C772 nor2_x1_2/y inv_x1_1/a 0.00461f
+C773 inv_x1_4/y oai21_fn_x1_2/c 0.2311f
+C774 inv_x1_4/y oai21_x1_3/y 0.00207f
+C775 dff_tspc_opt_12/a_87_16# VDD 0.09665f
+C776 inv_x1_2/a aoi21_fnp_x1_0/a_3_80# 0.00893f
+C777 nor2_x1_2/y oai21_x1_2/c 0.04749f
+C779 VDD oai21_x1_2/b 0.24163f
+C780 nand2_x1_0/a_15_16# oai21_fn_x1_2/c 0.00631f
+C781 nand2_x1_5/a_15_16# aoi21_x1_3/y 0.00717f
+C782 oai21_x1_5/a oai21_x1_5/y 0.03723f
+C783 GND dff_tspc_opt_5/a_87_16# 0.00273f
+C784 dff_tspc_opt_2/a_12_60# dff_tspc_opt_2/a_39_16# 0.01457f
+C786 oai21_x1_3/a_3_16# oai21_x1_3/b 0.00464f
+C787 nor2_x1_2/y oai21_x1_0/y 0.04827f
+C788 VDD dff_tspc_opt_0/a_39_16# 0.16541f
+C789 d_c0 aoi21_x1_0/y 0
+C790 inv_x1_4/a nor2_x1_0/a_15_80# 0.00632f
+C791 inv_x1_3/a inv_x1_2/a 0.0205f
+C792 inv_x1_4/a oai21_x1_3/c 0.01997f
+C793 oai21_x1_1/a_3_16# nor2_x1_5/y 0.00503f
+C794 inv_x1_0/y oai21_x1_3/c 0.00188f
+C795 aoi21_x1_1/a_3_80# nor2_x1_3/y 0.52645f
+C796 xor_tg6_x1_1/a_10_16# oai21_x1_0/y 0.57796f
+C797 oai21_x1_3/a nor2_x1_3/a_15_80# 0.00416f
+C798 VDD nand2_x1_0/y 0.56564f
+C799 oai21_x1_2/b oai21_x1_4/y 0.04141f
+C801 oai21_fn_x1_0/a_3_16# inv_x1_1/a 0.0646f
+C802 dff_tspc_opt_1/a_33_90# xor_tg6_x1_1/s 0.00322f
+C804 dff_tspc_opt_1/a_12_60# q_s1 0.1502f
+C806 VDD dff_tspc_opt_2/a_87_16# 0.09665f
+C807 nor2_x1_2/y nor2_x1_3/y 0
+C808 oai21_x1_2/c oai21_fn_x1_0/a_3_16# 0.00484f
+C809 VDD oai21_fn_x1_2/c 0.07212f
+C810 dff_tspc_opt_13/a_12_60# d_b2 0.01973f
+C811 dff_tspc_opt_12/a_12_60# VDD 0.06543f
+C812 aoi21_x1_1/a_15_16# aoi21_x1_2/y 0.00719f
+C813 VDD oai21_x1_3/y 0.09783f
+C814 oai21_x1_2/b dff_tspc_opt_11/a_12_60# 0.15022f
+C815 inv_x1_1/a aoi21_fnp_x1_0/a_3_80# 0.15421f
+C816 inv_x1_4/a oai21_x1_2/a_15_80# 0.00718f
+C817 GND oai21_x1_1/y 0.00178f
+C818 oai21_x1_3/c aoi21_x1_2/y 0.02508f
+C819 oai21_x1_4/b aoi21_x1_3/y 0.00221f
+C820 GND dff_tspc_opt_5/a_12_60# 0.0048f
+C821 oai21_x1_1/y nor2_x1_1/y 0.03173f
+C822 inv_x1_0/y inv_x1_4/a 0.00933f
+C823 dff_tspc_opt_11/a_39_16# d_b0 0.11427f
+C824 d_b2 GND 0.00466f
+C826 VDD aoi21_x1_1/a_3_80# 0.02102f
+C827 inv_x1_2/a oai21_fnp_x1_0/c 0.00748f
+C828 nor2_x1_1/y aoi21_fnp_x1_1/a_3_80# 0.55469f
+C829 inv_x1_3/a inv_x1_1/a 0.02135f
+C830 oai21_x1_4/y oai21_x1_3/y 0.00383f
+C831 dff_tspc_opt_4/a_39_16# inv_x1_0/a 0.00478f
+C833 oai21_fn_x1_0/a_3_16# nor2_x1_3/y 0.00504f
+C834 inv_x1_0/y oai21_x1_0/a_3_16# 0.00493f
+C835 VDD nor2_x1_2/y 0.07766f
+C836 oai21_x1_5/c aoi21_x1_3/y 0.24295f
+C837 VDD dff_tspc_opt_2/a_12_60# 0.06543f
+C838 dff_tspc_opt_5/a_39_16# xor_tg6_x1_3/c 0
+C839 inv_x1_4/y aoi21_fnp_x1_0/a_3_80# 0.14222f
+C840 inv_x1_4/a aoi21_x1_2/y 0.35354f
+C841 dff_tspc_opt_13/a_39_16# dff_tspc_opt_13/a_87_16# 0.29224f
+C842 aoi21_x1_1/a_3_80# oai21_x1_4/y 0.0033f
+C843 VDD xor_tg6_x1_1/a_10_16# 0.37665f
+C844 GND nor2_x1_5/y 0.13689f
+C845 nand2_x1_4/a_15_16# aoi21_x1_3/y 0.00715f
+C846 GND d_c0 0.00466f
+C847 oai21_x1_3/a_3_16# aoi21_x1_3/y 0.00868f
+C848 nor2_x1_5/y nor2_x1_1/y 0.00584f
+C849 inv_x1_3/y inv_x1_4/a 0.00264f
+C850 inv_x1_3/a inv_x1_4/y 0
+C851 nor2_x1_2/y oai21_x1_4/y 0.51609f
+C852 inv_x1_0/y inv_x1_3/y 0.01283f
+C853 dff_tspc_opt_4/a_39_16# aoi21_x1_0/y 0.02424f
+C855 inv_x1_3/a nor2_x1_3/y 0.05613f
+C856 inv_x1_1/a oai21_fnp_x1_0/c 0.11456f
+C857 oai21_x1_4/y xor_tg6_x1_1/a_10_16# 0.00347f
+C858 dff_tspc_opt_4/a_12_60# d_c0 0.01973f
+C859 dff_tspc_opt_1/a_12_60# dff_tspc_opt_1/a_87_16# 0.20812f
+C860 VDD xor_tg6_x1_3/s 0.12116f
+C862 inv_x1_3/y aoi21_fnp_x1_0/a_15_16# 0.00254f
+C863 inv_x1_4/a xor_tg6_x1_2/c 0.00423f
+C864 VDD aoi21_fnp_x1_0/a_3_80# 0.13895f
+C865 dff_tspc_opt_13/a_12_60# dff_tspc_opt_13/a_39_16# 0.01457f
+C866 aoi21_x1_0/a_3_80# aoi21_x1_1/y 0.01616f
+C867 inv_x1_0/y xor_tg6_x1_2/c 0.1442f
+C868 aoi21_x1_0/a_3_80# oai21_x1_2/a 0.14447f
+C869 oai21_x1_3/b aoi21_x1_3/y 0.00221f
+C871 xor_tg6_x1_0/a_10_16# oai21_x1_2/y 0.73505f
+C874 oai21_x1_1/y inv_x1_2/a 0.00385f
+C875 oai21_x1_2/b oai21_x1_4/b 0
+C876 VDD q_c4 0.023f
+C877 VDD inv_x1_3/a 0.70781f
+C878 dff_tspc_opt_13/a_39_16# GND 0
+C879 dff_tspc_opt_4/a_33_90# oai21_x1_2/y 0
+C880 oai21_x1_5/c oai21_x1_5/a_3_16# 0.00634f
+C881 inv_x1_2/a aoi21_fnp_x1_1/a_3_80# 0.01111f
+C882 oai21_x1_2/y aoi21_x1_3/y 0.0289f
+C883 xor_tg6_x1_2/c aoi21_x1_2/y 0.04441f
+C884 dff_tspc_opt_4/a_39_16# dff_tspc_opt_4/a_87_16# 0.29224f
+C887 oai21_fnp_x1_0/a_3_16# oai21_fnp_x1_0/c 0.01263f
+C888 inv_x1_2/y inv_x1_1/y 0.10037f
+C889 inv_x1_3/y xor_tg6_x1_2/c 0.25481f
+C890 xor_tg6_x1_0/s oai21_x1_2/y 1.09095f
+C891 inv_x1_3/a oai21_x1_4/y 0.15227f
+C892 oai21_x1_5/b nor2_x1_5/y 0.21405f
+C893 oai21_fn_x1_2/a_15_80# inv_x1_2/a 0.00717f
+C894 dff_tspc_opt_12/a_12_60# oai21_x1_4/b 0.24374f
+C895 GND d_a3 0.00466f
+C896 nand2_x1_3/a_15_16# aoi21_x1_3/y 0.00715f
+C898 GND dff_tspc_opt_4/a_39_16# 0
+C899 oai21_x1_4/a_3_16# aoi21_x1_2/y 0.1908f
+C900 nor2_x1_5/y inv_x1_2/a 0.02048f
+C901 oai21_x1_1/y inv_x1_1/a 0.00174f
+C902 GND d_a2 0.00466f
+C903 VDD oai21_fnp_x1_0/c 0.07534f
+C904 GND nand2_x1_1/y 0.09479f
+C905 inv_x1_1/a aoi21_fnp_x1_1/a_3_80# 0.15271f
+C906 xor_tg6_x1_0/a_10_16# aoi21_x1_3/y 0.00251f
+C907 nand2_x1_1/y nor2_x1_1/y 0.13001f
+C908 dff_tspc_opt_4/a_12_60# dff_tspc_opt_4/a_39_16# 0.01457f
+C909 oai21_x1_4/a oai21_x1_3/c 0
+C910 aoi21_x1_3/a_3_80# oai21_x1_5/b 0.1606f
+C911 xor_tg6_x1_0/s dff_tspc_opt_1/a_12_60# 0
+C912 inv_x1_2/y GND 0.06515f
+C913 VDD dff_tspc_opt_3/a_39_16# 0.16541f
+C914 d_c0 aoi21_x1_1/y 0
+C915 dff_tspc_opt_4/a_33_90# aoi21_x1_3/y 0.0072f
+C916 xor_tg6_x1_0/s xor_tg6_x1_0/a_10_16# 0.35312f
+C918 dff_tspc_opt_8/a_39_16# d_a0 0.11427f
+C919 aoi21_x1_0/a_15_16# aoi21_x1_2/y 0.00717f
+C920 dff_tspc_opt_1/a_12_60# q_s2 0.24358f
+C921 dff_tspc_opt_3/a_33_90# xor_tg6_x1_3/s 0.00322f
+C922 dff_tspc_opt_3/a_12_60# q_s3 0.1502f
+C923 oai21_x1_3/a_3_16# oai21_x1_3/y 0.14342f
+C924 oai21_fnp_x1_0/y oai21_fnp_x1_0/c 0.21731f
+C925 oai21_x1_1/a_15_80# inv_x1_2/a 0.00583f
+C926 oai21_x1_2/b oai21_x1_3/b 0.45596f
+C927 VDD dff_tspc_opt_5/a_87_16# 0.09665f
+C928 nor2_x1_5/y inv_x1_1/a 0.02136f
+C929 xor_tg6_x1_0/s aoi21_x1_3/y 0.00391f
+C930 GND oai21_x1_5/y 0.01546f
+C931 aoi21_x1_0/a_3_80# VDD 0.02102f
+C932 inv_x1_4/a oai21_x1_4/a 0.04213f
+C934 oai21_x1_5/y nor2_x1_1/y 0.00264f
+C935 oai21_x1_2/b oai21_x1_2/y 0.19728f
+C936 dff_tspc_opt_4/a_123_16# aoi21_x1_1/y 0
+C939 aoi21_x1_0/a_3_80# oai21_x1_4/y 0.00328f
+C940 inv_x1_0/y oai21_fn_x1_2/a_3_16# 0.00576f
+C941 xor_tg6_x1_3/c aoi21_x1_3/y 0.11016f
+C942 dff_tspc_opt_5/a_87_16# oai21_fnp_x1_0/y 0.00209f
+C943 GND dff_tspc_opt_7/a_39_16# 0
+C944 dff_tspc_opt_12/a_12_60# oai21_x1_3/b 0.15022f
+C945 oai21_x1_3/c aoi21_x1_0/y 0
+C946 oai21_x1_3/b oai21_x1_3/y 0.20068f
+C947 oai21_x1_4/a aoi21_x1_2/y 0.00983f
+C948 inv_x1_4/a inv_x1_0/a 0
+C949 VDD oai21_x1_1/y 0.03378f
+C950 VDD dff_tspc_opt_5/a_12_60# 0.06543f
+C951 inv_x1_0/y inv_x1_0/a 0.16385f
+C953 GND dff_tspc_opt_10/a_39_16# 0
+C954 xor_tg6_x1_1/s aoi21_x1_2/y 0.01124f
+C955 VDD aoi21_fnp_x1_1/a_3_80# 0.02102f
+C956 GND xor_tg6_x1_3/a_10_16# 0.10369f
+C957 dff_tspc_opt_9/a_12_60# dff_tspc_opt_9/a_87_16# 0.20812f
+C958 d_b2 VDD 0.03948f
+C959 inv_x1_3/a oai21_x1_4/b 0.13891f
+C960 dff_tspc_opt_7/a_12_60# d_a3 0.01973f
+C961 inv_x1_4/a oai21_x1_3/a_15_80# 0.00715f
+C962 aoi21_x1_1/a_3_80# oai21_x1_3/b 0.16936f
+C963 oai21_x1_2/a nor2_x1_2/a_15_80# 0.00841f
+C964 nand2_x1_1/y inv_x1_2/a 0.16783f
+C965 GND d_b3 0.00466f
+C966 oai21_x1_5/a_3_16# aoi21_x1_3/y 0.19092f
+C967 oai21_x1_3/a oai21_x1_3/c 0.11742f
+C968 dff_tspc_opt_0/a_87_16# GND 0.00273f
+C969 dff_tspc_opt_4/a_39_16# aoi21_x1_1/y 0
+C970 inv_x1_0/a aoi21_x1_2/y 0.03831f
+C972 dff_tspc_opt_10/a_12_60# d_a2 0.01973f
+C973 inv_x1_4/a aoi21_x1_0/y 0.01483f
+C974 inv_x1_2/y inv_x1_2/a 0.11638f
+C975 inv_x1_2/y oai21_fn_x1_1/a_3_16# 0.01897f
+C976 dff_tspc_opt_5/a_12_60# oai21_fnp_x1_0/y 0.02396f
+C977 inv_x1_3/a oai21_x1_5/c 0.02156f
+C978 oai21_x1_2/b aoi21_x1_3/y 0.00221f
+C979 inv_x1_0/y oai21_x1_1/a_3_16# 0
+C980 dff_tspc_opt_3/a_12_60# dff_tspc_opt_3/a_87_16# 0.20812f
+C981 VDD nor2_x1_5/y 0.14344f
+C982 VDD d_c0 0.03948f
+C983 oai21_x1_5/b oai21_x1_5/y 0.2868f
+C984 nor2_x1_2/y oai21_x1_2/y 0.03372f
+C985 oai21_x1_2/a_15_80# oai21_x1_3/a 0.00351f
+C986 xor_tg6_x1_1/s xor_tg6_x1_2/c 0
+C987 inv_x1_4/a oai21_x1_3/a 0.01324f
+C988 inv_x1_3/a nand2_x1_4/a_15_16# 0
+C989 dff_tspc_opt_7/a_39_16# dff_tspc_opt_7/a_87_16# 0.29224f
+C990 oai21_x1_5/y inv_x1_2/a 0.63014f
+C991 aoi21_x1_0/y aoi21_x1_2/y 0.45251f
+C993 dff_tspc_opt_0/a_12_60# GND 0.0048f
+C995 dff_tspc_opt_0/a_39_16# xor_tg6_x1_0/s 0.13301f
+C996 oai21_x1_4/a_15_80# oai21_x1_4/b 0.00384f
+C997 GND d_b0 0.00466f
+C998 oai21_x1_4/a_3_16# oai21_x1_4/a 0.00503f
+C999 inv_x1_1/y inv_x1_4/a 0.0021f
+C1000 d_c0 oai21_x1_4/y 0
+C1001 dff_tspc_opt_4/a_39_16# oai21_x1_0/y 0
+C1002 inv_x1_0/y inv_x1_1/y 0.01328f
+C1003 VDD aoi21_x1_3/a_3_80# 0.02102f
+C1004 dff_tspc_opt_10/a_39_16# dff_tspc_opt_10/a_87_16# 0.29224f
+C1005 GND oai21_x1_3/c 0.26029f
+C1006 inv_x1_2/y inv_x1_1/a 0.00328f
+C1007 inv_x1_2/a nor2_x1_1/a_15_80# 0.00583f
+C1008 oai21_x1_3/y aoi21_x1_3/y 0.02805f
+C1010 oai21_x1_4/b nor2_x1_4/a_15_80# 0.00382f
+C1011 dff_tspc_opt_5/a_39_16# dff_tspc_opt_5/a_87_16# 0.29224f
+C1012 nand2_x1_2/a_15_16# aoi21_x1_3/y 0.00715f
+C1013 oai21_x1_3/a aoi21_x1_2/y 0.00223f
+C1017 dff_tspc_opt_13/a_39_16# VDD 0.16541f
+C1018 inv_x1_3/a oai21_x1_3/b 0.0084f
+C1019 dff_tspc_opt_7/a_12_60# dff_tspc_opt_7/a_39_16# 0.01457f
+C1020 d_b0 0 0.54957f
+C1021 dff_tspc_opt_11/a_87_16# 0 0.96053f ; **FLOATING
+C1022 dff_tspc_opt_11/a_39_16# 0 1.31992f ; **FLOATING
+C1023 dff_tspc_opt_11/a_12_60# 0 1.39327f ; **FLOATING
+C1024 oai21_fnp_x1_0/c 0 1.11456f
+C1025 aoi21_fnp_x1_1/a_3_80# 0 0.58249f ; **FLOATING
+C1026 d_a2 0 0.54957f
+C1027 dff_tspc_opt_10/a_87_16# 0 0.96053f ; **FLOATING
+C1028 dff_tspc_opt_10/a_39_16# 0 1.31992f ; **FLOATING
+C1029 dff_tspc_opt_10/a_12_60# 0 1.39327f ; **FLOATING
+C1030 oai21_fn_x1_2/c 0 1.09308f
+C1031 aoi21_fnp_x1_0/a_3_80# 0 0.58249f ; **FLOATING
+C1032 nor2_x1_1/y 0 1.859f
+C1033 inv_x1_2/a 0 2.49519f
+C1034 aoi21_x1_3/y 0 1.49905f
+C1035 oai21_x1_5/y 0 0.68578f
+C1036 xor_tg6_x1_3/c 0 2.02245f
+C1037 xor_tg6_x1_3/a_10_16# 0 0.73294f ; **FLOATING
+C1038 aoi21_x1_1/y 0 1.36973f
+C1039 oai21_x1_3/y 0 0.69049f
+C1040 oai21_x1_0/y 0 2.08712f
+C1041 xor_tg6_x1_1/a_10_16# 0 0.73294f ; **FLOATING
+C1042 aoi21_x1_2/y 0 1.40874f
+C1043 oai21_x1_4/y 0 1.25611f
+C1044 xor_tg6_x1_2/c 0 2.13052f
+C1045 xor_tg6_x1_2/a_10_16# 0 0.73294f ; **FLOATING
+C1046 oai21_fn_x1_2/a_3_16# 0 0.6135f ; **FLOATING
+C1047 aoi21_x1_0/y 0 1.41621f
+C1048 oai21_x1_2/y 0 0.93827f
+C1049 xor_tg6_x1_0/a_10_16# 0 0.73294f ; **FLOATING
+C1050 oai21_fn_x1_1/a_3_16# 0 0.6135f ; **FLOATING
+C1051 inv_x1_1/a 0 2.2678f
+C1052 oai21_x1_3/c 0 2.09409f
+C1053 nor2_x1_3/y 0 2.48608f
+C1054 oai21_fn_x1_0/a_3_16# 0 0.6135f ; **FLOATING
+C1055 oai21_x1_5/a 0 2.47585f
+C1056 oai21_x1_4/b 0 2.42723f
+C1057 oai21_x1_4/a 0 2.47299f
+C1058 oai21_x1_3/b 0 2.38683f
+C1059 oai21_x1_3/a 0 2.52166f
+C1060 nand2_x1_1/y 0 1.34875f
+C1061 oai21_x1_2/b 0 2.43931f
+C1062 oai21_x1_2/a 0 2.49364f
+C1063 oai21_x1_5/a_3_16# 0 0.51697f ; **FLOATING
+C1064 nand2_x1_0/y 0 1.3912f
+C1065 oai21_x1_4/a_3_16# 0 0.51697f ; **FLOATING
+C1066 oai21_x1_3/a_3_16# 0 0.51697f ; **FLOATING
+C1067 d_a1 0 0.54957f
+C1068 dff_tspc_opt_9/a_87_16# 0 0.96053f ; **FLOATING
+C1069 dff_tspc_opt_9/a_39_16# 0 1.31992f ; **FLOATING
+C1070 dff_tspc_opt_9/a_12_60# 0 1.39327f ; **FLOATING
+C1071 oai21_x1_2/a_3_16# 0 0.51697f ; **FLOATING
+C1072 d_a0 0 0.54957f
+C1074 dff_tspc_opt_8/a_87_16# 0 0.96053f ; **FLOATING
+C1075 dff_tspc_opt_8/a_39_16# 0 1.31992f ; **FLOATING
+C1076 dff_tspc_opt_8/a_12_60# 0 1.39327f ; **FLOATING
+C1077 oai21_x1_1/y 0 1.0149f
+C1078 oai21_x1_5/c 0 2.17358f
+C1079 nor2_x1_5/y 0 2.44133f
+C1080 oai21_x1_1/a_3_16# 0 0.51697f ; **FLOATING
+C1081 d_a3 0 0.54957f
+C1083 dff_tspc_opt_7/a_87_16# 0 0.96053f ; **FLOATING
+C1084 dff_tspc_opt_7/a_39_16# 0 1.31992f ; **FLOATING
+C1085 dff_tspc_opt_7/a_12_60# 0 1.39327f ; **FLOATING
+C1086 oai21_x1_2/c 0 2.69706f
+C1087 nor2_x1_2/y 0 2.71893f
+C1088 oai21_x1_0/a_3_16# 0 0.51697f ; **FLOATING
+C1089 oai21_x1_5/b 0 2.41947f
+C1090 d_b3 0 0.54957f
+C1092 dff_tspc_opt_6/a_87_16# 0 0.96053f ; **FLOATING
+C1093 dff_tspc_opt_6/a_39_16# 0 1.31992f ; **FLOATING
+C1094 dff_tspc_opt_6/a_12_60# 0 1.39327f ; **FLOATING
+C1095 q_c4 0 0.28933f
+C1096 oai21_fnp_x1_0/y 0 1.51358f
+C1097 dff_tspc_opt_5/a_87_16# 0 0.96053f ; **FLOATING
+C1098 dff_tspc_opt_5/a_39_16# 0 1.31992f ; **FLOATING
+C1099 dff_tspc_opt_5/a_12_60# 0 1.39327f ; **FLOATING
+C1100 inv_x1_0/a 0 2.62314f
+C1101 d_c0 0 0.54957f
+C1103 dff_tspc_opt_4/a_87_16# 0 0.96053f ; **FLOATING
+C1104 dff_tspc_opt_4/a_39_16# 0 1.31992f ; **FLOATING
+C1105 dff_tspc_opt_4/a_12_60# 0 1.39327f ; **FLOATING
+C1106 q_s2 0 0.30895f
+C1107 xor_tg6_x1_2/s 0 1.23236f
+C1108 dff_tspc_opt_2/a_87_16# 0 0.96053f ; **FLOATING
+C1109 dff_tspc_opt_2/a_39_16# 0 1.31992f ; **FLOATING
+C1110 dff_tspc_opt_2/a_12_60# 0 1.39327f ; **FLOATING
+C1111 q_s3 0 0.30895f
+C1112 xor_tg6_x1_3/s 0 1.22624f
+C1113 dff_tspc_opt_3/a_87_16# 0 0.96053f ; **FLOATING
+C1114 dff_tspc_opt_3/a_39_16# 0 1.31992f ; **FLOATING
+C1115 dff_tspc_opt_3/a_12_60# 0 1.39327f ; **FLOATING
+C1116 q_s1 0 0.30895f
+C1117 xor_tg6_x1_1/s 0 1.27022f
+C1118 dff_tspc_opt_1/a_87_16# 0 0.96053f ; **FLOATING
+C1119 dff_tspc_opt_1/a_39_16# 0 1.31992f ; **FLOATING
+C1120 dff_tspc_opt_1/a_12_60# 0 1.39327f ; **FLOATING
+C1121 GND 0 29.3972f
+C1122 q_s0 0 0.34455f
+C1123 xor_tg6_x1_0/s 0 1.25033f
+C1125 dff_tspc_opt_0/a_87_16# 0 0.96053f ; **FLOATING
+C1126 dff_tspc_opt_0/a_39_16# 0 1.31992f ; **FLOATING
+C1127 dff_tspc_opt_0/a_12_60# 0 1.39327f ; **FLOATING
+C1128 inv_x1_4/y 0 1.46538f
+C1129 inv_x1_4/a 0 3.21522f
+C1130 inv_x1_3/y 0 0.95203f
+C1131 inv_x1_3/a 0 2.70241f
+C1132 oai21_fnp_x1_0/a_3_16# 0 0.42755f ; **FLOATING
+C1133 aoi21_x1_2/a_3_80# 0 0.49314f ; **FLOATING
+C1134 aoi21_x1_3/a_3_80# 0 0.49314f ; **FLOATING
+C1135 inv_x1_1/y 0 0.91609f
+C1136 inv_x1_2/y 0 0.86567f
+C1137 aoi21_x1_1/a_3_80# 0 0.49314f ; **FLOATING
+C1138 inv_x1_0/y 0 2.53948f
+C1139 VDD 0 0.40191p
+C1140 aoi21_x1_0/a_3_80# 0 0.49314f ; **FLOATING
+C1141 d_b2 0 0.54957f
+C1142 dff_tspc_opt_13/a_87_16# 0 0.96053f ; **FLOATING
+C1143 dff_tspc_opt_13/a_39_16# 0 1.31992f ; **FLOATING
+C1144 dff_tspc_opt_13/a_12_60# 0 1.39327f ; **FLOATING
+C1145 d_b1 0 0.54957f
+C1146 dff_tspc_opt_12/a_87_16# 0 0.96053f ; **FLOATING
+C1147 dff_tspc_opt_12/a_39_16# 0 1.31992f ; **FLOATING
+C1148 dff_tspc_opt_12/a_12_60# 0 1.39327f ; **FLOATING
+.ends
+
+.subckt reg_final_post d_a0 d_a1 d_a2 d_a3 d_b0 d_b1 d_b2 d_b3 d_c0 clk q_s0 q_s1 q_s2 q_s3 q_c4 vdd gnd
+X0 d_a0 d_a1 d_a2 d_a3 d_b0 d_b1 d_b2 d_b3 d_c0 q_s0 q_s1 q_s2 q_s3 q_c4 clk vdd gnd cla4_reg_1clk
+.ends
+.subckt tb_x1 a y vdd gnd
+mp y a vdd vdd CMOSP W=1.8e-06 L=1.8e-07 AS=9.72e-13 PS=4.68e-06 AD=9.72e-13 PD=4.68e-06
+mn y a gnd gnd CMOSN W=9.0e-07 L=1.8e-07 AS=4.86e-13 PS=2.88e-06 AD=4.86e-13 PD=2.88e-06
+.ends
+.subckt tb_x8 a y vdd gnd
+mp y a vdd vdd CMOSP W=14.4e-06 L=1.8e-07 AS=7.776e-12 PS=3.0e-05 AD=7.776e-12 PD=3.0e-05
+mn y a gnd gnd CMOSN W=7.2e-06 L=1.8e-07 AS=3.888e-12 PS=1.548e-05 AD=3.888e-12 PD=1.548e-05
+.ends
+Vd_a0 sd_a0 gnd PWL(
++ 0.00000e+00 0.000 7.88363e-09 0.000 7.89863e-09 1.600 8.90087e-09 1.600 8.91587e-09 0.000 1.39871e-08 0.000
++ 1.40021e-08 1.600 1.50043e-08 1.600 1.50193e-08 0.000 1.60216e-08 0.000 1.60366e-08 1.600 1.70388e-08 1.600
++ 1.70538e-08 0.000 2.61940e-08 0.000 2.62090e-08 1.600 2.72112e-08 1.600 2.72262e-08 0.000 2.82285e-08 0.000
++ 2.82435e-08 1.600 2.92457e-08 1.600 2.92607e-08 0.000 3.22975e-08 0.000 3.23125e-08 1.600 3.33147e-08 1.600
++ 3.33297e-08 0.000 3.63664e-08 0.000 3.63814e-08 1.600 3.73837e-08 1.600 3.73987e-08 0.000 3.84009e-08 0.000
++ 3.84159e-08 1.600 3.94182e-08 1.600 3.94332e-08 0.000 5.06078e-08 0.000 5.06228e-08 1.600 5.16251e-08 1.600
++ 5.16401e-08 0.000 5.26423e-08 0.000 5.26573e-08 1.600 5.36596e-08 1.600 5.36746e-08 0.000 5.46768e-08 0.000
++ 5.46918e-08 1.600 5.56940e-08 1.600 5.57090e-08 0.000 5.67113e-08 0.000 5.67263e-08 1.600 5.77285e-08 1.600
++ 5.77435e-08 0.000 5.87458e-08 0.000 5.87608e-08 1.600 5.97630e-08 1.600 5.97780e-08 0.000 6.07803e-08 0.000
++ 6.07953e-08 1.600 6.17975e-08 1.600 6.18125e-08 0.000 6.28147e-08 0.000 6.28297e-08 1.600 6.38320e-08 1.600
++ 6.38470e-08 0.000 6.68837e-08 0.000 6.68987e-08 1.600 7.09527e-08 1.600 7.09677e-08 0.000 7.50217e-08 0.000
++ 7.50367e-08 1.600 7.90906e-08 1.600 7.91056e-08 0.000 1.01470e-07 0.000 1.01485e-07 1.600 1.05539e-07 1.600
++ 1.05554e-07 0.000 1.13677e-07 0.000 1.13692e-07 1.600 1.15711e-07 1.600 1.15726e-07 0.000 1.17746e-07 0.000
++ 1.17761e-07 1.600 1.19780e-07 1.600 1.19795e-07 0.000 1.24867e-07 0.000 1.24882e-07 1.600 1.25884e-07 1.600
++ 1.25899e-07 0.000 1.26901e-07 0.000 1.26916e-07 1.600 1.27918e-07 1.600 1.27933e-07 0.000 1.28936e-07 0.000
++ 1.28951e-07 1.600 1.30970e-07 1.600 1.30985e-07 0.000 1.31987e-07 0.000 1.32002e-07 1.600 1.35039e-07 1.600
++ 1.35054e-07 0.000 1.37073e-07 0.000 1.37088e-07 1.600 1.41142e-07 1.600 1.41157e-07 0.000 1.42160e-07 0.000
++ 1.42175e-07 1.600 1.48263e-07 1.600 1.48278e-07 0.000 1.49280e-07 0.000 1.49295e-07 1.600 1.52332e-07 1.600
++ 1.52347e-07 0.000 1.53349e-07 0.000 1.53364e-07 1.600 1.55384e-07 1.600 1.55399e-07 0.000 1.57418e-07 0.000
++ 1.57433e-07 1.600 1.58436e-07 1.600 1.58451e-07 0.000 1.61487e-07 0.000 1.61502e-07 1.600 1.62505e-07 1.600
++ 1.62520e-07 0.000 1.64539e-07 0.000 1.64554e-07 1.600 1.65556e-07 1.600 1.65571e-07 0.000 1.66573e-07 0.000
++ 1.66588e-07 1.600 1.68608e-07 1.600 1.68623e-07 0.000 1.70642e-07 0.000 1.70657e-07 1.600 1.76746e-07 1.600
++ 1.76761e-07 0.000 1.79798e-07 0.000 1.79813e-07 1.600 1.80815e-07 1.600 1.80830e-07 0.000 1.82849e-07 0.000
++ 1.82864e-07 1.600 1.88953e-07 1.600 1.88968e-07 0.000 1.89970e-07 0.000 1.89985e-07 1.600 1.90987e-07 1.600
++ 1.91002e-07 0.000 1.92005e-07 0.000 1.92020e-07 1.600 1.93022e-07 1.600 1.93037e-07 0.000 1.95056e-07 0.000
++ 1.95071e-07 1.600 1.98108e-07 1.600 1.98123e-07 0.000 1.99125e-07 0.000 1.99140e-07 1.600 2.00143e-07 1.600
++ 2.00158e-07 0.000 2.01160e-07 0.000 2.01175e-07 1.600 2.02177e-07 1.600 2.02192e-07 0.000 2.03194e-07 0.000
++ 2.03209e-07 1.600 2.05229e-07 1.600 2.05244e-07 0.000 2.06246e-07 0.000 2.06261e-07 1.600 2.07263e-07 1.600
++ 2.07278e-07 0.000 2.11332e-07 0.000 2.11347e-07 1.600 2.12349e-07 1.600 2.12364e-07 0.000 2.13367e-07 0.000
++ 2.13382e-07 1.600 2.14384e-07 1.600 2.14399e-07 0.000 2.16418e-07 0.000 2.16433e-07 1.600 2.17436e-07 1.600
++ 2.17451e-07 0.000 2.18453e-07 0.000 2.18468e-07 1.600 2.20487e-07 1.600 2.20502e-07 0.000 2.22522e-07 0.000
++ 2.22537e-07 1.600 2.26591e-07 1.600 2.26606e-07 0.000 2.28625e-07 0.000 2.28640e-07 1.600 2.31677e-07 1.600
++ 2.31692e-07 0.000 2.35746e-07 0.000 2.35761e-07 1.600 2.40832e-07 1.600 2.40847e-07 0.000 2.41849e-07 0.000
++ 2.41864e-07 1.600 2.45918e-07 1.600 2.45933e-07 0.000 2.46936e-07 0.000 2.46951e-07 1.600 2.48970e-07 1.600
++ 2.48985e-07 0.000 2.51005e-07 0.000 2.51020e-07 1.600 2.54056e-07 1.600 2.54071e-07 0.000 2.58125e-07 0.000
++ 2.58140e-07 1.600 2.59143e-07 1.600 2.59158e-07 0.000 2.60160e-07 0.000 2.60175e-07 1.600 2.61177e-07 1.600
++ 2.61192e-07 0.000 2.62194e-07 0.000 2.62209e-07 1.600 2.63212e-07 1.600 2.63227e-07 0.000 2.65246e-07 0.000
++ 2.65261e-07 1.600 2.66263e-07 1.600 2.66278e-07 0.000 2.68298e-07 0.000 2.68313e-07 1.600 2.71349e-07 1.600
++ 2.71364e-07 0.000 2.72367e-07 0.000 2.72382e-07 1.600 2.75418e-07 1.600 2.75433e-07 0.000 2.76436e-07 0.000
++ 2.76451e-07 1.600 2.80505e-07 1.600 2.80520e-07 0.000 2.81522e-07 0.000 2.81537e-07 1.600 2.83556e-07 1.600
++ 2.83571e-07 0.000 2.84574e-07 0.000 2.84589e-07 1.600 2.85591e-07 1.600 2.85606e-07 0.000 2.87625e-07 0.000
++ 2.87640e-07 1.600 2.88643e-07 1.600 2.88658e-07 0.000 2.95763e-07 0.000 2.95778e-07 1.600 2.97798e-07 1.600
++ 2.97813e-07 0.000 2.98815e-07 0.000 2.98830e-07 1.600 2.99832e-07 1.600 2.99847e-07 0.000 3.01867e-07 0.000
++ 3.01882e-07 1.600 3.04919e-07 1.600 3.04934e-07 0.000 3.11022e-07 0.000 3.11037e-07 1.600 3.13056e-07 1.600
++ 3.13071e-07 0.000 3.14074e-07 0.000 3.14089e-07 1.600 3.15091e-07 1.600 3.15106e-07 0.000 3.17125e-07 0.000
++ 3.17140e-07 1.600 3.22212e-07 1.600 3.22227e-07 0.000 3.23229e-07 0.000 3.23244e-07 1.600 3.25263e-07 1.600
++ 3.25278e-07 0.000 3.27298e-07 0.000 3.27313e-07 1.600 3.29332e-07 1.600 3.29347e-07 0.000 3.34673e-07 0.000
++ )
+Xdrv_a0 sd_a0 d_a0 vtb gnd tb_x1
+Vd_a1 sd_a1 gnd PWL(
++ 0.00000e+00 0.000 5.84915e-09 0.000 5.86415e-09 1.600 6.86639e-09 1.600 6.88139e-09 0.000 7.88363e-09 0.000
++ 7.89863e-09 1.600 8.90087e-09 1.600 8.91587e-09 0.000 9.91812e-09 0.000 9.93312e-09 1.600 1.09354e-08 1.600
++ 1.09504e-08 0.000 1.19526e-08 0.000 1.19676e-08 1.600 1.29698e-08 1.600 1.29848e-08 0.000 1.39871e-08 0.000
++ 1.40021e-08 1.600 1.50043e-08 1.600 1.50193e-08 0.000 1.60216e-08 0.000 1.60366e-08 1.600 1.70388e-08 1.600
++ 1.70538e-08 0.000 1.80561e-08 0.000 1.80711e-08 1.600 1.90733e-08 1.600 1.90883e-08 0.000 2.00905e-08 0.000
++ 2.01055e-08 1.600 2.11078e-08 1.600 2.11228e-08 0.000 2.21250e-08 0.000 2.21400e-08 1.600 2.31423e-08 1.600
++ 2.31573e-08 0.000 2.41595e-08 0.000 2.41745e-08 1.600 2.51768e-08 1.600 2.51918e-08 0.000 2.61940e-08 0.000
++ 2.62090e-08 1.600 2.72112e-08 1.600 2.72262e-08 0.000 2.82285e-08 0.000 2.82435e-08 1.600 2.92457e-08 1.600
++ 2.92607e-08 0.000 3.02630e-08 0.000 3.02780e-08 1.600 3.12802e-08 1.600 3.12952e-08 0.000 3.22975e-08 0.000
++ 3.23125e-08 1.600 3.33147e-08 1.600 3.33297e-08 0.000 3.43319e-08 0.000 3.43469e-08 1.600 3.53492e-08 1.600
++ 3.53642e-08 0.000 3.63664e-08 0.000 3.63814e-08 1.600 3.73837e-08 1.600 3.73987e-08 0.000 3.84009e-08 0.000
++ 3.84159e-08 1.600 3.94182e-08 1.600 3.94332e-08 0.000 4.04354e-08 0.000 4.04504e-08 1.600 4.14526e-08 1.600
++ 4.14676e-08 0.000 4.24699e-08 0.000 4.24849e-08 1.600 4.34871e-08 1.600 4.35021e-08 0.000 4.45044e-08 0.000
++ 4.45194e-08 1.600 4.55216e-08 1.600 4.55366e-08 0.000 4.65389e-08 0.000 4.65539e-08 1.600 4.75561e-08 1.600
++ 4.75711e-08 0.000 4.85733e-08 0.000 4.85883e-08 1.600 4.95906e-08 1.600 4.96056e-08 0.000 5.06078e-08 0.000
++ 5.06228e-08 1.600 5.16251e-08 1.600 5.16401e-08 0.000 5.26423e-08 0.000 5.26573e-08 1.600 5.36596e-08 1.600
++ 5.36746e-08 0.000 5.46768e-08 0.000 5.46918e-08 1.600 5.56940e-08 1.600 5.57090e-08 0.000 5.67113e-08 0.000
++ 5.67263e-08 1.600 5.77285e-08 1.600 5.77435e-08 0.000 5.87458e-08 0.000 5.87608e-08 1.600 5.97630e-08 1.600
++ 5.97780e-08 0.000 6.07803e-08 0.000 6.07953e-08 1.600 6.17975e-08 1.600 6.18125e-08 0.000 6.28147e-08 0.000
++ 6.28297e-08 1.600 6.38320e-08 1.600 6.38470e-08 0.000 6.58665e-08 0.000 6.58815e-08 1.600 6.68837e-08 1.600
++ 6.68987e-08 0.000 6.79010e-08 0.000 6.79160e-08 1.600 6.89182e-08 1.600 6.89332e-08 0.000 6.99354e-08 0.000
++ 6.99504e-08 1.600 7.09527e-08 1.600 7.09677e-08 0.000 7.19699e-08 0.000 7.19849e-08 1.600 7.29872e-08 1.600
++ 7.30022e-08 0.000 7.40044e-08 0.000 7.40194e-08 1.600 7.50217e-08 1.600 7.50367e-08 0.000 7.60389e-08 0.000
++ 7.60539e-08 1.600 7.70561e-08 1.600 7.70711e-08 0.000 7.80734e-08 0.000 7.80884e-08 1.600 7.90906e-08 1.600
++ 7.91056e-08 0.000 8.01079e-08 0.000 8.01229e-08 1.600 8.11251e-08 1.600 8.11401e-08 0.000 8.21424e-08 0.000
++ 8.21574e-08 1.600 8.72286e-08 1.600 8.72436e-08 0.000 8.82458e-08 0.000 8.82608e-08 1.600 8.92630e-08 1.600
++ 8.92780e-08 0.000 9.02803e-08 0.000 9.02953e-08 1.600 9.12975e-08 1.600 9.13125e-08 0.000 9.23148e-08 0.000
++ 9.23298e-08 1.600 9.33320e-08 1.600 9.33470e-08 0.000 9.43493e-08 0.000 9.43643e-08 1.600 9.63837e-08 1.600
++ 9.63987e-08 0.000 9.74010e-08 0.000 9.74160e-08 1.600 9.84182e-08 1.600 9.84332e-08 0.000 9.94355e-08 0.000
++ 9.94505e-08 1.600 1.10625e-07 1.600 1.10640e-07 0.000 1.11642e-07 0.000 1.11657e-07 1.600 1.12660e-07 1.600
++ 1.12675e-07 0.000 1.13677e-07 0.000 1.13692e-07 1.600 1.25884e-07 1.600 1.25899e-07 0.000 1.29953e-07 0.000
++ 1.29968e-07 1.600 1.31987e-07 1.600 1.32002e-07 0.000 1.33004e-07 0.000 1.33019e-07 1.600 1.34022e-07 1.600
++ 1.34037e-07 0.000 1.38091e-07 0.000 1.38106e-07 1.600 1.41142e-07 1.600 1.41157e-07 0.000 1.43177e-07 0.000
++ 1.43192e-07 1.600 1.44194e-07 1.600 1.44209e-07 0.000 1.45211e-07 0.000 1.45226e-07 1.600 1.46229e-07 1.600
++ 1.46244e-07 0.000 1.47246e-07 0.000 1.47261e-07 1.600 1.48263e-07 1.600 1.48278e-07 0.000 1.53349e-07 0.000
++ 1.53364e-07 1.600 1.56401e-07 1.600 1.56416e-07 0.000 1.57418e-07 0.000 1.57433e-07 1.600 1.58436e-07 1.600
++ 1.58451e-07 0.000 1.59453e-07 0.000 1.59468e-07 1.600 1.63522e-07 1.600 1.63537e-07 0.000 1.64539e-07 0.000
++ 1.64554e-07 1.600 1.66573e-07 1.600 1.66588e-07 0.000 1.67591e-07 0.000 1.67606e-07 1.600 1.72677e-07 1.600
++ 1.72692e-07 0.000 1.75729e-07 0.000 1.75744e-07 1.600 1.77763e-07 1.600 1.77778e-07 0.000 1.84884e-07 0.000
++ 1.84899e-07 1.600 1.87936e-07 1.600 1.87951e-07 0.000 1.89970e-07 0.000 1.89985e-07 1.600 1.90987e-07 1.600
++ 1.91002e-07 0.000 1.92005e-07 0.000 1.92020e-07 1.600 1.93022e-07 1.600 1.93037e-07 0.000 1.94039e-07 0.000
++ 1.94054e-07 1.600 1.96074e-07 1.600 1.96089e-07 0.000 1.97091e-07 0.000 1.97106e-07 1.600 1.98108e-07 1.600
++ 1.98123e-07 0.000 2.01160e-07 0.000 2.01175e-07 1.600 2.03194e-07 1.600 2.03209e-07 0.000 2.05229e-07 0.000
++ 2.05244e-07 1.600 2.07263e-07 1.600 2.07278e-07 0.000 2.11332e-07 0.000 2.11347e-07 1.600 2.12349e-07 1.600
++ 2.12364e-07 0.000 2.13367e-07 0.000 2.13382e-07 1.600 2.14384e-07 1.600 2.14399e-07 0.000 2.15401e-07 0.000
++ 2.15416e-07 1.600 2.17436e-07 1.600 2.17451e-07 0.000 2.19470e-07 0.000 2.19485e-07 1.600 2.21505e-07 1.600
++ 2.21520e-07 0.000 2.22522e-07 0.000 2.22537e-07 1.600 2.24556e-07 1.600 2.24571e-07 0.000 2.28625e-07 0.000
++ 2.28640e-07 1.600 2.33712e-07 1.600 2.33727e-07 0.000 2.34729e-07 0.000 2.34744e-07 1.600 2.36763e-07 1.600
++ 2.36778e-07 0.000 2.37780e-07 0.000 2.37795e-07 1.600 2.39815e-07 1.600 2.39830e-07 0.000 2.40832e-07 0.000
++ 2.40847e-07 1.600 2.41849e-07 1.600 2.41864e-07 0.000 2.42867e-07 0.000 2.42882e-07 1.600 2.44901e-07 1.600
++ 2.44916e-07 0.000 2.45918e-07 0.000 2.45933e-07 1.600 2.51005e-07 1.600 2.51020e-07 0.000 2.53039e-07 0.000
++ 2.53054e-07 1.600 2.54056e-07 1.600 2.54071e-07 0.000 2.56091e-07 0.000 2.56106e-07 1.600 2.57108e-07 1.600
++ 2.57123e-07 0.000 2.58125e-07 0.000 2.58140e-07 1.600 2.59143e-07 1.600 2.59158e-07 0.000 2.61177e-07 0.000
++ 2.61192e-07 1.600 2.62194e-07 1.600 2.62209e-07 0.000 2.65246e-07 0.000 2.65261e-07 1.600 2.67281e-07 1.600
++ 2.67296e-07 0.000 2.69315e-07 0.000 2.69330e-07 1.600 2.74401e-07 1.600 2.74416e-07 0.000 2.76436e-07 0.000
++ 2.76451e-07 1.600 2.77453e-07 1.600 2.77468e-07 0.000 2.78470e-07 0.000 2.78485e-07 1.600 2.82539e-07 1.600
++ 2.82554e-07 0.000 2.84574e-07 0.000 2.84589e-07 1.600 2.87625e-07 1.600 2.87640e-07 0.000 2.89660e-07 0.000
++ 2.89675e-07 1.600 2.90677e-07 1.600 2.90692e-07 0.000 2.95763e-07 0.000 2.95778e-07 1.600 2.96781e-07 1.600
++ 2.96796e-07 0.000 2.99832e-07 0.000 2.99847e-07 1.600 3.00850e-07 1.600 3.00865e-07 0.000 3.05936e-07 0.000
++ 3.05951e-07 1.600 3.07970e-07 1.600 3.07985e-07 0.000 3.11022e-07 0.000 3.11037e-07 1.600 3.15091e-07 1.600
++ 3.15106e-07 0.000 3.16108e-07 0.000 3.16123e-07 1.600 3.17125e-07 1.600 3.17140e-07 0.000 3.18143e-07 0.000
++ 3.18158e-07 1.600 3.24246e-07 1.600 3.24261e-07 0.000 3.26281e-07 0.000 3.26296e-07 1.600 3.27298e-07 1.600
++ 3.27313e-07 0.000 3.28315e-07 0.000 3.28330e-07 1.600 3.34673e-07 1.600
++ )
+Xdrv_a1 sd_a1 d_a1 vtb gnd tb_x1
+Vd_a2 sd_a2 gnd PWL(
++ 0.00000e+00 0.000 5.84915e-09 0.000 5.86415e-09 1.600 6.86639e-09 1.600 6.88139e-09 0.000 8.90087e-09 0.000
++ 8.91587e-09 1.600 1.19526e-08 1.600 1.19676e-08 0.000 1.29698e-08 0.000 1.29848e-08 1.600 1.50043e-08 1.600
++ 1.50193e-08 0.000 1.60216e-08 0.000 1.60366e-08 1.600 1.80561e-08 1.600 1.80711e-08 0.000 1.90733e-08 0.000
++ 1.90883e-08 1.600 2.11078e-08 1.600 2.11228e-08 0.000 2.41595e-08 0.000 2.41745e-08 1.600 2.61940e-08 1.600
++ 2.62090e-08 0.000 2.72112e-08 0.000 2.72262e-08 1.600 2.82285e-08 1.600 2.82435e-08 0.000 2.92457e-08 0.000
++ 2.92607e-08 1.600 3.12802e-08 1.600 3.12952e-08 0.000 3.43319e-08 0.000 3.43469e-08 1.600 3.53492e-08 1.600
++ 3.53642e-08 0.000 4.04354e-08 0.000 4.04504e-08 1.600 4.14526e-08 1.600 4.14676e-08 0.000 4.24699e-08 0.000
++ 4.24849e-08 1.600 4.34871e-08 1.600 4.35021e-08 0.000 4.45044e-08 0.000 4.45194e-08 1.600 4.55216e-08 1.600
++ 4.55366e-08 0.000 4.65389e-08 0.000 4.65539e-08 1.600 4.75561e-08 1.600 4.75711e-08 0.000 4.85733e-08 0.000
++ 4.85883e-08 1.600 4.95906e-08 1.600 4.96056e-08 0.000 5.06078e-08 0.000 5.06228e-08 1.600 5.16251e-08 1.600
++ 5.16401e-08 0.000 5.36596e-08 0.000 5.36746e-08 1.600 5.56940e-08 1.600 5.57090e-08 0.000 5.77285e-08 0.000
++ 5.77435e-08 1.600 5.87458e-08 1.600 5.87608e-08 0.000 6.28147e-08 0.000 6.28297e-08 1.600 6.38320e-08 1.600
++ 6.38470e-08 0.000 6.89182e-08 0.000 6.89332e-08 1.600 7.09527e-08 1.600 7.09677e-08 0.000 7.29872e-08 0.000
++ 7.30022e-08 1.600 7.50217e-08 1.600 7.50367e-08 0.000 7.70561e-08 0.000 7.70711e-08 1.600 7.90906e-08 1.600
++ 7.91056e-08 0.000 8.11251e-08 0.000 8.11401e-08 1.600 8.31596e-08 1.600 8.31746e-08 0.000 8.51941e-08 0.000
++ 8.52091e-08 1.600 8.92630e-08 1.600 8.92780e-08 0.000 9.12975e-08 0.000 9.13125e-08 1.600 9.33320e-08 1.600
++ 9.33470e-08 0.000 9.53665e-08 0.000 9.53815e-08 1.600 9.74010e-08 1.600 9.74160e-08 0.000 9.94355e-08 0.000
++ 9.94505e-08 1.600 1.03504e-07 1.600 1.03519e-07 0.000 1.07573e-07 0.000 1.07588e-07 1.600 1.09608e-07 1.600
++ 1.09623e-07 0.000 1.11642e-07 0.000 1.11657e-07 1.600 1.15711e-07 1.600 1.15726e-07 0.000 1.21815e-07 0.000
++ 1.21830e-07 1.600 1.25884e-07 1.600 1.25899e-07 0.000 1.27918e-07 0.000 1.27933e-07 1.600 1.29953e-07 1.600
++ 1.29968e-07 0.000 1.30970e-07 0.000 1.30985e-07 1.600 1.34022e-07 1.600 1.34037e-07 0.000 1.35039e-07 0.000
++ 1.35054e-07 1.600 1.37073e-07 1.600 1.37088e-07 0.000 1.38091e-07 0.000 1.38106e-07 1.600 1.39108e-07 1.600
++ 1.39123e-07 0.000 1.44194e-07 0.000 1.44209e-07 1.600 1.45211e-07 1.600 1.45226e-07 0.000 1.50298e-07 0.000
++ 1.50313e-07 1.600 1.52332e-07 1.600 1.52347e-07 0.000 1.53349e-07 0.000 1.53364e-07 1.600 1.55384e-07 1.600
++ 1.55399e-07 0.000 1.56401e-07 0.000 1.56416e-07 1.600 1.62505e-07 1.600 1.62520e-07 0.000 1.63522e-07 0.000
++ 1.63537e-07 1.600 1.65556e-07 1.600 1.65571e-07 0.000 1.66573e-07 0.000 1.66588e-07 1.600 1.67591e-07 1.600
++ 1.67606e-07 0.000 1.69625e-07 0.000 1.69640e-07 1.600 1.70642e-07 1.600 1.70657e-07 0.000 1.71660e-07 0.000
++ 1.71675e-07 1.600 1.74711e-07 1.600 1.74726e-07 0.000 1.75729e-07 0.000 1.75744e-07 1.600 1.80815e-07 1.600
++ 1.80830e-07 0.000 1.81832e-07 0.000 1.81847e-07 1.600 1.82849e-07 1.600 1.82864e-07 0.000 1.83867e-07 0.000
++ 1.83882e-07 1.600 1.85901e-07 1.600 1.85916e-07 0.000 1.86918e-07 0.000 1.86933e-07 1.600 1.87936e-07 1.600
++ 1.87951e-07 0.000 1.88953e-07 0.000 1.88968e-07 1.600 1.89970e-07 1.600 1.89985e-07 0.000 1.92005e-07 0.000
++ 1.92020e-07 1.600 1.93022e-07 1.600 1.93037e-07 0.000 1.94039e-07 0.000 1.94054e-07 1.600 1.95056e-07 1.600
++ 1.95071e-07 0.000 1.98108e-07 0.000 1.98123e-07 1.600 1.99125e-07 1.600 1.99140e-07 0.000 2.03194e-07 0.000
++ 2.03209e-07 1.600 2.04211e-07 1.600 2.04226e-07 0.000 2.06246e-07 0.000 2.06261e-07 1.600 2.10315e-07 1.600
++ 2.10330e-07 0.000 2.11332e-07 0.000 2.11347e-07 1.600 2.13367e-07 1.600 2.13382e-07 0.000 2.15401e-07 0.000
++ 2.15416e-07 1.600 2.16418e-07 1.600 2.16433e-07 0.000 2.22522e-07 0.000 2.22537e-07 1.600 2.23539e-07 1.600
++ 2.23554e-07 0.000 2.24556e-07 0.000 2.24571e-07 1.600 2.28625e-07 1.600 2.28640e-07 0.000 2.30660e-07 0.000
++ 2.30675e-07 1.600 2.31677e-07 1.600 2.31692e-07 0.000 2.32694e-07 0.000 2.32709e-07 1.600 2.33712e-07 1.600
++ 2.33727e-07 0.000 2.36763e-07 0.000 2.36778e-07 1.600 2.37780e-07 1.600 2.37795e-07 0.000 2.39815e-07 0.000
++ 2.39830e-07 1.600 2.40832e-07 1.600 2.40847e-07 0.000 2.43884e-07 0.000 2.43899e-07 1.600 2.45918e-07 1.600
++ 2.45933e-07 0.000 2.46936e-07 0.000 2.46951e-07 1.600 2.47953e-07 1.600 2.47968e-07 0.000 2.51005e-07 0.000
++ 2.51020e-07 1.600 2.52022e-07 1.600 2.52037e-07 0.000 2.53039e-07 0.000 2.53054e-07 1.600 2.54056e-07 1.600
++ 2.54071e-07 0.000 2.55074e-07 0.000 2.55089e-07 1.600 2.57108e-07 1.600 2.57123e-07 0.000 2.58125e-07 0.000
++ 2.58140e-07 1.600 2.61177e-07 1.600 2.61192e-07 0.000 2.62194e-07 0.000 2.62209e-07 1.600 2.63212e-07 1.600
++ 2.63227e-07 0.000 2.64229e-07 0.000 2.64244e-07 1.600 2.65246e-07 1.600 2.65261e-07 0.000 2.67281e-07 0.000
++ 2.67296e-07 1.600 2.68298e-07 1.600 2.68313e-07 0.000 2.69315e-07 0.000 2.69330e-07 1.600 2.70332e-07 1.600
++ 2.70347e-07 0.000 2.72367e-07 0.000 2.72382e-07 1.600 2.75418e-07 1.600 2.75433e-07 0.000 2.77453e-07 0.000
++ 2.77468e-07 1.600 2.79487e-07 1.600 2.79502e-07 0.000 2.80505e-07 0.000 2.80520e-07 1.600 2.84574e-07 1.600
++ 2.84589e-07 0.000 2.88643e-07 0.000 2.88658e-07 1.600 2.89660e-07 1.600 2.89675e-07 0.000 2.90677e-07 0.000
++ 2.90692e-07 1.600 2.91694e-07 1.600 2.91709e-07 0.000 2.94746e-07 0.000 2.94761e-07 1.600 2.96781e-07 1.600
++ 2.96796e-07 0.000 2.98815e-07 0.000 2.98830e-07 1.600 2.99832e-07 1.600 2.99847e-07 0.000 3.01867e-07 0.000
++ 3.01882e-07 1.600 3.03901e-07 1.600 3.03916e-07 0.000 3.04919e-07 0.000 3.04934e-07 1.600 3.06953e-07 1.600
++ 3.06968e-07 0.000 3.07970e-07 0.000 3.07985e-07 1.600 3.08987e-07 1.600 3.09002e-07 0.000 3.10005e-07 0.000
++ 3.10020e-07 1.600 3.11022e-07 1.600 3.11037e-07 0.000 3.13056e-07 0.000 3.13071e-07 1.600 3.14074e-07 1.600
++ 3.14089e-07 0.000 3.17125e-07 0.000 3.17140e-07 1.600 3.19160e-07 1.600 3.19175e-07 0.000 3.20177e-07 0.000
++ 3.20192e-07 1.600 3.21194e-07 1.600 3.21209e-07 0.000 3.25263e-07 0.000 3.25278e-07 1.600 3.27298e-07 1.600
++ 3.27313e-07 0.000 3.28315e-07 0.000 3.28330e-07 1.600 3.30350e-07 1.600 3.30365e-07 0.000 3.34673e-07 0.000
++ )
+Xdrv_a2 sd_a2 d_a2 vtb gnd tb_x1
+Vd_a3 sd_a3 gnd PWL(
++ 0.00000e+00 0.000 5.84915e-09 0.000 5.86415e-09 1.600 6.86639e-09 1.600 6.88139e-09 0.000 7.88363e-09 0.000
++ 7.89863e-09 1.600 8.90087e-09 1.600 8.91587e-09 0.000 9.91812e-09 0.000 9.93312e-09 1.600 1.09354e-08 1.600
++ 1.09504e-08 0.000 1.19526e-08 0.000 1.19676e-08 1.600 1.29698e-08 1.600 1.29848e-08 0.000 1.39871e-08 0.000
++ 1.40021e-08 1.600 1.50043e-08 1.600 1.50193e-08 0.000 1.60216e-08 0.000 1.60366e-08 1.600 1.70388e-08 1.600
++ 1.70538e-08 0.000 1.80561e-08 0.000 1.80711e-08 1.600 1.90733e-08 1.600 1.90883e-08 0.000 2.00905e-08 0.000
++ 2.01055e-08 1.600 2.11078e-08 1.600 2.11228e-08 0.000 2.21250e-08 0.000 2.21400e-08 1.600 2.31423e-08 1.600
++ 2.31573e-08 0.000 2.41595e-08 0.000 2.41745e-08 1.600 2.51768e-08 1.600 2.51918e-08 0.000 2.92457e-08 0.000
++ 2.92607e-08 1.600 3.02630e-08 1.600 3.02780e-08 0.000 3.73837e-08 0.000 3.73987e-08 1.600 4.14526e-08 1.600
++ 4.14676e-08 0.000 4.24699e-08 0.000 4.24849e-08 1.600 4.34871e-08 1.600 4.35021e-08 0.000 4.45044e-08 0.000
++ 4.45194e-08 1.600 4.55216e-08 1.600 4.55366e-08 0.000 4.65389e-08 0.000 4.65539e-08 1.600 4.85733e-08 1.600
++ 4.85883e-08 0.000 4.95906e-08 0.000 4.96056e-08 1.600 5.06078e-08 1.600 5.06228e-08 0.000 5.77285e-08 0.000
++ 5.77435e-08 1.600 5.87458e-08 1.600 5.87608e-08 0.000 5.97630e-08 0.000 5.97780e-08 1.600 6.07803e-08 1.600
++ 6.07953e-08 0.000 7.50217e-08 0.000 7.50367e-08 1.600 8.31596e-08 1.600 8.31746e-08 0.000 9.12975e-08 0.000
++ 9.13125e-08 1.600 9.94355e-08 1.600 9.94505e-08 0.000 1.07573e-07 0.000 1.07588e-07 1.600 1.09608e-07 1.600
++ 1.09623e-07 0.000 1.13677e-07 0.000 1.13692e-07 1.600 1.23849e-07 1.600 1.23864e-07 0.000 1.29953e-07 0.000
++ 1.29968e-07 1.600 1.31987e-07 1.600 1.32002e-07 0.000 1.33004e-07 0.000 1.33019e-07 1.600 1.35039e-07 1.600
++ 1.35054e-07 0.000 1.37073e-07 0.000 1.37088e-07 1.600 1.38091e-07 1.600 1.38106e-07 0.000 1.41142e-07 0.000
++ 1.41157e-07 1.600 1.43177e-07 1.600 1.43192e-07 0.000 1.44194e-07 0.000 1.44209e-07 1.600 1.45211e-07 1.600
++ 1.45226e-07 0.000 1.47246e-07 0.000 1.47261e-07 1.600 1.48263e-07 1.600 1.48278e-07 0.000 1.49280e-07 0.000
++ 1.49295e-07 1.600 1.52332e-07 1.600 1.52347e-07 0.000 1.56401e-07 0.000 1.56416e-07 1.600 1.57418e-07 1.600
++ 1.57433e-07 0.000 1.61487e-07 0.000 1.61502e-07 1.600 1.62505e-07 1.600 1.62520e-07 0.000 1.63522e-07 0.000
++ 1.63537e-07 1.600 1.65556e-07 1.600 1.65571e-07 0.000 1.66573e-07 0.000 1.66588e-07 1.600 1.67591e-07 1.600
++ 1.67606e-07 0.000 1.68608e-07 0.000 1.68623e-07 1.600 1.70642e-07 1.600 1.70657e-07 0.000 1.71660e-07 0.000
++ 1.71675e-07 1.600 1.74711e-07 1.600 1.74726e-07 0.000 1.77763e-07 0.000 1.77778e-07 1.600 1.79798e-07 1.600
++ 1.79813e-07 0.000 1.82849e-07 0.000 1.82864e-07 1.600 1.83867e-07 1.600 1.83882e-07 0.000 1.89970e-07 0.000
++ 1.89985e-07 1.600 1.90987e-07 1.600 1.91002e-07 0.000 1.94039e-07 0.000 1.94054e-07 1.600 1.95056e-07 1.600
++ 1.95071e-07 0.000 1.96074e-07 0.000 1.96089e-07 1.600 1.97091e-07 1.600 1.97106e-07 0.000 1.98108e-07 0.000
++ 1.98123e-07 1.600 2.00143e-07 1.600 2.00158e-07 0.000 2.01160e-07 0.000 2.01175e-07 1.600 2.04211e-07 1.600
++ 2.04226e-07 0.000 2.07263e-07 0.000 2.07278e-07 1.600 2.08280e-07 1.600 2.08295e-07 0.000 2.09298e-07 0.000
++ 2.09313e-07 1.600 2.11332e-07 1.600 2.11347e-07 0.000 2.14384e-07 0.000 2.14399e-07 1.600 2.15401e-07 1.600
++ 2.15416e-07 0.000 2.18453e-07 0.000 2.18468e-07 1.600 2.20487e-07 1.600 2.20502e-07 0.000 2.21505e-07 0.000
++ 2.21520e-07 1.600 2.23539e-07 1.600 2.23554e-07 0.000 2.24556e-07 0.000 2.24571e-07 1.600 2.25574e-07 1.600
++ 2.25589e-07 0.000 2.34729e-07 0.000 2.34744e-07 1.600 2.35746e-07 1.600 2.35761e-07 0.000 2.37780e-07 0.000
++ 2.37795e-07 1.600 2.39815e-07 1.600 2.39830e-07 0.000 2.43884e-07 0.000 2.43899e-07 1.600 2.44901e-07 1.600
++ 2.44916e-07 0.000 2.46936e-07 0.000 2.46951e-07 1.600 2.49987e-07 1.600 2.50002e-07 0.000 2.52022e-07 0.000
++ 2.52037e-07 1.600 2.58125e-07 1.600 2.58140e-07 0.000 2.59143e-07 0.000 2.59158e-07 1.600 2.60160e-07 1.600
++ 2.60175e-07 0.000 2.64229e-07 0.000 2.64244e-07 1.600 2.70332e-07 1.600 2.70347e-07 0.000 2.71349e-07 0.000
++ 2.71364e-07 1.600 2.72367e-07 1.600 2.72382e-07 0.000 2.73384e-07 0.000 2.73399e-07 1.600 2.74401e-07 1.600
++ 2.74416e-07 0.000 2.75418e-07 0.000 2.75433e-07 1.600 2.77453e-07 1.600 2.77468e-07 0.000 2.79487e-07 0.000
++ 2.79502e-07 1.600 2.81522e-07 1.600 2.81537e-07 0.000 2.82539e-07 0.000 2.82554e-07 1.600 2.86608e-07 1.600
++ 2.86623e-07 0.000 2.87625e-07 0.000 2.87640e-07 1.600 2.89660e-07 1.600 2.89675e-07 0.000 2.93729e-07 0.000
++ 2.93744e-07 1.600 2.95763e-07 1.600 2.95778e-07 0.000 2.99832e-07 0.000 2.99847e-07 1.600 3.04919e-07 1.600
++ 3.04934e-07 0.000 3.05936e-07 0.000 3.05951e-07 1.600 3.06953e-07 1.600 3.06968e-07 0.000 3.08987e-07 0.000
++ 3.09002e-07 1.600 3.10005e-07 1.600 3.10020e-07 0.000 3.12039e-07 0.000 3.12054e-07 1.600 3.17125e-07 1.600
++ 3.17140e-07 0.000 3.25263e-07 0.000 3.25278e-07 1.600 3.26281e-07 1.600 3.26296e-07 0.000 3.27298e-07 0.000
++ 3.27313e-07 1.600 3.29332e-07 1.600 3.29347e-07 0.000 3.30350e-07 0.000 3.30365e-07 1.600 3.34673e-07 1.600
++ )
+Xdrv_a3 sd_a3 d_a3 vtb gnd tb_x1
+Vd_b0 sd_b0 gnd PWL(
++ 0.00000e+00 1.600 5.84915e-09 1.600 5.86415e-09 0.000 7.88363e-09 0.000 7.89863e-09 1.600 8.90087e-09 1.600
++ 8.91587e-09 0.000 1.39871e-08 0.000 1.40021e-08 1.600 1.50043e-08 1.600 1.50193e-08 0.000 1.60216e-08 0.000
++ 1.60366e-08 1.600 1.70388e-08 1.600 1.70538e-08 0.000 1.80561e-08 0.000 1.80711e-08 1.600 1.90733e-08 1.600
++ 1.90883e-08 0.000 2.61940e-08 0.000 2.62090e-08 1.600 3.02630e-08 1.600 3.02780e-08 0.000 3.22975e-08 0.000
++ 3.23125e-08 1.600 3.43319e-08 1.600 3.43469e-08 0.000 3.63664e-08 0.000 3.63814e-08 1.600 4.04354e-08 1.600
++ 4.04504e-08 0.000 5.06078e-08 0.000 5.06228e-08 1.600 6.58665e-08 1.600 6.58815e-08 0.000 7.09527e-08 0.000
++ 7.09677e-08 1.600 7.50217e-08 1.600 7.50367e-08 0.000 7.90906e-08 0.000 7.91056e-08 1.600 8.31596e-08 1.600
++ 8.31746e-08 0.000 9.94355e-08 0.000 9.94505e-08 1.600 1.01470e-07 1.600 1.01485e-07 0.000 1.05539e-07 0.000
++ 1.05554e-07 1.600 1.09608e-07 1.600 1.09623e-07 0.000 1.15711e-07 0.000 1.15726e-07 1.600 1.17746e-07 1.600
++ 1.17761e-07 0.000 1.23849e-07 0.000 1.23864e-07 1.600 1.28936e-07 1.600 1.28951e-07 0.000 1.31987e-07 0.000
++ 1.32002e-07 1.600 1.34022e-07 1.600 1.34037e-07 0.000 1.37073e-07 0.000 1.37088e-07 1.600 1.38091e-07 1.600
++ 1.38106e-07 0.000 1.40125e-07 0.000 1.40140e-07 1.600 1.42160e-07 1.600 1.42175e-07 0.000 1.47246e-07 0.000
++ 1.47261e-07 1.600 1.48263e-07 1.600 1.48278e-07 0.000 1.51315e-07 0.000 1.51330e-07 1.600 1.56401e-07 1.600
++ 1.56416e-07 0.000 1.60470e-07 0.000 1.60485e-07 1.600 1.62505e-07 1.600 1.62520e-07 0.000 1.63522e-07 0.000
++ 1.63537e-07 1.600 1.65556e-07 1.600 1.65571e-07 0.000 1.69625e-07 0.000 1.69640e-07 1.600 1.70642e-07 1.600
++ 1.70657e-07 0.000 1.81832e-07 0.000 1.81847e-07 1.600 1.84884e-07 1.600 1.84899e-07 0.000 1.85901e-07 0.000
++ 1.85916e-07 1.600 1.87936e-07 1.600 1.87951e-07 0.000 1.90987e-07 0.000 1.91002e-07 1.600 1.95056e-07 1.600
++ 1.95071e-07 0.000 1.96074e-07 0.000 1.96089e-07 1.600 1.97091e-07 1.600 1.97106e-07 0.000 1.99125e-07 0.000
++ 1.99140e-07 1.600 2.00143e-07 1.600 2.00158e-07 0.000 2.02177e-07 0.000 2.02192e-07 1.600 2.04211e-07 1.600
++ 2.04226e-07 0.000 2.06246e-07 0.000 2.06261e-07 1.600 2.10315e-07 1.600 2.10330e-07 0.000 2.12349e-07 0.000
++ 2.12364e-07 1.600 2.14384e-07 1.600 2.14399e-07 0.000 2.18453e-07 0.000 2.18468e-07 1.600 2.20487e-07 1.600
++ 2.20502e-07 0.000 2.25574e-07 0.000 2.25589e-07 1.600 2.27608e-07 1.600 2.27623e-07 0.000 2.29643e-07 0.000
++ 2.29658e-07 1.600 2.30660e-07 1.600 2.30675e-07 0.000 2.32694e-07 0.000 2.32709e-07 1.600 2.36763e-07 1.600
++ 2.36778e-07 0.000 2.40832e-07 0.000 2.40847e-07 1.600 2.43884e-07 1.600 2.43899e-07 0.000 2.45918e-07 0.000
++ 2.45933e-07 1.600 2.48970e-07 1.600 2.48985e-07 0.000 2.49987e-07 0.000 2.50002e-07 1.600 2.51005e-07 1.600
++ 2.51020e-07 0.000 2.52022e-07 0.000 2.52037e-07 1.600 2.54056e-07 1.600 2.54071e-07 0.000 2.60160e-07 0.000
++ 2.60175e-07 1.600 2.62194e-07 1.600 2.62209e-07 0.000 2.64229e-07 0.000 2.64244e-07 1.600 2.66263e-07 1.600
++ 2.66278e-07 0.000 2.67281e-07 0.000 2.67296e-07 1.600 2.69315e-07 1.600 2.69330e-07 0.000 2.72367e-07 0.000
++ 2.72382e-07 1.600 2.74401e-07 1.600 2.74416e-07 0.000 2.75418e-07 0.000 2.75433e-07 1.600 2.76436e-07 1.600
++ 2.76451e-07 0.000 2.78470e-07 0.000 2.78485e-07 1.600 2.79487e-07 1.600 2.79502e-07 0.000 2.80505e-07 0.000
++ 2.80520e-07 1.600 2.81522e-07 1.600 2.81537e-07 0.000 2.82539e-07 0.000 2.82554e-07 1.600 2.84574e-07 1.600
++ 2.84589e-07 0.000 2.85591e-07 0.000 2.85606e-07 1.600 2.86608e-07 1.600 2.86623e-07 0.000 2.90677e-07 0.000
++ 2.90692e-07 1.600 2.92712e-07 1.600 2.92727e-07 0.000 2.95763e-07 0.000 2.95778e-07 1.600 2.96781e-07 1.600
++ 2.96796e-07 0.000 2.97798e-07 0.000 2.97813e-07 1.600 3.00850e-07 1.600 3.00865e-07 0.000 3.07970e-07 0.000
++ 3.07985e-07 1.600 3.08987e-07 1.600 3.09002e-07 0.000 3.10005e-07 0.000 3.10020e-07 1.600 3.13056e-07 1.600
++ 3.13071e-07 0.000 3.14074e-07 0.000 3.14089e-07 1.600 3.16108e-07 1.600 3.16123e-07 0.000 3.18143e-07 0.000
++ 3.18158e-07 1.600 3.20177e-07 1.600 3.20192e-07 0.000 3.21194e-07 0.000 3.21209e-07 1.600 3.22212e-07 1.600
++ 3.22227e-07 0.000 3.25263e-07 0.000 3.25278e-07 1.600 3.34673e-07 1.600
++ )
+Xdrv_b0 sd_b0 d_b0 vtb gnd tb_x1
+Vd_b1 sd_b1 gnd PWL(
++ 0.00000e+00 1.600 8.31596e-08 1.600 8.31746e-08 0.000 8.41768e-08 0.000 8.41918e-08 1.600 8.51941e-08 1.600
++ 8.52091e-08 0.000 8.62113e-08 0.000 8.62263e-08 1.600 9.94355e-08 1.600 9.94505e-08 0.000 1.00453e-07 0.000
++ 1.00468e-07 1.600 1.01470e-07 1.600 1.01485e-07 0.000 1.02487e-07 0.000 1.02502e-07 1.600 1.03504e-07 1.600
++ 1.03519e-07 0.000 1.04522e-07 0.000 1.04537e-07 1.600 1.05539e-07 1.600 1.05554e-07 0.000 1.06556e-07 0.000
++ 1.06571e-07 1.600 1.07573e-07 1.600 1.07588e-07 0.000 1.08591e-07 0.000 1.08606e-07 1.600 1.13677e-07 1.600
++ 1.13692e-07 0.000 1.14694e-07 0.000 1.14709e-07 1.600 1.15711e-07 1.600 1.15726e-07 0.000 1.16729e-07 0.000
++ 1.16744e-07 1.600 1.17746e-07 1.600 1.17761e-07 0.000 1.18763e-07 0.000 1.18778e-07 1.600 1.19780e-07 1.600
++ 1.19795e-07 0.000 1.20798e-07 0.000 1.20813e-07 1.600 1.21815e-07 1.600 1.21830e-07 0.000 1.22832e-07 0.000
++ 1.22847e-07 1.600 1.23849e-07 1.600 1.23864e-07 0.000 1.25884e-07 0.000 1.25899e-07 1.600 1.30970e-07 1.600
++ 1.30985e-07 0.000 1.31987e-07 0.000 1.32002e-07 1.600 1.33004e-07 1.600 1.33019e-07 0.000 1.36056e-07 0.000
++ 1.36071e-07 1.600 1.37073e-07 1.600 1.37088e-07 0.000 1.38091e-07 0.000 1.38106e-07 1.600 1.39108e-07 1.600
++ 1.39123e-07 0.000 1.41142e-07 0.000 1.41157e-07 1.600 1.42160e-07 1.600 1.42175e-07 0.000 1.43177e-07 0.000
++ 1.43192e-07 1.600 1.44194e-07 1.600 1.44209e-07 0.000 1.49280e-07 0.000 1.49295e-07 1.600 1.50298e-07 1.600
++ 1.50313e-07 0.000 1.53349e-07 0.000 1.53364e-07 1.600 1.54367e-07 1.600 1.54382e-07 0.000 1.56401e-07 0.000
++ 1.56416e-07 1.600 1.57418e-07 1.600 1.57433e-07 0.000 1.61487e-07 0.000 1.61502e-07 1.600 1.62505e-07 1.600
++ 1.62520e-07 0.000 1.64539e-07 0.000 1.64554e-07 1.600 1.65556e-07 1.600 1.65571e-07 0.000 1.66573e-07 0.000
++ 1.66588e-07 1.600 1.67591e-07 1.600 1.67606e-07 0.000 1.69625e-07 0.000 1.69640e-07 1.600 1.72677e-07 1.600
++ 1.72692e-07 0.000 1.77763e-07 0.000 1.77778e-07 1.600 1.78780e-07 1.600 1.78795e-07 0.000 1.80815e-07 0.000
++ 1.80830e-07 1.600 1.82849e-07 1.600 1.82864e-07 0.000 1.83867e-07 0.000 1.83882e-07 1.600 1.84884e-07 1.600
++ 1.84899e-07 0.000 1.87936e-07 0.000 1.87951e-07 1.600 1.89970e-07 1.600 1.89985e-07 0.000 1.93022e-07 0.000
++ 1.93037e-07 1.600 1.96074e-07 1.600 1.96089e-07 0.000 1.98108e-07 0.000 1.98123e-07 1.600 2.02177e-07 1.600
++ 2.02192e-07 0.000 2.03194e-07 0.000 2.03209e-07 1.600 2.04211e-07 1.600 2.04226e-07 0.000 2.06246e-07 0.000
++ 2.06261e-07 1.600 2.07263e-07 1.600 2.07278e-07 0.000 2.08280e-07 0.000 2.08295e-07 1.600 2.09298e-07 1.600
++ 2.09313e-07 0.000 2.10315e-07 0.000 2.10330e-07 1.600 2.12349e-07 1.600 2.12364e-07 0.000 2.17436e-07 0.000
++ 2.17451e-07 1.600 2.18453e-07 1.600 2.18468e-07 0.000 2.19470e-07 0.000 2.19485e-07 1.600 2.20487e-07 1.600
++ 2.20502e-07 0.000 2.21505e-07 0.000 2.21520e-07 1.600 2.23539e-07 1.600 2.23554e-07 0.000 2.24556e-07 0.000
++ 2.24571e-07 1.600 2.25574e-07 1.600 2.25589e-07 0.000 2.26591e-07 0.000 2.26606e-07 1.600 2.30660e-07 1.600
++ 2.30675e-07 0.000 2.31677e-07 0.000 2.31692e-07 1.600 2.32694e-07 1.600 2.32709e-07 0.000 2.34729e-07 0.000
++ 2.34744e-07 1.600 2.35746e-07 1.600 2.35761e-07 0.000 2.36763e-07 0.000 2.36778e-07 1.600 2.38798e-07 1.600
++ 2.38813e-07 0.000 2.39815e-07 0.000 2.39830e-07 1.600 2.40832e-07 1.600 2.40847e-07 0.000 2.42867e-07 0.000
++ 2.42882e-07 1.600 2.43884e-07 1.600 2.43899e-07 0.000 2.45918e-07 0.000 2.45933e-07 1.600 2.46936e-07 1.600
++ 2.46951e-07 0.000 2.47953e-07 0.000 2.47968e-07 1.600 2.49987e-07 1.600 2.50002e-07 0.000 2.52022e-07 0.000
++ 2.52037e-07 1.600 2.54056e-07 1.600 2.54071e-07 0.000 2.55074e-07 0.000 2.55089e-07 1.600 2.60160e-07 1.600
++ 2.60175e-07 0.000 2.62194e-07 0.000 2.62209e-07 1.600 2.63212e-07 1.600 2.63227e-07 0.000 2.64229e-07 0.000
++ 2.64244e-07 1.600 2.68298e-07 1.600 2.68313e-07 0.000 2.70332e-07 0.000 2.70347e-07 1.600 2.71349e-07 1.600
++ 2.71364e-07 0.000 2.73384e-07 0.000 2.73399e-07 1.600 2.75418e-07 1.600 2.75433e-07 0.000 2.77453e-07 0.000
++ 2.77468e-07 1.600 2.83556e-07 1.600 2.83571e-07 0.000 2.89660e-07 0.000 2.89675e-07 1.600 2.90677e-07 1.600
++ 2.90692e-07 0.000 2.93729e-07 0.000 2.93744e-07 1.600 2.95763e-07 1.600 2.95778e-07 0.000 2.96781e-07 0.000
++ 2.96796e-07 1.600 2.98815e-07 1.600 2.98830e-07 0.000 3.00850e-07 0.000 3.00865e-07 1.600 3.02884e-07 1.600
++ 3.02899e-07 0.000 3.03901e-07 0.000 3.03916e-07 1.600 3.05936e-07 1.600 3.05951e-07 0.000 3.06953e-07 0.000
++ 3.06968e-07 1.600 3.08987e-07 1.600 3.09002e-07 0.000 3.13056e-07 0.000 3.13071e-07 1.600 3.14074e-07 1.600
++ 3.14089e-07 0.000 3.15091e-07 0.000 3.15106e-07 1.600 3.16108e-07 1.600 3.16123e-07 0.000 3.17125e-07 0.000
++ 3.17140e-07 1.600 3.18143e-07 1.600 3.18158e-07 0.000 3.19160e-07 0.000 3.19175e-07 1.600 3.20177e-07 1.600
++ 3.20192e-07 0.000 3.22212e-07 0.000 3.22227e-07 1.600 3.25263e-07 1.600 3.25278e-07 0.000 3.26281e-07 0.000
++ 3.26296e-07 1.600 3.28315e-07 1.600 3.28330e-07 0.000 3.29332e-07 0.000 3.29347e-07 1.600 3.30350e-07 1.600
++ 3.30365e-07 0.000 3.34673e-07 0.000
++ )
+Xdrv_b1 sd_b1 d_b1 vtb gnd tb_x1
+Vd_b2 sd_b2 gnd PWL(
++ 0.00000e+00 1.600 8.90087e-09 1.600 8.91587e-09 0.000 9.91812e-09 0.000 9.93312e-09 1.600 1.09354e-08 1.600
++ 1.09504e-08 0.000 1.19526e-08 0.000 1.19676e-08 1.600 1.29698e-08 1.600 1.29848e-08 0.000 1.50043e-08 0.000
++ 1.50193e-08 1.600 1.60216e-08 1.600 1.60366e-08 0.000 1.80561e-08 0.000 1.80711e-08 1.600 1.90733e-08 1.600
++ 1.90883e-08 0.000 2.11078e-08 0.000 2.11228e-08 1.600 2.41595e-08 1.600 2.41745e-08 0.000 2.72112e-08 0.000
++ 2.72262e-08 1.600 2.82285e-08 1.600 2.82435e-08 0.000 2.92457e-08 0.000 2.92607e-08 1.600 3.12802e-08 1.600
++ 3.12952e-08 0.000 3.43319e-08 0.000 3.43469e-08 1.600 3.53492e-08 1.600 3.53642e-08 0.000 4.04354e-08 0.000
++ 4.04504e-08 1.600 4.14526e-08 1.600 4.14676e-08 0.000 4.24699e-08 0.000 4.24849e-08 1.600 4.34871e-08 1.600
++ 4.35021e-08 0.000 4.45044e-08 0.000 4.45194e-08 1.600 4.55216e-08 1.600 4.55366e-08 0.000 4.65389e-08 0.000
++ 4.65539e-08 1.600 4.75561e-08 1.600 4.75711e-08 0.000 4.85733e-08 0.000 4.85883e-08 1.600 4.95906e-08 1.600
++ 4.96056e-08 0.000 5.06078e-08 0.000 5.06228e-08 1.600 5.26423e-08 1.600 5.26573e-08 0.000 5.36596e-08 0.000
++ 5.36746e-08 1.600 5.46768e-08 1.600 5.46918e-08 0.000 5.56940e-08 0.000 5.57090e-08 1.600 5.67113e-08 1.600
++ 5.67263e-08 0.000 5.77285e-08 0.000 5.77435e-08 1.600 5.87458e-08 1.600 5.87608e-08 0.000 6.07803e-08 0.000
++ 6.07953e-08 1.600 6.38320e-08 1.600 6.38470e-08 0.000 6.48492e-08 0.000 6.48642e-08 1.600 6.89182e-08 1.600
++ 6.89332e-08 0.000 7.09527e-08 0.000 7.09677e-08 1.600 7.29872e-08 1.600 7.30022e-08 0.000 7.50217e-08 0.000
++ 7.50367e-08 1.600 7.70561e-08 1.600 7.70711e-08 0.000 7.90906e-08 0.000 7.91056e-08 1.600 8.11251e-08 1.600
++ 8.11401e-08 0.000 8.31596e-08 0.000 8.31746e-08 1.600 8.51941e-08 1.600 8.52091e-08 0.000 8.92630e-08 0.000
++ 8.92780e-08 1.600 9.12975e-08 1.600 9.13125e-08 0.000 9.33320e-08 0.000 9.33470e-08 1.600 9.53665e-08 1.600
++ 9.53815e-08 0.000 9.74010e-08 0.000 9.74160e-08 1.600 9.94355e-08 1.600 9.94505e-08 0.000 1.03504e-07 0.000
++ 1.03519e-07 1.600 1.07573e-07 1.600 1.07588e-07 0.000 1.09608e-07 0.000 1.09623e-07 1.600 1.11642e-07 1.600
++ 1.11657e-07 0.000 1.15711e-07 0.000 1.15726e-07 1.600 1.21815e-07 1.600 1.21830e-07 0.000 1.25884e-07 0.000
++ 1.25899e-07 1.600 1.27918e-07 1.600 1.27933e-07 0.000 1.28936e-07 0.000 1.28951e-07 1.600 1.31987e-07 1.600
++ 1.32002e-07 0.000 1.35039e-07 0.000 1.35054e-07 1.600 1.36056e-07 1.600 1.36071e-07 0.000 1.37073e-07 0.000
++ 1.37088e-07 1.600 1.38091e-07 1.600 1.38106e-07 0.000 1.39108e-07 0.000 1.39123e-07 1.600 1.41142e-07 1.600
++ 1.41157e-07 0.000 1.44194e-07 0.000 1.44209e-07 1.600 1.46229e-07 1.600 1.46244e-07 0.000 1.48263e-07 0.000
++ 1.48278e-07 1.600 1.51315e-07 1.600 1.51330e-07 0.000 1.52332e-07 0.000 1.52347e-07 1.600 1.57418e-07 1.600
++ 1.57433e-07 0.000 1.58436e-07 0.000 1.58451e-07 1.600 1.60470e-07 1.600 1.60485e-07 0.000 1.65556e-07 0.000
++ 1.65571e-07 1.600 1.66573e-07 1.600 1.66588e-07 0.000 1.68608e-07 0.000 1.68623e-07 1.600 1.69625e-07 1.600
++ 1.69640e-07 0.000 1.73694e-07 0.000 1.73709e-07 1.600 1.74711e-07 1.600 1.74726e-07 0.000 1.75729e-07 0.000
++ 1.75744e-07 1.600 1.76746e-07 1.600 1.76761e-07 0.000 1.78780e-07 0.000 1.78795e-07 1.600 1.79798e-07 1.600
++ 1.79813e-07 0.000 1.82849e-07 0.000 1.82864e-07 1.600 1.83867e-07 1.600 1.83882e-07 0.000 1.85901e-07 0.000
++ 1.85916e-07 1.600 1.87936e-07 1.600 1.87951e-07 0.000 1.88953e-07 0.000 1.88968e-07 1.600 1.89970e-07 1.600
++ 1.89985e-07 0.000 1.90987e-07 0.000 1.91002e-07 1.600 1.93022e-07 1.600 1.93037e-07 0.000 2.01160e-07 0.000
++ 2.01175e-07 1.600 2.02177e-07 1.600 2.02192e-07 0.000 2.04211e-07 0.000 2.04226e-07 1.600 2.06246e-07 1.600
++ 2.06261e-07 0.000 2.07263e-07 0.000 2.07278e-07 1.600 2.09298e-07 1.600 2.09313e-07 0.000 2.10315e-07 0.000
++ 2.10330e-07 1.600 2.11332e-07 1.600 2.11347e-07 0.000 2.13367e-07 0.000 2.13382e-07 1.600 2.14384e-07 1.600
++ 2.14399e-07 0.000 2.16418e-07 0.000 2.16433e-07 1.600 2.17436e-07 1.600 2.17451e-07 0.000 2.18453e-07 0.000
++ 2.18468e-07 1.600 2.20487e-07 1.600 2.20502e-07 0.000 2.21505e-07 0.000 2.21520e-07 1.600 2.23539e-07 1.600
++ 2.23554e-07 0.000 2.25574e-07 0.000 2.25589e-07 1.600 2.26591e-07 1.600 2.26606e-07 0.000 2.27608e-07 0.000
++ 2.27623e-07 1.600 2.33712e-07 1.600 2.33727e-07 0.000 2.34729e-07 0.000 2.34744e-07 1.600 2.35746e-07 1.600
++ 2.35761e-07 0.000 2.36763e-07 0.000 2.36778e-07 1.600 2.37780e-07 1.600 2.37795e-07 0.000 2.38798e-07 0.000
++ 2.38813e-07 1.600 2.40832e-07 1.600 2.40847e-07 0.000 2.42867e-07 0.000 2.42882e-07 1.600 2.43884e-07 1.600
++ 2.43899e-07 0.000 2.44901e-07 0.000 2.44916e-07 1.600 2.51005e-07 1.600 2.51020e-07 0.000 2.53039e-07 0.000
++ 2.53054e-07 1.600 2.55074e-07 1.600 2.55089e-07 0.000 2.56091e-07 0.000 2.56106e-07 1.600 2.60160e-07 1.600
++ 2.60175e-07 0.000 2.62194e-07 0.000 2.62209e-07 1.600 2.64229e-07 1.600 2.64244e-07 0.000 2.68298e-07 0.000
++ 2.68313e-07 1.600 2.69315e-07 1.600 2.69330e-07 0.000 2.71349e-07 0.000 2.71364e-07 1.600 2.72367e-07 1.600
++ 2.72382e-07 0.000 2.73384e-07 0.000 2.73399e-07 1.600 2.75418e-07 1.600 2.75433e-07 0.000 2.77453e-07 0.000
++ 2.77468e-07 1.600 2.78470e-07 1.600 2.78485e-07 0.000 2.80505e-07 0.000 2.80520e-07 1.600 2.83556e-07 1.600
++ 2.83571e-07 0.000 2.92712e-07 0.000 2.92727e-07 1.600 2.93729e-07 1.600 2.93744e-07 0.000 2.94746e-07 0.000
++ 2.94761e-07 1.600 2.95763e-07 1.600 2.95778e-07 0.000 2.97798e-07 0.000 2.97813e-07 1.600 2.98815e-07 1.600
++ 2.98830e-07 0.000 2.99832e-07 0.000 2.99847e-07 1.600 3.01867e-07 1.600 3.01882e-07 0.000 3.03901e-07 0.000
++ 3.03916e-07 1.600 3.06953e-07 1.600 3.06968e-07 0.000 3.07970e-07 0.000 3.07985e-07 1.600 3.08987e-07 1.600
++ 3.09002e-07 0.000 3.10005e-07 0.000 3.10020e-07 1.600 3.11022e-07 1.600 3.11037e-07 0.000 3.17125e-07 0.000
++ 3.17140e-07 1.600 3.18143e-07 1.600 3.18158e-07 0.000 3.22212e-07 0.000 3.22227e-07 1.600 3.25263e-07 1.600
++ 3.25278e-07 0.000 3.26281e-07 0.000 3.26296e-07 1.600 3.27298e-07 1.600 3.27313e-07 0.000 3.34673e-07 0.000
++ )
+Xdrv_b2 sd_b2 d_b2 vtb gnd tb_x1
+Vd_b3 sd_b3 gnd PWL(
++ 0.00000e+00 1.600 6.86639e-09 1.600 6.88139e-09 0.000 7.88363e-09 0.000 7.89863e-09 1.600 8.90087e-09 1.600
++ 8.91587e-09 0.000 9.91812e-09 0.000 9.93312e-09 1.600 1.09354e-08 1.600 1.09504e-08 0.000 1.19526e-08 0.000
++ 1.19676e-08 1.600 1.29698e-08 1.600 1.29848e-08 0.000 1.39871e-08 0.000 1.40021e-08 1.600 1.50043e-08 1.600
++ 1.50193e-08 0.000 1.60216e-08 0.000 1.60366e-08 1.600 1.70388e-08 1.600 1.70538e-08 0.000 1.80561e-08 0.000
++ 1.80711e-08 1.600 1.90733e-08 1.600 1.90883e-08 0.000 2.00905e-08 0.000 2.01055e-08 1.600 2.11078e-08 1.600
++ 2.11228e-08 0.000 2.21250e-08 0.000 2.21400e-08 1.600 2.31423e-08 1.600 2.31573e-08 0.000 2.41595e-08 0.000
++ 2.41745e-08 1.600 2.51768e-08 1.600 2.51918e-08 0.000 2.72112e-08 0.000 2.72262e-08 1.600 2.82285e-08 1.600
++ 2.82435e-08 0.000 3.02630e-08 0.000 3.02780e-08 1.600 3.22975e-08 1.600 3.23125e-08 0.000 3.33147e-08 0.000
++ 3.33297e-08 1.600 3.53492e-08 1.600 3.53642e-08 0.000 3.84009e-08 0.000 3.84159e-08 1.600 3.94182e-08 1.600
++ 3.94332e-08 0.000 4.04354e-08 0.000 4.04504e-08 1.600 4.14526e-08 1.600 4.14676e-08 0.000 4.55216e-08 0.000
++ 4.55366e-08 1.600 4.65389e-08 1.600 4.65539e-08 0.000 4.85733e-08 0.000 4.85883e-08 1.600 4.95906e-08 1.600
++ 4.96056e-08 0.000 5.77285e-08 0.000 5.77435e-08 1.600 5.87458e-08 1.600 5.87608e-08 0.000 5.97630e-08 0.000
++ 5.97780e-08 1.600 6.07803e-08 1.600 6.07953e-08 0.000 6.48492e-08 0.000 6.48642e-08 1.600 6.58665e-08 1.600
++ 6.58815e-08 0.000 7.50217e-08 0.000 7.50367e-08 1.600 8.31596e-08 1.600 8.31746e-08 0.000 9.12975e-08 0.000
++ 9.13125e-08 1.600 9.94355e-08 1.600 9.94505e-08 0.000 1.07573e-07 0.000 1.07588e-07 1.600 1.09608e-07 1.600
++ 1.09623e-07 0.000 1.13677e-07 0.000 1.13692e-07 1.600 1.23849e-07 1.600 1.23864e-07 0.000 1.27918e-07 0.000
++ 1.27933e-07 1.600 1.28936e-07 1.600 1.28951e-07 0.000 1.30970e-07 0.000 1.30985e-07 1.600 1.36056e-07 1.600
++ 1.36071e-07 0.000 1.37073e-07 0.000 1.37088e-07 1.600 1.39108e-07 1.600 1.39123e-07 0.000 1.41142e-07 0.000
++ 1.41157e-07 1.600 1.42160e-07 1.600 1.42175e-07 0.000 1.43177e-07 0.000 1.43192e-07 1.600 1.44194e-07 1.600
++ 1.44209e-07 0.000 1.45211e-07 0.000 1.45226e-07 1.600 1.47246e-07 1.600 1.47261e-07 0.000 1.48263e-07 0.000
++ 1.48278e-07 1.600 1.49280e-07 1.600 1.49295e-07 0.000 1.50298e-07 0.000 1.50313e-07 1.600 1.51315e-07 1.600
++ 1.51330e-07 0.000 1.52332e-07 0.000 1.52347e-07 1.600 1.53349e-07 1.600 1.53364e-07 0.000 1.54367e-07 0.000
++ 1.54382e-07 1.600 1.55384e-07 1.600 1.55399e-07 0.000 1.57418e-07 0.000 1.57433e-07 1.600 1.59453e-07 1.600
++ 1.59468e-07 0.000 1.60470e-07 0.000 1.60485e-07 1.600 1.61487e-07 1.600 1.61502e-07 0.000 1.62505e-07 0.000
++ 1.62520e-07 1.600 1.66573e-07 1.600 1.66588e-07 0.000 1.69625e-07 0.000 1.69640e-07 1.600 1.70642e-07 1.600
++ 1.70657e-07 0.000 1.72677e-07 0.000 1.72692e-07 1.600 1.74711e-07 1.600 1.74726e-07 0.000 1.77763e-07 0.000
++ 1.77778e-07 1.600 1.79798e-07 1.600 1.79813e-07 0.000 1.80815e-07 0.000 1.80830e-07 1.600 1.81832e-07 1.600
++ 1.81847e-07 0.000 1.82849e-07 0.000 1.82864e-07 1.600 1.85901e-07 1.600 1.85916e-07 0.000 1.87936e-07 0.000
++ 1.87951e-07 1.600 1.88953e-07 1.600 1.88968e-07 0.000 1.92005e-07 0.000 1.92020e-07 1.600 1.97091e-07 1.600
++ 1.97106e-07 0.000 1.99125e-07 0.000 1.99140e-07 1.600 2.02177e-07 1.600 2.02192e-07 0.000 2.03194e-07 0.000
++ 2.03209e-07 1.600 2.06246e-07 1.600 2.06261e-07 0.000 2.07263e-07 0.000 2.07278e-07 1.600 2.08280e-07 1.600
++ 2.08295e-07 0.000 2.09298e-07 0.000 2.09313e-07 1.600 2.11332e-07 1.600 2.11347e-07 0.000 2.12349e-07 0.000
++ 2.12364e-07 1.600 2.13367e-07 1.600 2.13382e-07 0.000 2.14384e-07 0.000 2.14399e-07 1.600 2.15401e-07 1.600
++ 2.15416e-07 0.000 2.16418e-07 0.000 2.16433e-07 1.600 2.17436e-07 1.600 2.17451e-07 0.000 2.18453e-07 0.000
++ 2.18468e-07 1.600 2.19470e-07 1.600 2.19485e-07 0.000 2.24556e-07 0.000 2.24571e-07 1.600 2.25574e-07 1.600
++ 2.25589e-07 0.000 2.28625e-07 0.000 2.28640e-07 1.600 2.29643e-07 1.600 2.29658e-07 0.000 2.31677e-07 0.000
++ 2.31692e-07 1.600 2.32694e-07 1.600 2.32709e-07 0.000 2.33712e-07 0.000 2.33727e-07 1.600 2.34729e-07 1.600
++ 2.34744e-07 0.000 2.37780e-07 0.000 2.37795e-07 1.600 2.38798e-07 1.600 2.38813e-07 0.000 2.42867e-07 0.000
++ 2.42882e-07 1.600 2.43884e-07 1.600 2.43899e-07 0.000 2.45918e-07 0.000 2.45933e-07 1.600 2.48970e-07 1.600
++ 2.48985e-07 0.000 2.51005e-07 0.000 2.51020e-07 1.600 2.53039e-07 1.600 2.53054e-07 0.000 2.54056e-07 0.000
++ 2.54071e-07 1.600 2.55074e-07 1.600 2.55089e-07 0.000 2.60160e-07 0.000 2.60175e-07 1.600 2.61177e-07 1.600
++ 2.61192e-07 0.000 2.63212e-07 0.000 2.63227e-07 1.600 2.64229e-07 1.600 2.64244e-07 0.000 2.65246e-07 0.000
++ 2.65261e-07 1.600 2.66263e-07 1.600 2.66278e-07 0.000 2.69315e-07 0.000 2.69330e-07 1.600 2.74401e-07 1.600
++ 2.74416e-07 0.000 2.75418e-07 0.000 2.75433e-07 1.600 2.79487e-07 1.600 2.79502e-07 0.000 2.82539e-07 0.000
++ 2.82554e-07 1.600 2.85591e-07 1.600 2.85606e-07 0.000 2.86608e-07 0.000 2.86623e-07 1.600 2.88643e-07 1.600
++ 2.88658e-07 0.000 2.92712e-07 0.000 2.92727e-07 1.600 2.94746e-07 1.600 2.94761e-07 0.000 2.95763e-07 0.000
++ 2.95778e-07 1.600 2.98815e-07 1.600 2.98830e-07 0.000 3.00850e-07 0.000 3.00865e-07 1.600 3.01867e-07 1.600
++ 3.01882e-07 0.000 3.02884e-07 0.000 3.02899e-07 1.600 3.03901e-07 1.600 3.03916e-07 0.000 3.04919e-07 0.000
++ 3.04934e-07 1.600 3.10005e-07 1.600 3.10020e-07 0.000 3.11022e-07 0.000 3.11037e-07 1.600 3.12039e-07 1.600
++ 3.12054e-07 0.000 3.13056e-07 0.000 3.13071e-07 1.600 3.14074e-07 1.600 3.14089e-07 0.000 3.21194e-07 0.000
++ 3.21209e-07 1.600 3.25263e-07 1.600 3.25278e-07 0.000 3.26281e-07 0.000 3.26296e-07 1.600 3.27298e-07 1.600
++ 3.27313e-07 0.000 3.28315e-07 0.000 3.28330e-07 1.600 3.29332e-07 1.600 3.29347e-07 0.000 3.30350e-07 0.000
++ 3.30365e-07 1.600 3.34673e-07 1.600
++ )
+Xdrv_b3 sd_b3 d_b3 vtb gnd tb_x1
+Vd_c0 sd_c0 gnd PWL(
++ 0.00000e+00 1.600 2.79742e-09 1.600 2.81242e-09 0.000 3.81466e-09 0.000 3.82966e-09 1.600 4.83190e-09 1.600
++ 4.84690e-09 0.000 6.86639e-09 0.000 6.88139e-09 1.600 7.88363e-09 1.600 7.89863e-09 0.000 8.90087e-09 0.000
++ 8.91587e-09 1.600 9.91812e-09 1.600 9.93312e-09 0.000 1.09354e-08 0.000 1.09504e-08 1.600 1.19526e-08 1.600
++ 1.19676e-08 0.000 1.29698e-08 0.000 1.29848e-08 1.600 1.39871e-08 1.600 1.40021e-08 0.000 1.50043e-08 0.000
++ 1.50193e-08 1.600 1.60216e-08 1.600 1.60366e-08 0.000 1.70388e-08 0.000 1.70538e-08 1.600 1.80561e-08 1.600
++ 1.80711e-08 0.000 1.90733e-08 0.000 1.90883e-08 1.600 2.00905e-08 1.600 2.01055e-08 0.000 2.11078e-08 0.000
++ 2.11228e-08 1.600 2.21250e-08 1.600 2.21400e-08 0.000 2.31423e-08 0.000 2.31573e-08 1.600 2.41595e-08 1.600
++ 2.41745e-08 0.000 2.51768e-08 0.000 2.51918e-08 1.600 2.72112e-08 1.600 2.72262e-08 0.000 2.82285e-08 0.000
++ 2.82435e-08 1.600 2.92457e-08 1.600 2.92607e-08 0.000 3.12802e-08 0.000 3.12952e-08 1.600 3.33147e-08 1.600
++ 3.33297e-08 0.000 3.53492e-08 0.000 3.53642e-08 1.600 3.73837e-08 1.600 3.73987e-08 0.000 3.84009e-08 0.000
++ 3.84159e-08 1.600 3.94182e-08 1.600 3.94332e-08 0.000 4.14526e-08 0.000 4.14676e-08 1.600 4.24699e-08 1.600
++ 4.24849e-08 0.000 4.34871e-08 0.000 4.35021e-08 1.600 4.45044e-08 1.600 4.45194e-08 0.000 4.55216e-08 0.000
++ 4.55366e-08 1.600 4.65389e-08 1.600 4.65539e-08 0.000 4.75561e-08 0.000 4.75711e-08 1.600 4.85733e-08 1.600
++ 4.85883e-08 0.000 4.95906e-08 0.000 4.96056e-08 1.600 5.16251e-08 1.600 5.16401e-08 0.000 5.26423e-08 0.000
++ 5.26573e-08 1.600 5.36596e-08 1.600 5.36746e-08 0.000 5.46768e-08 0.000 5.46918e-08 1.600 5.56940e-08 1.600
++ 5.57090e-08 0.000 5.67113e-08 0.000 5.67263e-08 1.600 5.77285e-08 1.600 5.77435e-08 0.000 5.87458e-08 0.000
++ 5.87608e-08 1.600 5.97630e-08 1.600 5.97780e-08 0.000 6.07803e-08 0.000 6.07953e-08 1.600 6.17975e-08 1.600
++ 6.18125e-08 0.000 6.28147e-08 0.000 6.28297e-08 1.600 6.38320e-08 1.600 6.38470e-08 0.000 6.48492e-08 0.000
++ 6.48642e-08 1.600 6.58665e-08 1.600 6.58815e-08 0.000 9.53665e-08 0.000 9.53815e-08 1.600 9.94355e-08 1.600
++ 9.94505e-08 0.000 1.09608e-07 0.000 1.09623e-07 1.600 1.13677e-07 1.600 1.13692e-07 0.000 1.28936e-07 0.000
++ 1.28951e-07 1.600 1.29953e-07 1.600 1.29968e-07 0.000 1.30970e-07 0.000 1.30985e-07 1.600 1.34022e-07 1.600
++ 1.34037e-07 0.000 1.35039e-07 0.000 1.35054e-07 1.600 1.39108e-07 1.600 1.39123e-07 0.000 1.41142e-07 0.000
++ 1.41157e-07 1.600 1.44194e-07 1.600 1.44209e-07 0.000 1.45211e-07 0.000 1.45226e-07 1.600 1.49280e-07 1.600
++ 1.49295e-07 0.000 1.50298e-07 0.000 1.50313e-07 1.600 1.54367e-07 1.600 1.54382e-07 0.000 1.56401e-07 0.000
++ 1.56416e-07 1.600 1.58436e-07 1.600 1.58451e-07 0.000 1.59453e-07 0.000 1.59468e-07 1.600 1.62505e-07 1.600
++ 1.62520e-07 0.000 1.63522e-07 0.000 1.63537e-07 1.600 1.67591e-07 1.600 1.67606e-07 0.000 1.74711e-07 0.000
++ 1.74726e-07 1.600 1.78780e-07 1.600 1.78795e-07 0.000 1.83867e-07 0.000 1.83882e-07 1.600 1.85901e-07 1.600
++ 1.85916e-07 0.000 1.86918e-07 0.000 1.86933e-07 1.600 1.87936e-07 1.600 1.87951e-07 0.000 1.88953e-07 0.000
++ 1.88968e-07 1.600 1.89970e-07 1.600 1.89985e-07 0.000 1.92005e-07 0.000 1.92020e-07 1.600 1.94039e-07 1.600
++ 1.94054e-07 0.000 1.99125e-07 0.000 1.99140e-07 1.600 2.01160e-07 1.600 2.01175e-07 0.000 2.03194e-07 0.000
++ 2.03209e-07 1.600 2.05229e-07 1.600 2.05244e-07 0.000 2.10315e-07 0.000 2.10330e-07 1.600 2.11332e-07 1.600
++ 2.11347e-07 0.000 2.13367e-07 0.000 2.13382e-07 1.600 2.15401e-07 1.600 2.15416e-07 0.000 2.16418e-07 0.000
++ 2.16433e-07 1.600 2.18453e-07 1.600 2.18468e-07 0.000 2.19470e-07 0.000 2.19485e-07 1.600 2.21505e-07 1.600
++ 2.21520e-07 0.000 2.24556e-07 0.000 2.24571e-07 1.600 2.26591e-07 1.600 2.26606e-07 0.000 2.29643e-07 0.000
++ 2.29658e-07 1.600 2.30660e-07 1.600 2.30675e-07 0.000 2.35746e-07 0.000 2.35761e-07 1.600 2.43884e-07 1.600
++ 2.43899e-07 0.000 2.44901e-07 0.000 2.44916e-07 1.600 2.45918e-07 1.600 2.45933e-07 0.000 2.47953e-07 0.000
++ 2.47968e-07 1.600 2.49987e-07 1.600 2.50002e-07 0.000 2.53039e-07 0.000 2.53054e-07 1.600 2.55074e-07 1.600
++ 2.55089e-07 0.000 2.60160e-07 0.000 2.60175e-07 1.600 2.61177e-07 1.600 2.61192e-07 0.000 2.63212e-07 0.000
++ 2.63227e-07 1.600 2.67281e-07 1.600 2.67296e-07 0.000 2.68298e-07 0.000 2.68313e-07 1.600 2.70332e-07 1.600
++ 2.70347e-07 0.000 2.71349e-07 0.000 2.71364e-07 1.600 2.76436e-07 1.600 2.76451e-07 0.000 2.77453e-07 0.000
++ 2.77468e-07 1.600 2.80505e-07 1.600 2.80520e-07 0.000 2.81522e-07 0.000 2.81537e-07 1.600 2.82539e-07 1.600
++ 2.82554e-07 0.000 2.86608e-07 0.000 2.86623e-07 1.600 2.88643e-07 1.600 2.88658e-07 0.000 2.93729e-07 0.000
++ 2.93744e-07 1.600 2.96781e-07 1.600 2.96796e-07 0.000 2.99832e-07 0.000 2.99847e-07 1.600 3.02884e-07 1.600
++ 3.02899e-07 0.000 3.03901e-07 0.000 3.03916e-07 1.600 3.05936e-07 1.600 3.05951e-07 0.000 3.06953e-07 0.000
++ 3.06968e-07 1.600 3.07970e-07 1.600 3.07985e-07 0.000 3.10005e-07 0.000 3.10020e-07 1.600 3.11022e-07 1.600
++ 3.11037e-07 0.000 3.12039e-07 0.000 3.12054e-07 1.600 3.13056e-07 1.600 3.13071e-07 0.000 3.14074e-07 0.000
++ 3.14089e-07 1.600 3.17125e-07 1.600 3.17140e-07 0.000 3.18143e-07 0.000 3.18158e-07 1.600 3.20177e-07 1.600
++ 3.20192e-07 0.000 3.22212e-07 0.000 3.22227e-07 1.600 3.24246e-07 1.600 3.24261e-07 0.000 3.27298e-07 0.000
++ 3.27313e-07 1.600 3.28315e-07 1.600 3.28330e-07 0.000 3.34673e-07 0.000
++ )
+Xdrv_c0 sd_c0 d_c0 vtb gnd tb_x1
+Vclk sc gnd PWL(
++ 0 0 2.02449e-09 0 2.04449e-09 1.6 2.53311e-09 1.6 2.55311e-09 0 3.04173e-09 0
++ 3.06173e-09 1.6 3.55035e-09 1.6 3.57035e-09 0 4.05897e-09 0 4.07897e-09 1.6 4.56759e-09 1.6
++ 4.58759e-09 0 5.07621e-09 0 5.09621e-09 1.6 5.58483e-09 1.6 5.60483e-09 0 6.09346e-09 0
++ 6.11346e-09 1.6 6.60208e-09 1.6 6.62208e-09 0 7.11070e-09 0 7.13070e-09 1.6 7.61932e-09 1.6
++ 7.63932e-09 0 8.12794e-09 0 8.14794e-09 1.6 8.63656e-09 1.6 8.65656e-09 0 9.14518e-09 0
++ 9.16518e-09 1.6 9.65381e-09 1.6 9.67381e-09 0 1.01624e-08 0 1.01824e-08 1.6 1.06710e-08 1.6
++ 1.06910e-08 0 1.11797e-08 0 1.11997e-08 1.6 1.16883e-08 1.6 1.17083e-08 0 1.21969e-08 0
++ 1.22169e-08 1.6 1.27055e-08 1.6 1.27255e-08 0 1.32142e-08 0 1.32342e-08 1.6 1.37228e-08 1.6
++ 1.37428e-08 0 1.42314e-08 0 1.42514e-08 1.6 1.47400e-08 1.6 1.47600e-08 0 1.52486e-08 0
++ 1.52686e-08 1.6 1.57573e-08 1.6 1.57773e-08 0 1.62659e-08 0 1.62859e-08 1.6 1.67745e-08 1.6
++ 1.67945e-08 0 1.72831e-08 0 1.73031e-08 1.6 1.77917e-08 1.6 1.78117e-08 0 1.83004e-08 0
++ 1.83204e-08 1.6 1.88090e-08 1.6 1.88290e-08 0 1.93176e-08 0 1.93376e-08 1.6 1.98262e-08 1.6
++ 1.98462e-08 0 2.03349e-08 0 2.03549e-08 1.6 2.08435e-08 1.6 2.08635e-08 0 2.13521e-08 0
++ 2.13721e-08 1.6 2.18607e-08 1.6 2.18807e-08 0 2.23693e-08 0 2.23893e-08 1.6 2.28780e-08 1.6
++ 2.28980e-08 0 2.33866e-08 0 2.34066e-08 1.6 2.38952e-08 1.6 2.39152e-08 0 2.44038e-08 0
++ 2.44238e-08 1.6 2.49124e-08 1.6 2.49324e-08 0 2.54211e-08 0 2.54411e-08 1.6 2.59297e-08 1.6
++ 2.59497e-08 0 2.64383e-08 0 2.64583e-08 1.6 2.69469e-08 1.6 2.69669e-08 0 2.74556e-08 0
++ 2.74756e-08 1.6 2.79642e-08 1.6 2.79842e-08 0 2.84728e-08 0 2.84928e-08 1.6 2.89814e-08 1.6
++ 2.90014e-08 0 2.94900e-08 0 2.95100e-08 1.6 2.99987e-08 1.6 3.00187e-08 0 3.05073e-08 0
++ 3.05273e-08 1.6 3.10159e-08 1.6 3.10359e-08 0 3.15245e-08 0 3.15445e-08 1.6 3.20331e-08 1.6
++ 3.20531e-08 0 3.25418e-08 0 3.25618e-08 1.6 3.30504e-08 1.6 3.30704e-08 0 3.35590e-08 0
++ 3.35790e-08 1.6 3.40676e-08 1.6 3.40876e-08 0 3.45763e-08 0 3.45963e-08 1.6 3.50849e-08 1.6
++ 3.51049e-08 0 3.55935e-08 0 3.56135e-08 1.6 3.61021e-08 1.6 3.61221e-08 0 3.66107e-08 0
++ 3.66307e-08 1.6 3.71194e-08 1.6 3.71394e-08 0 3.76280e-08 0 3.76480e-08 1.6 3.81366e-08 1.6
++ 3.81566e-08 0 3.86452e-08 0 3.86652e-08 1.6 3.91538e-08 1.6 3.91738e-08 0 3.96625e-08 0
++ 3.96825e-08 1.6 4.01711e-08 1.6 4.01911e-08 0 4.06797e-08 0 4.06997e-08 1.6 4.11883e-08 1.6
++ 4.12083e-08 0 4.16970e-08 0 4.17170e-08 1.6 4.22056e-08 1.6 4.22256e-08 0 4.27142e-08 0
++ 4.27342e-08 1.6 4.32228e-08 1.6 4.32428e-08 0 4.37314e-08 0 4.37514e-08 1.6 4.42401e-08 1.6
++ 4.42601e-08 0 4.47487e-08 0 4.47687e-08 1.6 4.52573e-08 1.6 4.52773e-08 0 4.57659e-08 0
++ 4.57859e-08 1.6 4.62745e-08 1.6 4.62945e-08 0 4.67832e-08 0 4.68032e-08 1.6 4.72918e-08 1.6
++ 4.73118e-08 0 4.78004e-08 0 4.78204e-08 1.6 4.83090e-08 1.6 4.83290e-08 0 4.88177e-08 0
++ 4.88377e-08 1.6 4.93263e-08 1.6 4.93463e-08 0 4.98349e-08 0 4.98549e-08 1.6 5.03435e-08 1.6
++ 5.03635e-08 0 5.08521e-08 0 5.08721e-08 1.6 5.13608e-08 1.6 5.13808e-08 0 5.18694e-08 0
++ 5.18894e-08 1.6 5.23780e-08 1.6 5.23980e-08 0 5.28866e-08 0 5.29066e-08 1.6 5.33952e-08 1.6
++ 5.34152e-08 0 5.39039e-08 0 5.39239e-08 1.6 5.44125e-08 1.6 5.44325e-08 0 5.49211e-08 0
++ 5.49411e-08 1.6 5.54297e-08 1.6 5.54497e-08 0 5.59383e-08 0 5.59583e-08 1.6 5.64470e-08 1.6
++ 5.64670e-08 0 5.69556e-08 0 5.69756e-08 1.6 5.74642e-08 1.6 5.74842e-08 0 5.79728e-08 0
++ 5.79928e-08 1.6 5.84815e-08 1.6 5.85015e-08 0 5.89901e-08 0 5.90101e-08 1.6 5.94987e-08 1.6
++ 5.95187e-08 0 6.00073e-08 0 6.00273e-08 1.6 6.05159e-08 1.6 6.05359e-08 0 6.10246e-08 0
++ 6.10446e-08 1.6 6.15332e-08 1.6 6.15532e-08 0 6.20418e-08 0 6.20618e-08 1.6 6.25504e-08 1.6
++ 6.25704e-08 0 6.30590e-08 0 6.30790e-08 1.6 6.35677e-08 1.6 6.35877e-08 0 6.40763e-08 0
++ 6.40963e-08 1.6 6.45849e-08 1.6 6.46049e-08 0 6.50935e-08 0 6.51135e-08 1.6 6.56022e-08 1.6
++ 6.56222e-08 0 6.61108e-08 0 6.61308e-08 1.6 6.66194e-08 1.6 6.66394e-08 0 6.71280e-08 0
++ 6.71480e-08 1.6 6.76366e-08 1.6 6.76566e-08 0 6.81453e-08 0 6.81653e-08 1.6 6.86539e-08 1.6
++ 6.86739e-08 0 6.91625e-08 0 6.91825e-08 1.6 6.96711e-08 1.6 6.96911e-08 0 7.01797e-08 0
++ 7.01997e-08 1.6 7.06884e-08 1.6 7.07084e-08 0 7.11970e-08 0 7.12170e-08 1.6 7.17056e-08 1.6
++ 7.17256e-08 0 7.22142e-08 0 7.22342e-08 1.6 7.27229e-08 1.6 7.27429e-08 0 7.32315e-08 0
++ 7.32515e-08 1.6 7.37401e-08 1.6 7.37601e-08 0 7.42487e-08 0 7.42687e-08 1.6 7.47573e-08 1.6
++ 7.47773e-08 0 7.52660e-08 0 7.52860e-08 1.6 7.57746e-08 1.6 7.57946e-08 0 7.62832e-08 0
++ 7.63032e-08 1.6 7.67918e-08 1.6 7.68118e-08 0 7.73004e-08 0 7.73204e-08 1.6 7.78091e-08 1.6
++ 7.78291e-08 0 7.83177e-08 0 7.83377e-08 1.6 7.88263e-08 1.6 7.88463e-08 0 7.93349e-08 0
++ 7.93549e-08 1.6 7.98436e-08 1.6 7.98636e-08 0 8.03522e-08 0 8.03722e-08 1.6 8.08608e-08 1.6
++ 8.08808e-08 0 8.13694e-08 0 8.13894e-08 1.6 8.18780e-08 1.6 8.18980e-08 0 8.23867e-08 0
++ 8.24067e-08 1.6 8.28953e-08 1.6 8.29153e-08 0 8.34039e-08 0 8.34239e-08 1.6 8.39125e-08 1.6
++ 8.39325e-08 0 8.44211e-08 0 8.44411e-08 1.6 8.49298e-08 1.6 8.49498e-08 0 8.54384e-08 0
++ 8.54584e-08 1.6 8.59470e-08 1.6 8.59670e-08 0 8.64556e-08 0 8.64756e-08 1.6 8.69643e-08 1.6
++ 8.69843e-08 0 8.74729e-08 0 8.74929e-08 1.6 8.79815e-08 1.6 8.80015e-08 0 8.84901e-08 0
++ 8.85101e-08 1.6 8.89987e-08 1.6 8.90187e-08 0 8.95074e-08 0 8.95274e-08 1.6 9.00160e-08 1.6
++ 9.00360e-08 0 9.05246e-08 0 9.05446e-08 1.6 9.10332e-08 1.6 9.10532e-08 0 9.15418e-08 0
++ 9.15618e-08 1.6 9.20505e-08 1.6 9.20705e-08 0 9.25591e-08 0 9.25791e-08 1.6 9.30677e-08 1.6
++ 9.30877e-08 0 9.35763e-08 0 9.35963e-08 1.6 9.40850e-08 1.6 9.41050e-08 0 9.45936e-08 0
++ 9.46136e-08 1.6 9.51022e-08 1.6 9.51222e-08 0 9.56108e-08 0 9.56308e-08 1.6 9.61194e-08 1.6
++ 9.61394e-08 0 9.66281e-08 0 9.66481e-08 1.6 9.71367e-08 1.6 9.71567e-08 0 9.76453e-08 0
++ 9.76653e-08 1.6 9.81539e-08 1.6 9.81739e-08 0 9.86625e-08 0 9.86825e-08 1.6 9.91712e-08 1.6
++ 9.91912e-08 0 9.96798e-08 0 9.96998e-08 1.6 1.00188e-07 1.6 1.00208e-07 0 1.00697e-07 0
++ 1.00717e-07 1.6 1.01206e-07 1.6 1.01226e-07 0 1.01714e-07 0 1.01734e-07 1.6 1.02223e-07 1.6
++ 1.02243e-07 0 1.02732e-07 0 1.02752e-07 1.6 1.03240e-07 1.6 1.03260e-07 0 1.03749e-07 0
++ 1.03769e-07 1.6 1.04257e-07 1.6 1.04277e-07 0 1.04766e-07 0 1.04786e-07 1.6 1.05275e-07 1.6
++ 1.05295e-07 0 1.05783e-07 0 1.05803e-07 1.6 1.06292e-07 1.6 1.06312e-07 0 1.06800e-07 0
++ 1.06820e-07 1.6 1.07309e-07 1.6 1.07329e-07 0 1.07818e-07 0 1.07838e-07 1.6 1.08326e-07 1.6
++ 1.08346e-07 0 1.08835e-07 0 1.08855e-07 1.6 1.09344e-07 1.6 1.09364e-07 0 1.09852e-07 0
++ 1.09872e-07 1.6 1.10361e-07 1.6 1.10381e-07 0 1.10869e-07 0 1.10889e-07 1.6 1.11378e-07 1.6
++ 1.11398e-07 0 1.11887e-07 0 1.11907e-07 1.6 1.12395e-07 1.6 1.12415e-07 0 1.12904e-07 0
++ 1.12924e-07 1.6 1.13413e-07 1.6 1.13433e-07 0 1.13921e-07 0 1.13941e-07 1.6 1.14430e-07 1.6
++ 1.14450e-07 0 1.14938e-07 0 1.14958e-07 1.6 1.15447e-07 1.6 1.15467e-07 0 1.15956e-07 0
++ 1.15976e-07 1.6 1.16464e-07 1.6 1.16484e-07 0 1.16973e-07 0 1.16993e-07 1.6 1.17482e-07 1.6
++ 1.17502e-07 0 1.17990e-07 0 1.18010e-07 1.6 1.18499e-07 1.6 1.18519e-07 0 1.19007e-07 0
++ 1.19027e-07 1.6 1.19516e-07 1.6 1.19536e-07 0 1.20025e-07 0 1.20045e-07 1.6 1.20533e-07 1.6
++ 1.20553e-07 0 1.21042e-07 0 1.21062e-07 1.6 1.21551e-07 1.6 1.21571e-07 0 1.22059e-07 0
++ 1.22079e-07 1.6 1.22568e-07 1.6 1.22588e-07 0 1.23076e-07 0 1.23096e-07 1.6 1.23585e-07 1.6
++ 1.23605e-07 0 1.24094e-07 0 1.24114e-07 1.6 1.24602e-07 1.6 1.24622e-07 0 1.25111e-07 0
++ 1.25131e-07 1.6 1.25619e-07 1.6 1.25639e-07 0 1.26128e-07 0 1.26148e-07 1.6 1.26637e-07 1.6
++ 1.26657e-07 0 1.27145e-07 0 1.27165e-07 1.6 1.27654e-07 1.6 1.27674e-07 0 1.28163e-07 0
++ 1.28183e-07 1.6 1.28671e-07 1.6 1.28691e-07 0 1.29180e-07 0 1.29200e-07 1.6 1.29688e-07 1.6
++ 1.29708e-07 0 1.30197e-07 0 1.30217e-07 1.6 1.30706e-07 1.6 1.30726e-07 0 1.31214e-07 0
++ 1.31234e-07 1.6 1.31723e-07 1.6 1.31743e-07 0 1.32232e-07 0 1.32252e-07 1.6 1.32740e-07 1.6
++ 1.32760e-07 0 1.33249e-07 0 1.33269e-07 1.6 1.33757e-07 1.6 1.33777e-07 0 1.34266e-07 0
++ 1.34286e-07 1.6 1.34775e-07 1.6 1.34795e-07 0 1.35283e-07 0 1.35303e-07 1.6 1.35792e-07 1.6
++ 1.35812e-07 0 1.36301e-07 0 1.36321e-07 1.6 1.36809e-07 1.6 1.36829e-07 0 1.37318e-07 0
++ 1.37338e-07 1.6 1.37826e-07 1.6 1.37846e-07 0 1.38335e-07 0 1.38355e-07 1.6 1.38844e-07 1.6
++ 1.38864e-07 0 1.39352e-07 0 1.39372e-07 1.6 1.39861e-07 1.6 1.39881e-07 0 1.40369e-07 0
++ 1.40389e-07 1.6 1.40878e-07 1.6 1.40898e-07 0 1.41387e-07 0 1.41407e-07 1.6 1.41895e-07 1.6
++ 1.41915e-07 0 1.42404e-07 0 1.42424e-07 1.6 1.42913e-07 1.6 1.42933e-07 0 1.43421e-07 0
++ 1.43441e-07 1.6 1.43930e-07 1.6 1.43950e-07 0 1.44438e-07 0 1.44458e-07 1.6 1.44947e-07 1.6
++ 1.44967e-07 0 1.45456e-07 0 1.45476e-07 1.6 1.45964e-07 1.6 1.45984e-07 0 1.46473e-07 0
++ 1.46493e-07 1.6 1.46982e-07 1.6 1.47002e-07 0 1.47490e-07 0 1.47510e-07 1.6 1.47999e-07 1.6
++ 1.48019e-07 0 1.48507e-07 0 1.48527e-07 1.6 1.49016e-07 1.6 1.49036e-07 0 1.49525e-07 0
++ 1.49545e-07 1.6 1.50033e-07 1.6 1.50053e-07 0 1.50542e-07 0 1.50562e-07 1.6 1.51051e-07 1.6
++ 1.51071e-07 0 1.51559e-07 0 1.51579e-07 1.6 1.52068e-07 1.6 1.52088e-07 0 1.52576e-07 0
++ 1.52596e-07 1.6 1.53085e-07 1.6 1.53105e-07 0 1.53594e-07 0 1.53614e-07 1.6 1.54102e-07 1.6
++ 1.54122e-07 0 1.54611e-07 0 1.54631e-07 1.6 1.55120e-07 1.6 1.55140e-07 0 1.55628e-07 0
++ 1.55648e-07 1.6 1.56137e-07 1.6 1.56157e-07 0 1.56645e-07 0 1.56665e-07 1.6 1.57154e-07 1.6
++ 1.57174e-07 0 1.57663e-07 0 1.57683e-07 1.6 1.58171e-07 1.6 1.58191e-07 0 1.58680e-07 0
++ 1.58700e-07 1.6 1.59188e-07 1.6 1.59208e-07 0 1.59697e-07 0 1.59717e-07 1.6 1.60206e-07 1.6
++ 1.60226e-07 0 1.60714e-07 0 1.60734e-07 1.6 1.61223e-07 1.6 1.61243e-07 0 1.61732e-07 0
++ 1.61752e-07 1.6 1.62240e-07 1.6 1.62260e-07 0 1.62749e-07 0 1.62769e-07 1.6 1.63257e-07 1.6
++ 1.63277e-07 0 1.63766e-07 0 1.63786e-07 1.6 1.64275e-07 1.6 1.64295e-07 0 1.64783e-07 0
++ 1.64803e-07 1.6 1.65292e-07 1.6 1.65312e-07 0 1.65801e-07 0 1.65821e-07 1.6 1.66309e-07 1.6
++ 1.66329e-07 0 1.66818e-07 0 1.66838e-07 1.6 1.67326e-07 1.6 1.67346e-07 0 1.67835e-07 0
++ 1.67855e-07 1.6 1.68344e-07 1.6 1.68364e-07 0 1.68852e-07 0 1.68872e-07 1.6 1.69361e-07 1.6
++ 1.69381e-07 0 1.69870e-07 0 1.69890e-07 1.6 1.70378e-07 1.6 1.70398e-07 0 1.70887e-07 0
++ 1.70907e-07 1.6 1.71395e-07 1.6 1.71415e-07 0 1.71904e-07 0 1.71924e-07 1.6 1.72413e-07 1.6
++ 1.72433e-07 0 1.72921e-07 0 1.72941e-07 1.6 1.73430e-07 1.6 1.73450e-07 0 1.73939e-07 0
++ 1.73959e-07 1.6 1.74447e-07 1.6 1.74467e-07 0 1.74956e-07 0 1.74976e-07 1.6 1.75464e-07 1.6
++ 1.75484e-07 0 1.75973e-07 0 1.75993e-07 1.6 1.76482e-07 1.6 1.76502e-07 0 1.76990e-07 0
++ 1.77010e-07 1.6 1.77499e-07 1.6 1.77519e-07 0 1.78007e-07 0 1.78027e-07 1.6 1.78516e-07 1.6
++ 1.78536e-07 0 1.79025e-07 0 1.79045e-07 1.6 1.79533e-07 1.6 1.79553e-07 0 1.80042e-07 0
++ 1.80062e-07 1.6 1.80551e-07 1.6 1.80571e-07 0 1.81059e-07 0 1.81079e-07 1.6 1.81568e-07 1.6
++ 1.81588e-07 0 1.82076e-07 0 1.82096e-07 1.6 1.82585e-07 1.6 1.82605e-07 0 1.83094e-07 0
++ 1.83114e-07 1.6 1.83602e-07 1.6 1.83622e-07 0 1.84111e-07 0 1.84131e-07 1.6 1.84620e-07 1.6
++ 1.84640e-07 0 1.85128e-07 0 1.85148e-07 1.6 1.85637e-07 1.6 1.85657e-07 0 1.86145e-07 0
++ 1.86165e-07 1.6 1.86654e-07 1.6 1.86674e-07 0 1.87163e-07 0 1.87183e-07 1.6 1.87671e-07 1.6
++ 1.87691e-07 0 1.88180e-07 0 1.88200e-07 1.6 1.88689e-07 1.6 1.88709e-07 0 1.89197e-07 0
++ 1.89217e-07 1.6 1.89706e-07 1.6 1.89726e-07 0 1.90214e-07 0 1.90234e-07 1.6 1.90723e-07 1.6
++ 1.90743e-07 0 1.91232e-07 0 1.91252e-07 1.6 1.91740e-07 1.6 1.91760e-07 0 1.92249e-07 0
++ 1.92269e-07 1.6 1.92757e-07 1.6 1.92777e-07 0 1.93266e-07 0 1.93286e-07 1.6 1.93775e-07 1.6
++ 1.93795e-07 0 1.94283e-07 0 1.94303e-07 1.6 1.94792e-07 1.6 1.94812e-07 0 1.95301e-07 0
++ 1.95321e-07 1.6 1.95809e-07 1.6 1.95829e-07 0 1.96318e-07 0 1.96338e-07 1.6 1.96826e-07 1.6
++ 1.96846e-07 0 1.97335e-07 0 1.97355e-07 1.6 1.97844e-07 1.6 1.97864e-07 0 1.98352e-07 0
++ 1.98372e-07 1.6 1.98861e-07 1.6 1.98881e-07 0 1.99370e-07 0 1.99390e-07 1.6 1.99878e-07 1.6
++ 1.99898e-07 0 2.00387e-07 0 2.00407e-07 1.6 2.00895e-07 1.6 2.00915e-07 0 2.01404e-07 0
++ 2.01424e-07 1.6 2.01913e-07 1.6 2.01933e-07 0 2.02421e-07 0 2.02441e-07 1.6 2.02930e-07 1.6
++ 2.02950e-07 0 2.03439e-07 0 2.03459e-07 1.6 2.03947e-07 1.6 2.03967e-07 0 2.04456e-07 0
++ 2.04476e-07 1.6 2.04964e-07 1.6 2.04984e-07 0 2.05473e-07 0 2.05493e-07 1.6 2.05982e-07 1.6
++ 2.06002e-07 0 2.06490e-07 0 2.06510e-07 1.6 2.06999e-07 1.6 2.07019e-07 0 2.07508e-07 0
++ 2.07528e-07 1.6 2.08016e-07 1.6 2.08036e-07 0 2.08525e-07 0 2.08545e-07 1.6 2.09033e-07 1.6
++ 2.09053e-07 0 2.09542e-07 0 2.09562e-07 1.6 2.10051e-07 1.6 2.10071e-07 0 2.10559e-07 0
++ 2.10579e-07 1.6 2.11068e-07 1.6 2.11088e-07 0 2.11576e-07 0 2.11596e-07 1.6 2.12085e-07 1.6
++ 2.12105e-07 0 2.12594e-07 0 2.12614e-07 1.6 2.13102e-07 1.6 2.13122e-07 0 2.13611e-07 0
++ 2.13631e-07 1.6 2.14120e-07 1.6 2.14140e-07 0 2.14628e-07 0 2.14648e-07 1.6 2.15137e-07 1.6
++ 2.15157e-07 0 2.15645e-07 0 2.15665e-07 1.6 2.16154e-07 1.6 2.16174e-07 0 2.16663e-07 0
++ 2.16683e-07 1.6 2.17171e-07 1.6 2.17191e-07 0 2.17680e-07 0 2.17700e-07 1.6 2.18189e-07 1.6
++ 2.18209e-07 0 2.18697e-07 0 2.18717e-07 1.6 2.19206e-07 1.6 2.19226e-07 0 2.19714e-07 0
++ 2.19734e-07 1.6 2.20223e-07 1.6 2.20243e-07 0 2.20732e-07 0 2.20752e-07 1.6 2.21240e-07 1.6
++ 2.21260e-07 0 2.21749e-07 0 2.21769e-07 1.6 2.22258e-07 1.6 2.22278e-07 0 2.22766e-07 0
++ 2.22786e-07 1.6 2.23275e-07 1.6 2.23295e-07 0 2.23783e-07 0 2.23803e-07 1.6 2.24292e-07 1.6
++ 2.24312e-07 0 2.24801e-07 0 2.24821e-07 1.6 2.25309e-07 1.6 2.25329e-07 0 2.25818e-07 0
++ 2.25838e-07 1.6 2.26327e-07 1.6 2.26347e-07 0 2.26835e-07 0 2.26855e-07 1.6 2.27344e-07 1.6
++ 2.27364e-07 0 2.27852e-07 0 2.27872e-07 1.6 2.28361e-07 1.6 2.28381e-07 0 2.28870e-07 0
++ 2.28890e-07 1.6 2.29378e-07 1.6 2.29398e-07 0 2.29887e-07 0 2.29907e-07 1.6 2.30395e-07 1.6
++ 2.30415e-07 0 2.30904e-07 0 2.30924e-07 1.6 2.31413e-07 1.6 2.31433e-07 0 2.31921e-07 0
++ 2.31941e-07 1.6 2.32430e-07 1.6 2.32450e-07 0 2.32939e-07 0 2.32959e-07 1.6 2.33447e-07 1.6
++ 2.33467e-07 0 2.33956e-07 0 2.33976e-07 1.6 2.34464e-07 1.6 2.34484e-07 0 2.34973e-07 0
++ 2.34993e-07 1.6 2.35482e-07 1.6 2.35502e-07 0 2.35990e-07 0 2.36010e-07 1.6 2.36499e-07 1.6
++ 2.36519e-07 0 2.37008e-07 0 2.37028e-07 1.6 2.37516e-07 1.6 2.37536e-07 0 2.38025e-07 0
++ 2.38045e-07 1.6 2.38533e-07 1.6 2.38553e-07 0 2.39042e-07 0 2.39062e-07 1.6 2.39551e-07 1.6
++ 2.39571e-07 0 2.40059e-07 0 2.40079e-07 1.6 2.40568e-07 1.6 2.40588e-07 0 2.41077e-07 0
++ 2.41097e-07 1.6 2.41585e-07 1.6 2.41605e-07 0 2.42094e-07 0 2.42114e-07 1.6 2.42602e-07 1.6
++ 2.42622e-07 0 2.43111e-07 0 2.43131e-07 1.6 2.43620e-07 1.6 2.43640e-07 0 2.44128e-07 0
++ 2.44148e-07 1.6 2.44637e-07 1.6 2.44657e-07 0 2.45145e-07 0 2.45165e-07 1.6 2.45654e-07 1.6
++ 2.45674e-07 0 2.46163e-07 0 2.46183e-07 1.6 2.46671e-07 1.6 2.46691e-07 0 2.47180e-07 0
++ 2.47200e-07 1.6 2.47689e-07 1.6 2.47709e-07 0 2.48197e-07 0 2.48217e-07 1.6 2.48706e-07 1.6
++ 2.48726e-07 0 2.49214e-07 0 2.49234e-07 1.6 2.49723e-07 1.6 2.49743e-07 0 2.50232e-07 0
++ 2.50252e-07 1.6 2.50740e-07 1.6 2.50760e-07 0 2.51249e-07 0 2.51269e-07 1.6 2.51758e-07 1.6
++ 2.51778e-07 0 2.52266e-07 0 2.52286e-07 1.6 2.52775e-07 1.6 2.52795e-07 0 2.53283e-07 0
++ 2.53303e-07 1.6 2.53792e-07 1.6 2.53812e-07 0 2.54301e-07 0 2.54321e-07 1.6 2.54809e-07 1.6
++ 2.54829e-07 0 2.55318e-07 0 2.55338e-07 1.6 2.55827e-07 1.6 2.55847e-07 0 2.56335e-07 0
++ 2.56355e-07 1.6 2.56844e-07 1.6 2.56864e-07 0 2.57352e-07 0 2.57372e-07 1.6 2.57861e-07 1.6
++ 2.57881e-07 0 2.58370e-07 0 2.58390e-07 1.6 2.58878e-07 1.6 2.58898e-07 0 2.59387e-07 0
++ 2.59407e-07 1.6 2.59896e-07 1.6 2.59916e-07 0 2.60404e-07 0 2.60424e-07 1.6 2.60913e-07 1.6
++ 2.60933e-07 0 2.61421e-07 0 2.61441e-07 1.6 2.61930e-07 1.6 2.61950e-07 0 2.62439e-07 0
++ 2.62459e-07 1.6 2.62947e-07 1.6 2.62967e-07 0 2.63456e-07 0 2.63476e-07 1.6 2.63964e-07 1.6
++ 2.63984e-07 0 2.64473e-07 0 2.64493e-07 1.6 2.64982e-07 1.6 2.65002e-07 0 2.65490e-07 0
++ 2.65510e-07 1.6 2.65999e-07 1.6 2.66019e-07 0 2.66508e-07 0 2.66528e-07 1.6 2.67016e-07 1.6
++ 2.67036e-07 0 2.67525e-07 0 2.67545e-07 1.6 2.68033e-07 1.6 2.68053e-07 0 2.68542e-07 0
++ 2.68562e-07 1.6 2.69051e-07 1.6 2.69071e-07 0 2.69559e-07 0 2.69579e-07 1.6 2.70068e-07 1.6
++ 2.70088e-07 0 2.70577e-07 0 2.70597e-07 1.6 2.71085e-07 1.6 2.71105e-07 0 2.71594e-07 0
++ 2.71614e-07 1.6 2.72102e-07 1.6 2.72122e-07 0 2.72611e-07 0 2.72631e-07 1.6 2.73120e-07 1.6
++ 2.73140e-07 0 2.73628e-07 0 2.73648e-07 1.6 2.74137e-07 1.6 2.74157e-07 0 2.74646e-07 0
++ 2.74666e-07 1.6 2.75154e-07 1.6 2.75174e-07 0 2.75663e-07 0 2.75683e-07 1.6 2.76171e-07 1.6
++ 2.76191e-07 0 2.76680e-07 0 2.76700e-07 1.6 2.77189e-07 1.6 2.77209e-07 0 2.77697e-07 0
++ 2.77717e-07 1.6 2.78206e-07 1.6 2.78226e-07 0 2.78715e-07 0 2.78735e-07 1.6 2.79223e-07 1.6
++ 2.79243e-07 0 2.79732e-07 0 2.79752e-07 1.6 2.80240e-07 1.6 2.80260e-07 0 2.80749e-07 0
++ 2.80769e-07 1.6 2.81258e-07 1.6 2.81278e-07 0 2.81766e-07 0 2.81786e-07 1.6 2.82275e-07 1.6
++ 2.82295e-07 0 2.82783e-07 0 2.82803e-07 1.6 2.83292e-07 1.6 2.83312e-07 0 2.83801e-07 0
++ 2.83821e-07 1.6 2.84309e-07 1.6 2.84329e-07 0 2.84818e-07 0 2.84838e-07 1.6 2.85327e-07 1.6
++ 2.85347e-07 0 2.85835e-07 0 2.85855e-07 1.6 2.86344e-07 1.6 2.86364e-07 0 2.86852e-07 0
++ 2.86872e-07 1.6 2.87361e-07 1.6 2.87381e-07 0 2.87870e-07 0 2.87890e-07 1.6 2.88378e-07 1.6
++ 2.88398e-07 0 2.88887e-07 0 2.88907e-07 1.6 2.89396e-07 1.6 2.89416e-07 0 2.89904e-07 0
++ 2.89924e-07 1.6 2.90413e-07 1.6 2.90433e-07 0 2.90921e-07 0 2.90941e-07 1.6 2.91430e-07 1.6
++ 2.91450e-07 0 2.91939e-07 0 2.91959e-07 1.6 2.92447e-07 1.6 2.92467e-07 0 2.92956e-07 0
++ 2.92976e-07 1.6 2.93465e-07 1.6 2.93485e-07 0 2.93973e-07 0 2.93993e-07 1.6 2.94482e-07 1.6
++ 2.94502e-07 0 2.94990e-07 0 2.95010e-07 1.6 2.95499e-07 1.6 2.95519e-07 0 2.96008e-07 0
++ 2.96028e-07 1.6 2.96516e-07 1.6 2.96536e-07 0 2.97025e-07 0 2.97045e-07 1.6 2.97533e-07 1.6
++ 2.97553e-07 0 2.98042e-07 0 2.98062e-07 1.6 2.98551e-07 1.6 2.98571e-07 0 2.99059e-07 0
++ 2.99079e-07 1.6 2.99568e-07 1.6 2.99588e-07 0 3.00077e-07 0 3.00097e-07 1.6 3.00585e-07 1.6
++ 3.00605e-07 0 3.01094e-07 0 3.01114e-07 1.6 3.01602e-07 1.6 3.01622e-07 0 3.02111e-07 0
++ 3.02131e-07 1.6 3.02620e-07 1.6 3.02640e-07 0 3.03128e-07 0 3.03148e-07 1.6 3.03637e-07 1.6
++ 3.03657e-07 0 3.04146e-07 0 3.04166e-07 1.6 3.04654e-07 1.6 3.04674e-07 0 3.05163e-07 0
++ 3.05183e-07 1.6 3.05671e-07 1.6 3.05691e-07 0 3.06180e-07 0 3.06200e-07 1.6 3.06689e-07 1.6
++ 3.06709e-07 0 3.07197e-07 0 3.07217e-07 1.6 3.07706e-07 1.6 3.07726e-07 0 3.08215e-07 0
++ 3.08235e-07 1.6 3.08723e-07 1.6 3.08743e-07 0 3.09232e-07 0 3.09252e-07 1.6 3.09740e-07 1.6
++ 3.09760e-07 0 3.10249e-07 0 3.10269e-07 1.6 3.10758e-07 1.6 3.10778e-07 0 3.11266e-07 0
++ 3.11286e-07 1.6 3.11775e-07 1.6 3.11795e-07 0 3.12284e-07 0 3.12304e-07 1.6 3.12792e-07 1.6
++ 3.12812e-07 0 3.13301e-07 0 3.13321e-07 1.6 3.13809e-07 1.6 3.13829e-07 0 3.14318e-07 0
++ 3.14338e-07 1.6 3.14827e-07 1.6 3.14847e-07 0 3.15335e-07 0 3.15355e-07 1.6 3.15844e-07 1.6
++ 3.15864e-07 0 3.16352e-07 0 3.16372e-07 1.6 3.16861e-07 1.6 3.16881e-07 0 3.17370e-07 0
++ 3.17390e-07 1.6 3.17878e-07 1.6 3.17898e-07 0 3.18387e-07 0 3.18407e-07 1.6 3.18896e-07 1.6
++ 3.18916e-07 0 3.19404e-07 0 3.19424e-07 1.6 3.19913e-07 1.6 3.19933e-07 0 3.20421e-07 0
++ 3.20441e-07 1.6 3.20930e-07 1.6 3.20950e-07 0 3.21439e-07 0 3.21459e-07 1.6 3.21947e-07 1.6
++ 3.21967e-07 0 3.22456e-07 0 3.22476e-07 1.6 3.22965e-07 1.6 3.22985e-07 0 3.23473e-07 0
++ 3.23493e-07 1.6 3.23982e-07 1.6 3.24002e-07 0 3.24490e-07 0 3.24510e-07 1.6 3.24999e-07 1.6
++ 3.25019e-07 0 3.25508e-07 0 3.25528e-07 1.6 3.26016e-07 1.6 3.26036e-07 0 3.26525e-07 0
++ 3.26545e-07 1.6 3.27034e-07 1.6 3.27054e-07 0 3.27542e-07 0 3.27562e-07 1.6 3.28051e-07 1.6
++ 3.28071e-07 0 3.28559e-07 0 3.28579e-07 1.6 3.29068e-07 1.6 3.29088e-07 0 3.29577e-07 0
++ 3.29597e-07 1.6 3.30085e-07 1.6 3.30105e-07 0 3.30594e-07 0 3.30614e-07 1.6 3.31103e-07 1.6
++ 3.31123e-07 0 3.31611e-07 0 3.31631e-07 1.6 3.32120e-07 1.6 3.32140e-07 0 3.32628e-07 0
++ 3.32648e-07 1.6 3.33137e-07 1.6 3.33157e-07 0 3.33646e-07 0 3.33666e-07 1.6 3.34154e-07 1.6
++ 3.34174e-07 0
++ )
+Xc1 sc c1 vtb gnd tb_x1
+Xc2 c1 clk vtb gnd tb_x8
+X0 d_a0 d_a1 d_a2 d_a3 d_b0 d_b1 d_b2 d_b3 d_c0 clk q_s0 q_s1 q_s2 q_s3 q_c4 vdd gnd reg_final_post
+Xl_q_s0 q_s0 lo_q_s0 vtb gnd tb_x1
+Xl_q_s1 q_s1 lo_q_s1 vtb gnd tb_x1
+Xl_q_s2 q_s2 lo_q_s2 vtb gnd tb_x1
+Xl_q_s3 q_s3 lo_q_s3 vtb gnd tb_x1
+Xl_q_c4 q_c4 lo_q_c4 vtb gnd tb_x1
+.tran 5.8p 3.34673e-07
+.meas tran iavg AVG i(Vsense) FROM=3.05173e-09 TO=3.33656e-07
+.control
+set wr_singlescale
+set wr_vecnames
+run
+set curplottitle=Bhargav-2025102061-1.6-T10172
+wrdata T10172.txt v(q_s0) v(q_s1) v(q_s2) v(q_s3) v(q_c4) v(clk) v(d_a0) v(d_a1) v(d_a2) v(d_a3) v(d_b0) v(d_b1) v(d_b2) v(d_b3) v(d_c0)
+quit
+.endc
+.end

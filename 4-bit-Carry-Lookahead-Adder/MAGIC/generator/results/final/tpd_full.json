@@ -1,0 +1,147 @@
+{
+ "method": "all 261,632 ordered input-state pairs on each netlist (1 ns per state), then the 300 slowest re-run at 2 ns per state from a settled start and after 3 random 20-state histories; highest kept",
+ "changes": 261632,
+ "functional_errors_post": 0,
+ "functional_errors_sch": 0,
+ "tpd_max_ps": 693.74,
+ "tpd_max_sch_ps": 610.79,
+ "worst": {
+  "before": "A=0001 B=0001 C0=1",
+  "after": "A=1111 B=1001 C0=0",
+  "output": "s3",
+  "out_edge": "rise",
+  "inputs_changed": 5,
+  "timed_from": "c0 fall"
+ },
+ "worst_sch": {
+  "before": "A=0001 B=0001 C0=1",
+  "after": "A=1111 B=1001 C0=0",
+  "output": "s3",
+  "inputs_changed": 5
+ },
+ "tsetup_ps": 28.0,
+ "thold_ps": 41.0,
+ "tcq_ps": 172.6,
+ "T_course_ps": 762.74,
+ "fmax_course_ghz": 1.3111,
+ "errors_at_course_formula": 114,
+ "T_physical_ps": 894.34,
+ "fmax_physical_ghz": 1.1181,
+ "clock_check": {
+  "vectors": 264,
+  "critical_pairs": 30,
+  "passes_from_ps": 880.0,
+  "table": [
+   [
+    820.0,
+    54,
+    "vector 4: q_s2=1.80, wanted 0"
+   ],
+   [
+    825.0,
+    46,
+    "vector 4: q_s2=1.02, wanted 0"
+   ],
+   [
+    830.0,
+    42,
+    "vector 5: q_s3=0.00, wanted 1"
+   ],
+   [
+    835.0,
+    42,
+    "vector 5: q_s3=0.00, wanted 1"
+   ],
+   [
+    840.0,
+    41,
+    "vector 5: q_s3=0.00, wanted 1"
+   ],
+   [
+    845.0,
+    36,
+    "vector 5: q_s3=0.00, wanted 1"
+   ],
+   [
+    850.0,
+    29,
+    "vector 5: q_s3=0.00, wanted 1"
+   ],
+   [
+    855.0,
+    20,
+    "vector 5: q_s3=0.00, wanted 1"
+   ],
+   [
+    860.0,
+    17,
+    "vector 5: q_s3=0.00, wanted 1"
+   ],
+   [
+    865.0,
+    13,
+    "vector 5: q_s3=0.00, wanted 1"
+   ],
+   [
+    870.0,
+    13,
+    "vector 5: q_s3=0.00, wanted 1"
+   ],
+   [
+    875.0,
+    6,
+    "vector 5: q_s3=0.00, wanted 1"
+   ],
+   [
+    880.0,
+    0,
+    ""
+   ],
+   [
+    885.0,
+    0,
+    ""
+   ],
+   [
+    890.0,
+    0,
+    ""
+   ],
+   [
+    895.0,
+    0,
+    ""
+   ],
+   [
+    900.0,
+    0,
+    ""
+   ],
+   [
+    905.0,
+    0,
+    ""
+   ],
+   [
+    910.0,
+    0,
+    ""
+   ],
+   [
+    915.0,
+    0,
+    ""
+   ],
+   [
+    920.0,
+    0,
+    ""
+   ],
+   [
+    925.0,
+    0,
+    ""
+   ]
+  ]
+ }
+}

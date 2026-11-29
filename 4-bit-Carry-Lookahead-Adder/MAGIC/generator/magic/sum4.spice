@@ -1,0 +1,141 @@
+* NGSPICE file created from sum4.ext - technology: scmos
+
+.subckt sum4 c0 c1 c2 c3 p0 p0b p1 p1b p2 p2b p3 p3b s0 s1 s2 s3 VDD GND
+M1000 s0 xor_tg6_x1_0/a_10_16# p0b VDD pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1001 s0 xor_tg6_x1_0/a_10_16# p0 Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1002 xor_tg6_x1_0/a_10_16# c0 VDD VDD pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1003 s0 c0 p0b Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1004 xor_tg6_x1_0/a_10_16# c0 GND Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1005 s0 c0 p0 VDD pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1006 s1 xor_tg6_x1_1/a_10_16# p1b VDD pfet w=1.8u l=0.18u
++  ad=1.62p pd=9u as=0.81p ps=4.5u
+M1007 s1 xor_tg6_x1_1/a_10_16# p1 Gnd nfet w=0.9u l=0.18u
++  ad=0.81p pd=5.4u as=0.405p ps=2.7u
+M1008 xor_tg6_x1_1/a_10_16# c1 VDD VDD pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=3.24p ps=18u
+M1009 s1 c1 p1b Gnd nfet w=0.9u l=0.18u
++  ad=0 pd=0 as=0.405p ps=2.7u
+M1010 xor_tg6_x1_1/a_10_16# c1 GND Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=1.62p ps=10.8u
+M1011 s1 c1 p1 VDD pfet w=1.8u l=0.18u
++  ad=0 pd=0 as=0.81p ps=4.5u
+M1012 s2 xor_tg6_x1_2/a_10_16# p2b VDD pfet w=1.8u l=0.18u
++  ad=1.62p pd=9u as=0.81p ps=4.5u
+M1013 s2 xor_tg6_x1_2/a_10_16# p2 Gnd nfet w=0.9u l=0.18u
++  ad=0.81p pd=5.4u as=0.405p ps=2.7u
+M1014 xor_tg6_x1_2/a_10_16# c2 VDD VDD pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0 ps=0
+M1015 s2 c2 p2b Gnd nfet w=0.9u l=0.18u
++  ad=0 pd=0 as=0.405p ps=2.7u
+M1016 xor_tg6_x1_2/a_10_16# c2 GND Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0 ps=0
+M1017 s2 c2 p2 VDD pfet w=1.8u l=0.18u
++  ad=0 pd=0 as=0.81p ps=4.5u
+M1018 s3 xor_tg6_x1_3/a_10_16# p3b VDD pfet w=1.8u l=0.18u
++  ad=1.62p pd=9u as=0.81p ps=4.5u
+M1019 s3 xor_tg6_x1_3/a_10_16# p3 Gnd nfet w=0.9u l=0.18u
++  ad=0.81p pd=5.4u as=0.405p ps=2.7u
+M1020 xor_tg6_x1_3/a_10_16# c3 VDD VDD pfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=0 ps=0
+M1021 s3 c3 p3b Gnd nfet w=0.9u l=0.18u
++  ad=0 pd=0 as=0.405p ps=2.7u
+M1022 xor_tg6_x1_3/a_10_16# c3 GND Gnd nfet w=0.9u l=0.18u
++  ad=0.405p pd=2.7u as=0 ps=0
+M1023 s3 c3 p3 VDD pfet w=1.8u l=0.18u
++  ad=0 pd=0 as=0.81p ps=4.5u
+C0 c2 s2 0.15174f
+C1 xor_tg6_x1_2/a_10_16# p2b 0.7334f
+C2 c1 c2 0.09171f
+C3 VDD p3b 0.03504f
+C4 VDD xor_tg6_x1_3/a_10_16# 0.37665f
+C5 GND c2 0.0025f
+C6 VDD s2 0.05988f
+C7 xor_tg6_x1_1/a_10_16# p1 0.36791f
+C8 c1 p1b 0.0103f
+C9 xor_tg6_x1_1/a_10_16# c1 0.5744f
+C10 GND xor_tg6_x1_1/a_10_16# 0.10369f
+C11 VDD p1 0.03523f
+C12 xor_tg6_x1_3/a_10_16# p3 0.36791f
+C13 c3 p3b 0.0103f
+C14 VDD c1 0.19716f
+C15 xor_tg6_x1_3/a_10_16# c3 0.5744f
+C16 p0b s0 1.09057f
+C17 c0 p0 0.01179f
+C18 xor_tg6_x1_0/a_10_16# s0 0.34313f
+C19 VDD p0b 0.03504f
+C20 xor_tg6_x1_0/a_10_16# VDD 0.37665f
+C21 p2b s2 1.09057f
+C22 c2 p2 0.01179f
+C23 xor_tg6_x1_2/a_10_16# s2 0.34313f
+C24 GND c3 0.0025f
+C25 VDD s3 0.05988f
+C26 s1 p1 1.08846f
+C27 GND xor_tg6_x1_2/a_10_16# 0.10369f
+C28 VDD p2 0.03523f
+C29 c1 s1 0.15174f
+C30 VDD c2 0.19716f
+C31 xor_tg6_x1_1/a_10_16# p1b 0.7334f
+C32 s3 p3 1.08846f
+C33 c3 s3 0.15174f
+C34 c0 c1 0.09171f
+C35 VDD p1b 0.03504f
+C36 xor_tg6_x1_3/a_10_16# p3b 0.7334f
+C37 VDD xor_tg6_x1_1/a_10_16# 0.37665f
+C38 c0 GND 0.0025f
+C39 xor_tg6_x1_0/a_10_16# p0 0.36791f
+C40 VDD s0 0.05988f
+C41 c0 p0b 0.0103f
+C42 c2 c3 0.09171f
+C43 xor_tg6_x1_0/a_10_16# c0 0.5744f
+C44 xor_tg6_x1_2/a_10_16# p2 0.36791f
+C45 c2 p2b 0.0103f
+C46 xor_tg6_x1_2/a_10_16# c2 0.5744f
+C47 GND xor_tg6_x1_3/a_10_16# 0.10369f
+C48 VDD p3 0.03523f
+C49 VDD c3 0.1969f
+C50 p1b s1 1.09057f
+C51 c1 p1 0.01179f
+C52 VDD p2b 0.03504f
+C53 xor_tg6_x1_1/a_10_16# s1 0.34313f
+C54 VDD xor_tg6_x1_2/a_10_16# 0.37665f
+C55 GND c1 0.0025f
+C56 p3b s3 1.09057f
+C57 c3 p3 0.01179f
+C58 VDD s1 0.05988f
+C59 xor_tg6_x1_3/a_10_16# s3 0.34313f
+C60 s0 p0 1.08846f
+C61 xor_tg6_x1_0/a_10_16# GND 0.10369f
+C62 VDD p0 0.03523f
+C63 c0 s0 0.15174f
+C64 VDD c0 0.19716f
+C65 xor_tg6_x1_0/a_10_16# p0b 0.7334f
+C66 s2 p2 1.08846f
+C67 p3 0 0.2402f
+C68 s3 0 0.57588f
+C69 p3b 0 0.1897f
+C70 c3 0 1.59258f
+C71 xor_tg6_x1_3/a_10_16# 0 0.73294f ; **FLOATING
+C72 p2 0 0.2402f
+C73 s2 0 0.57588f
+C74 p2b 0 0.1897f
+C75 c2 0 1.59258f
+C76 xor_tg6_x1_2/a_10_16# 0 0.73294f ; **FLOATING
+C77 p1 0 0.2402f
+C78 s1 0 0.57588f
+C79 p1b 0 0.1897f
+C80 c1 0 1.59258f
+C81 xor_tg6_x1_1/a_10_16# 0 0.73294f ; **FLOATING
+C82 GND 0 2.44261f
+C83 p0 0 0.2402f
+C84 s0 0 0.57588f
+C85 p0b 0 0.1897f
+C86 c0 0 1.60171f
+C87 VDD 0 17.96433f
+C88 xor_tg6_x1_0/a_10_16# 0 0.73294f ; **FLOATING
+.ends
