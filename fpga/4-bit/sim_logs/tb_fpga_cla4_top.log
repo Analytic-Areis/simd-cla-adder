@@ -1,0 +1,25 @@
+VCD info: dumpfile tb_fpga_cla4_top.vcd opened for output.
+
+--- TEST 1: MMCM lock and reset release ---
+  ok   rst_n asserted: 0x1
+  ok   starts in manual mode: 0x0
+  ok   differential hdmi_clk complementary: 0x1
+
+--- TEST 2: Manual switch mode (A=4'h7, B=4'h9, Cin=1 -> Sum=1, Cout=1) ---
+  ok   manual sum 7+9+1 -> S=1: 0x1
+  ok   manual cout: 0x1
+  ok   manual sum 3+6+0=9: 0x9
+  ok   manual cout=0: 0x0
+
+--- TEST 3: Toggle auto test-vector mode via btn[0] & verify trace capture ---
+  ok   auto_mode toggled on: 0x1
+  ok   trace_buffer vector 2 (hint A=F,B=0,Cin=1 -> S=0,C=1): 0x85
+  ok   trace_buffer vector 1 (hint A=F,B=0,Cin=0 -> S=F,C=0): 0x79
+
+--- TEST 4: Video timing and TMDS serialization checks ---
+  ok   hsync pulses observed (>= 490): 0x1
+  ok   vsync pulse observed (>= 1): 0x1
+  ok   hdmi_clk toggles actively: 0x1
+
+--- RESULT: 0 errors: PASS ---
+/Users/bhargav_vemparala/Documents/Academics/Semester-3/VLSI_CP/draft7/fpga/4-bit/tb/tb_fpga_cla4_top.v:121: $finish called at 15770260000 (1ps)
