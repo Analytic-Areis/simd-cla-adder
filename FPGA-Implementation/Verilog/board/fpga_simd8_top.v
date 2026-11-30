@@ -25,6 +25,8 @@
 // Scope header probes:
 //   probe[0] step clock    probe[1] Cin at the adder    probe[2] S7 at the adder
 //   probe[3] Cout at the adder    probe[4] gated carry into the upper block
+// Dedicated DSO PMOD output pins (PMOD B: B15, A15, B17, A17, B16, A16, C17, B18 + PMOD A: B14):
+//   pmod[7:0] sum[7:0]    pmod[8] cout (C8)
 module fpga_simd8_top #(parameter DIV_SHIFT = 0) (
     input  wire        clk,
     input  wire [15:0] sw,
@@ -34,7 +36,8 @@ module fpga_simd8_top #(parameter DIV_SHIFT = 0) (
     output wire [7:0]  d1_seg,
     output wire [6:0]  led,
     output wire [3:0]  led_hi,
-    output wire [4:0]  probe
+    output wire [4:0]  probe,
+    output wire [8:0]  pmod
 );
 
     wire rst;
@@ -126,5 +129,6 @@ module fpga_simd8_top #(parameter DIV_SHIFT = 0) (
     assign led    = {err, auto, cout, cin_hi, cout_lo, simd_mode, cin};
     assign led_hi = {auto & ~err, tclk, phase};
     assign probe  = {cin_hi, cout, s[7], cin, tclk};
+    assign pmod   = {cout, s};
 
 endmodule

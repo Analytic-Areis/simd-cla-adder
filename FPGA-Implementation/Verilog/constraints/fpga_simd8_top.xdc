@@ -92,8 +92,21 @@ set_property -dict { PACKAGE_PIN C14 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [g
 set_property -dict { PACKAGE_PIN A14 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { probe[4] }]; # gated carry into the upper block
 
 ## ------------------------------------------------------------------------------
+## 6b. Dedicated 9-pin DSO PMOD outputs on PMOD B (JB1..JB4) + PMOD A (JA2_P)
+## ------------------------------------------------------------------------------
+set_property -dict { PACKAGE_PIN B15 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { pmod[0] }]; # sum[0] (JB1_P)
+set_property -dict { PACKAGE_PIN A15 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { pmod[1] }]; # sum[1] (JB1_N)
+set_property -dict { PACKAGE_PIN B17 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { pmod[2] }]; # sum[2] (JB2_P)
+set_property -dict { PACKAGE_PIN A17 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { pmod[3] }]; # sum[3] (JB2_N)
+set_property -dict { PACKAGE_PIN B16 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { pmod[4] }]; # sum[4] (JB3_P)
+set_property -dict { PACKAGE_PIN A16 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { pmod[5] }]; # sum[5] (JB3_N)
+set_property -dict { PACKAGE_PIN C17 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { pmod[6] }]; # sum[6] (JB4_P)
+set_property -dict { PACKAGE_PIN B18 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { pmod[7] }]; # sum[7] (JB4_N)
+set_property -dict { PACKAGE_PIN B14 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { pmod[8] }]; # cout1 C8 (JA2_P)
+
+## ------------------------------------------------------------------------------
 ## 7. Timing exceptions: switches are slow asynchronous inputs, and LEDs, displays
 ##    and probes are observed by eye or by the scope, not by another clocked circuit
 ## ------------------------------------------------------------------------------
 set_false_path -from [get_ports { sw[*] }]
-set_false_path -to   [get_ports { led[*] led_hi[*] d0_a[*] d0_seg[*] d1_a[*] d1_seg[*] probe[*] }]
+set_false_path -to   [get_ports { led[*] led_hi[*] d0_a[*] d0_seg[*] d1_a[*] d1_seg[*] probe[*] pmod[*] }]

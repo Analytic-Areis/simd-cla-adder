@@ -18,7 +18,7 @@ VLSI Design Course Project implementing a registered 4-bit Carry-Lookahead Adder
 
 - **4-bit CLA (`adder4`, `cla4_reg`):** Prefix carry tree with OR-type transmit ($t_i = a_i + b_i$), unit-sized NAND2 / NOR2 / AOI21 / OAI21 front-end gates, transmission-gate XOR (`xor_tg6_x1`) sums, and an optimised TSPC D flip-flop (`dff_tspc_opt`).
 - **8-bit SIMD Adder (`simd8`, `reg_simd8`):** Two `adder4` blocks coupled through a carry-gating cell (`cin_hi = cout_lo & ~SIMD_MODE`), operating as one 8-bit adder in mode `0` or two independent 4-bit adders in mode `1`, compared against a directly wired baseline (`base8`, `reg_base8`) and a static-mode variant (`reg_simdnm8`).
-- **FPGA & HDMI Visualizer (`FPGA-Implementation/`):** Behavioral RTL verified across 265,293 Icarus Verilog checks (0 errors) plus four Vivado 2019.2 `.xpr` projects (`fpga_cla4_top`, `fpga_cla4_hdmi_top`, `fpga_simd_top`, `fpga_simd_hdmi_top`) driving Boolean Board switches/LEDs, logic-analyzer probes, and a 640×480 @ 60 Hz DVI-D rolling scope.
+- **FPGA & HDMI Visualizer (`FPGA-Implementation/`):** Behavioral RTL verified across 265,293 Icarus Verilog checks (0 errors) plus four Vivado 2019.2 `.xpr` projects (`fpga_cla4_top`, `fpga_cla4_hdmi_top`, `fpga_simd_top`, `fpga_simd_hdmi_top`) driving Boolean Board switches/LEDs, 4 trigger/control probes, dedicated DSO PMOD outputs (5 pins `{cout, sum[3:0]}` for 4-bit CLA; 9 pins `{cout1, sum[7:0]}` for 8-bit SIMD), and a 640×480 @ 60 Hz DVI-D rolling scope.
 
 ## Post-Layout Results (TSMC 180 nm)
 

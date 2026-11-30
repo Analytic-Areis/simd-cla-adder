@@ -553,12 +553,12 @@ svg text.r { fill: var(--poly); } svg text.g { fill: var(--diff); } svg text.b {
       <tr><td><code>tb_fpga_tops</code></td><td>Both 7-segment board tops: self-test, manual entry, a deliberate fault that must be caught</td><td class="n">5 tests</td></tr>
     </tbody>
   </table></div>
-  <p>To run all simulation checks in <code>FPGA-Implementation/Verilog/</code> with Icarus Verilog 13.0: <code>bash scripts/run_sim.sh</code>. On the Vivado side, <code>fpga_simd_hdmi_top.bit</code> is synthesized, routed, and timing-closed (0.846 ns WNS, 2,004 LUTs, 389 FFs).</p>
+  <p>To run all simulation checks in <code>FPGA-Implementation/Verilog/</code> with Icarus Verilog 13.0: <code>bash scripts/run_sim.sh</code>. Along with the HDMI rolling scope and 16 onboard LEDs, the 4-bit CLA builds expose 5 dedicated DSO PMOD pins (<code>pmod[4:0] = {cout, sum[3:0]}</code> on <code>B15, A15, B17, A17, B16</code>) and the 8-bit SIMD builds expose 9 PMOD pins (<code>pmod[8:0] = {cout1, sum[7:0]}</code> on <code>B15..B18</code> + <code>B14</code>). On the Vivado side, <code>fpga_simd_hdmi_top</code> has completed baseline timing/utilization reports (0.846 ns WNS, 2,004 LUTs, 389 FFs; re-run Generate Bitstream in Vivado to include the added <code>pmod</code> pins).</p>
 
   <h3>Testing on the board with the logic analyzer</h3>
   <ol class="steps">
     <li><b>Install PulseView</b> (sigrok.org, free).<p>On Windows, run Zadig once first to give the analyzer the WinUSB driver. In PulseView, pick the <code>fx2lafw</code> driver.</p></li>
-    <li><b>Connect ground first</b>, analyzer GND to board GND.<p>Then CH0 to CH4 go to the probe pins: step clock B13, C<sub>in</sub> E12, S<sub>3</sub> A13, C<sub>4</sub> C14, error flag A14. The FPGA's 3.3 V outputs are safe for the analyzer.</p></li>
+    <li><b>Connect ground first</b>, analyzer/DSO GND to board GND.<p>CH0–CH3 can probe the trigger/control pins on PMOD A (step clock B13, C<sub>in</sub> E12, S<sub>3</sub> A13, C<sub>4</sub> C14, error flag A14 on the 7-segment top), while the dedicated DSO PMOD outputs expose all sum and carry bits on PMOD B (<code>pmod[4:0]</code> = <code>{C4, S[3:0]}</code> on B15, A15, B17, A17, B16 for CLA4; <code>pmod[8:0]</code> = <code>{C8, S[7:0]}</code> on B15..B18 + B14 for SIMD8). The FPGA's 3.3 V outputs are safe for both the DSO and the analyzer.</p></li>
     <li><b>Settings:</b> 24 MHz sample rate, about 1 M samples, trigger on the rising edge of CH0.<p>The Parallel decoder can show several sum bits as one value.</p></li>
     <li><b>Run</b> with SW15 = 1 (self-test) and the 781 kHz step rate.<p>In phase 0, every C<sub>in</sub> edge should flip S<sub>3</sub> and C<sub>4</sub>, and the error line should stay low.</p></li>
   </ol>
@@ -1515,7 +1515,7 @@ OAI21 with ḡ gives the inverse, P̄.</pre>
   <ul>
     <li><b>Compound gates</b> are drawn in their textbook form inside a dashed outline: AOI21 as an AND2 into a NOR2, OAI21 as an OR2 into a NAND2, and the TG6 sum cell as its inverter for <span class="math"><span class="no">c</span></span> and two transmission gates, with the control on each switch labelled. In silicon each is still one cell.</li>
     <li><b>Columns</b> are logic levels, counted from the block inputs on the left.</li>
-    <li><b>Red names</b> mark an input whose wire would have to cross a gate. It connects to the net with that name.</li>
+    <li><b>Coloured wires</b> trace each net, and every gate input is labelled in its net's colour. A dot is a connection; crossings without a dot do not connect.</li>
   </ul>
   <figure>
     <img src="img/gate_pg0.png" alt="Gate-level diagram of the P/G block for bit 0: NAND2 and NOR2 on a0 and b0, then OAI21 and AOI21 that reuse their outputs" loading="lazy">

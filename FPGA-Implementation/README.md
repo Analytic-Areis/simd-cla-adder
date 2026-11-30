@@ -15,10 +15,10 @@ All four projects target `xc7s50csga324-1` and include self-contained sources an
 
 | Project | Part | Top Module | Description |
 |---|---|---|---|
-| `vivado_projects/fpga_cla4_top/fpga_cla4_top.xpr` | Part I (4-bit CLA) | `fpga_cla4_top` | Registered 4-bit CLA with switches, buttons, LEDs, self-test, and 4-channel logic-analyzer probe outputs (`B13`, `E12`, `A13`, `C14`) |
-| `vivado_projects/fpga_cla4_hdmi_top/fpga_cla4_hdmi_top.xpr` | Part I (4-bit CLA) | `fpga_cla4_hdmi_top` | Adds 640×480 @ 60 Hz DVI-D/HDMI rolling scope (`hdmi_roll_scope`, `hdmi_tx`, `tmds_enc`) over `TMDS_33` |
-| `vivado_projects/fpga_simd_top/fpga_simd_top.xpr` | Part II (8-bit SIMD) | `fpga_simd_top` | Registered 8-bit SIMD CLA (`simd_adder8_reg`) with 8-bit/dual-4-bit mode toggle, self-test, LEDs, and probe outputs |
-| `vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.xpr` | Part II (8-bit SIMD) | `fpga_simd_hdmi_top` | Adds 640×480 @ 60 Hz HDMI rolling scope; includes completed `synth_1` / `impl_1` runs, reports (WNS = 0.846 ns, 2004 LUTs, 389 FFs), and `fpga_simd_hdmi_top.bit` |
+| `vivado_projects/fpga_cla4_top/fpga_cla4_top.xpr` | Part I (4-bit CLA) | `fpga_cla4_top` | Registered 4-bit CLA with switches, buttons, LEDs, self-test, 4 probe taps (`B13, E12, A13, C14`), and 5 dedicated DSO PMOD pins (`pmod[4:0] = {cout, sum}` on `B15, A15, B17, A17, B16`) |
+| `vivado_projects/fpga_cla4_hdmi_top/fpga_cla4_hdmi_top.xpr` | Part I (4-bit CLA) | `fpga_cla4_hdmi_top` | Adds 640×480 @ 60 Hz DVI-D/HDMI rolling scope (`hdmi_roll_scope`, `hdmi_tx`, `tmds_enc`) alongside LEDs and 5 PMOD DSO pins |
+| `vivado_projects/fpga_simd_top/fpga_simd_top.xpr` | Part II (8-bit SIMD) | `fpga_simd_top` | Registered 8-bit SIMD CLA (`simd_adder8_reg`) with mode toggle, self-test, LEDs, 4 probe taps, and 9 dedicated DSO PMOD pins (`pmod[8:0] = {cout1, sum}` on `B15..B18` + `B14`) |
+| `vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.xpr` | Part II (8-bit SIMD) | `fpga_simd_hdmi_top` | Adds 640×480 @ 60 Hz HDMI rolling scope alongside LEDs and 9 PMOD DSO pins; includes baseline `synth_1` / `impl_1` reports (WNS = 0.846 ns, 2004 LUTs, 389 FFs; rebuild in Vivado to regenerate `.bit` with `pmod[8:0]`) |
 
 ## Standalone Verilog & Simulation (`Verilog/`)
 

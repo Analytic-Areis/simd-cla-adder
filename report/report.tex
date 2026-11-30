@@ -700,6 +700,14 @@ tb\_registered & One-clock latency: 2,000 random inputs, enable every third cloc
 
 \begin{figure}[tbp]\centering\includegraphics[width=\linewidth,height=0.3\textheight,keepaspectratio]{tex_figures/results_3.3_registered-latency.png}\caption{Registered adders in Verilog: the inputs are captured on one clock edge and the sum appears on the next.}\end{figure}
 
+\subsection{Boolean Board FPGA implementation and DSO PMOD outputs}
+Both registered adders are also packaged as complete Vivado 2019.2 projects (\texttt{fpga\_cla4\_top}, \texttt{fpga\_cla4\_hdmi\_top}, \texttt{fpga\_simd\_top}, \texttt{fpga\_simd\_hdmi\_top}) targeting the Real Digital Boolean Board (\texttt{xc7s50csga324-1}, 100\,MHz clock on \texttt{F14}). Alongside the 16 onboard status LEDs (\texttt{led[15:0]}), self-check error indicator, and 640$\times$480 @ 60\,Hz DVI-D/HDMI rolling oscilloscope (\texttt{hdmi\_roll\_scope}), the board wrappers expose both trigger/control taps (\texttt{probe[3:0]} on PMOD~A: \texttt{B13}, \texttt{E12}, \texttt{A13}, \texttt{C14}) and dedicated LVCMOS33 (\texttt{SLEW FAST}, 12\,mA) PMOD output pins for direct DSO or logic-analyzer measurement:
+\begin{itemize}
+\item \textbf{4-bit CLA (5 PMOD pins):} \texttt{pmod[4:0]} = \texttt{\{cout, sum[3:0]\}} on PMOD~B (\texttt{B15}, \texttt{A15}, \texttt{B17}, \texttt{A17}, \texttt{B16} for $S_0$--$S_3$ and $C_4$).
+\item \textbf{8-bit SIMD (9 PMOD pins):} \texttt{pmod[8:0]} = \texttt{\{cout1, sum[7:0]\}} on PMOD~B (\texttt{B15}, \texttt{A15}, \texttt{B17}, \texttt{A17}, \texttt{B16}, \texttt{A16}, \texttt{C17}, \texttt{B18} for $S_0$--$S_7$) plus PMOD~A \texttt{JA2\_P} (\texttt{B14} for $C_8$).
+\end{itemize}
+Triggering a DSO on \texttt{probe[0]} (\texttt{sync}) or \texttt{probe[3]} (\texttt{clk\_adder}) lets any sum or carry bit on \texttt{pmod} be measured directly on hardware alongside the live HDMI and LED displays.
+
 \FloatBarrier
 \section{Conclusion}
 The registered 4-bit CLA uses a prefix carry tree with OR-type transmit, TG6 sums and TSPC flip-flops, laid out compactly in five rows of 7488.9\,$\mu$m$^2$. After layout its worst delay over all 261,632 input changes is 693.74\,ps, and the circuit runs correctly at 1.135\,GHz at 3.6012\,mW. In Part II, two instances of the adder and a unit-size gating cell give a SIMD 8-bit adder that costs 14.22\% in carry delay, 1.18\% in power and 16.9\% in area against the directly wired adder. Every layout passes DRC with zero errors and matches its schematic in LVS, and the Verilog descriptions of both adders pass all 265,293 simulation checks.

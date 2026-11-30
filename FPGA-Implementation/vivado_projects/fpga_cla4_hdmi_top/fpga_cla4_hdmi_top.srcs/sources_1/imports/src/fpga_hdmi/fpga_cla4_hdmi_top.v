@@ -9,6 +9,7 @@ module fpga_cla4_hdmi_top #(
     input  wire [3:0]  btn,
     output wire [15:0] led,
     output reg  [3:0]  probe,
+    output wire [4:0]  pmod,
     output wire [2:0]  hdmi_tx_p,
     output wire [2:0]  hdmi_tx_n,
     output wire        hdmi_clk_p,
@@ -74,7 +75,8 @@ module fpga_cla4_hdmi_top #(
             else if (mode_s != 2'd0 && {cout, sum} != exp2) err <= 1'b1;
         end
     end
-    assign led = {err, slow, mode == 2'd2, mode == 2'd1, 7'd0, cout, sum};
+    assign led  = {err, slow, mode == 2'd2, mode == 2'd1, 7'd0, cout, sum};
+    assign pmod = {cout, sum};
     always @* begin
         probe[0] = sync;
         case (sw[15:14])

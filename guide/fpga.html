@@ -208,7 +208,7 @@ pre.work { margin: 0; font: 400 .86rem/1.65 var(--mono); background: var(--panel
       <rect class="pm" x="220" y="60" width="190" height="72"/><text x="315" y="90" text-anchor="middle">cla4_reg / simd_adder8_reg</text><text x="315" y="108" text-anchor="middle" class="s">in FF → adder → out FF</text>
       <path class="main" d="M410 96H480"/>
       <rect class="nm" x="480" y="30" width="220" height="46"/><text x="590" y="50" text-anchor="middle">On-chip self-check</text><text x="590" y="66" text-anchor="middle" class="s">compares against + model → LED15</text>
-      <rect class="box" x="480" y="88" width="220" height="44"/><text x="590" y="107" text-anchor="middle">led[15:0] &amp; probe[3:0]</text><text x="590" y="123" text-anchor="middle" class="s">GPIO header B13, E12, A13, C14</text>
+      <rect class="box" x="480" y="88" width="220" height="44"/><text x="590" y="107" text-anchor="middle">led[15:0], probe &amp; pmod</text><text x="590" y="123" text-anchor="middle" class="s">5-pin CLA4 / 9-pin SIMD8 PMOD</text>
       <rect class="ci" x="480" y="144" width="220" height="48"/><text x="590" y="165" text-anchor="middle">hdmi_roll_scope + hdmi_tx</text><text x="590" y="181" text-anchor="middle" class="s">640×480 @ 60 Hz DVI-D (TMDS_33)</text>
       <path class="wire" d="M445 96V53H480M445 96V110H480M445 96V168H480"/>
     </svg></div>
@@ -267,13 +267,13 @@ pre.work { margin: 0; font: 400 .86rem/1.65 var(--mono); background: var(--panel
   <div class="scroll"><table class="t" style="min-width:640px">
     <thead><tr><th>Project (<code>.xpr</code>)</th><th>Part</th><th>Top module &amp; XDC</th><th>What it builds</th></tr></thead>
     <tbody>
-      <tr><td><code>fpga_cla4_top/fpga_cla4_top.xpr</code></td><td>Part I</td><td><code>fpga_cla4_top</code><br><code>boolean_board.xdc</code></td><td>Registered 4-bit CLA with switches, buttons, 16 LEDs, self-check, and 4 logic-analyzer probe outputs.</td></tr>
-      <tr class="pick"><td><code>fpga_cla4_hdmi_top/fpga_cla4_hdmi_top.xpr</code></td><td>Part I</td><td><code>fpga_cla4_hdmi_top</code><br><code>boolean_hdmi.xdc</code></td><td>Adds 640×480 @ 60 Hz DVI-D rolling scope (<code>hdmi_roll_scope</code>, <code>hdmi_tx</code>, <code>tmds_enc</code>) over <code>TMDS_33</code>.</td></tr>
-      <tr><td><code>fpga_simd_top/fpga_simd_top.xpr</code></td><td>Part II</td><td><code>fpga_simd_top</code><br><code>boolean_board.xdc</code></td><td>Registered 8-bit SIMD CLA with manual <code>simd_mode</code> toggle, 3-mode sequencer, LEDs, and 4 probes.</td></tr>
-      <tr class="pick"><td><code>fpga_simd_hdmi_top/fpga_simd_hdmi_top.xpr</code></td><td>Part II</td><td><code>fpga_simd_hdmi_top</code><br><code>boolean_hdmi.xdc</code></td><td>Adds 640×480 @ 60 Hz HDMI rolling scope; includes completed <code>synth_1</code>/<code>impl_1</code> runs and <code>fpga_simd_hdmi_top.bit</code>.</td></tr>
+      <tr><td><code>fpga_cla4_top/fpga_cla4_top.xpr</code></td><td>Part I</td><td><code>fpga_cla4_top</code><br><code>boolean_board.xdc</code></td><td>Registered 4-bit CLA with switches, buttons, 16 LEDs, self-test, 4 <code>probe</code> taps, and 5 dedicated DSO <code>pmod[4:0]</code> pins.</td></tr>
+      <tr class="pick"><td><code>fpga_cla4_hdmi_top/fpga_cla4_hdmi_top.xpr</code></td><td>Part I</td><td><code>fpga_cla4_hdmi_top</code><br><code>boolean_hdmi.xdc</code></td><td>Adds 640×480 @ 60 Hz DVI-D rolling scope (<code>hdmi_roll_scope</code>, <code>hdmi_tx</code>, <code>tmds_enc</code>) alongside LEDs and 5 PMOD DSO pins.</td></tr>
+      <tr><td><code>fpga_simd_top/fpga_simd_top.xpr</code></td><td>Part II</td><td><code>fpga_simd_top</code><br><code>boolean_board.xdc</code></td><td>Registered 8-bit SIMD CLA with manual <code>simd_mode</code> toggle, 3-mode sequencer, LEDs, 4 probes, and 9 dedicated DSO <code>pmod[8:0]</code> pins.</td></tr>
+      <tr class="pick"><td><code>fpga_simd_hdmi_top/fpga_simd_hdmi_top.xpr</code></td><td>Part II</td><td><code>fpga_simd_hdmi_top</code><br><code>boolean_hdmi.xdc</code></td><td>Adds 640×480 @ 60 Hz HDMI rolling scope alongside LEDs and 9 PMOD DSO pins; includes baseline <code>synth_1</code>/<code>impl_1</code> reports (rebuild bitstream in Vivado to include <code>pmod[8:0]</code>).</td></tr>
     </tbody>
   </table></div>
-  <p>In addition, <code>FPGA-Implementation/Verilog/</code> provides an alternative pair of 7-segment display board tops (driving <code>D0</code>/<code>D1</code> decimal or hex digits alongside 5 probes) with batch Tcl scripts (<code>scripts/create_project.tcl</code>, <code>scripts/build.tcl</code>) and the reference constraint project (<code>reference_constraints/SPI_BIT.xpr</code>).</p>
+  <p>In addition, <code>FPGA-Implementation/Verilog/</code> provides an alternative pair of 7-segment display board tops (driving <code>D0</code>/<code>D1</code> decimal or hex digits alongside 5 probes and the same 5-pin / 9-pin DSO <code>pmod</code> outputs) with batch Tcl scripts (<code>scripts/create_project.tcl</code>, <code>scripts/build.tcl</code>) and the reference constraint project (<code>reference_constraints/SPI_BIT.xpr</code>).</p>
   <p class="back"><a href="#contents">Back to contents</a></p>
 </section>
 
@@ -290,11 +290,28 @@ pre.work { margin: 0; font: 400 .86rem/1.65 var(--mono); background: var(--panel
       <tr><td><code>btn[0]</code> (pin <code>J2</code>)</td><td colspan="2">Manual <code>Cin</code> input</td></tr>
       <tr><td><code>sw[15:0]</code></td><td><code>sw[3:0]</code> = A, <code>sw[7:4]</code> = B; <code>sw[15:14]</code> selects probe group in auto modes</td><td><code>sw[7:0]</code> = A, <code>sw[15:8]</code> = B; <code>sw[15:14]</code> selects probe group in auto modes</td></tr>
       <tr><td><code>led[15:0]</code></td><td><code>led[3:0]</code> = sum, <code>led[4]</code> = cout, <code>led[13:12]</code> = mode, <code>led[14]</code> = slow, <code>led[15]</code> = error</td><td><code>led[7:0]</code> = sum, <code>led[8]</code> = cout0, <code>led[9]</code> = cout1, <code>led[10]</code> = simd_mode, <code>led[13:12]</code> = mode, <code>led[14]</code> = slow, <code>led[15]</code> = error</td></tr>
-      <tr><td><code>probe[3:0]</code> (<code>B13, E12, A13, C14</code>)</td><td><code>probe[0]</code> = sync pulse; <code>probe[3:1]</code> = <code>{cout, sum[3], cin}</code> (default) or alternate internal taps via <code>sw[15:14]</code></td><td><code>probe[0]</code> = sync pulse; <code>probe[3:1]</code> = <code>{cin1, cout0, simd_mode}</code> (default) or carry/sum taps via <code>sw[15:14]</code></td></tr>
+      <tr><td><code>probe[3:0]</code> (PMOD A: <code>B13, E12, A13, C14</code>)</td><td><code>probe[0]</code> = sync pulse; <code>probe[3:1]</code> = <code>{cout, sum[3], cin}</code> (default) or alternate internal taps via <code>sw[15:14]</code></td><td><code>probe[0]</code> = sync pulse; <code>probe[3:1]</code> = <code>{cin1, cout0, simd_mode}</code> (default) or carry/sum taps via <code>sw[15:14]</code></td></tr>
+      <tr class="pick"><td><code>pmod</code> (DSO outputs, <code>SLEW FAST DRIVE 12</code>)</td><td><b>5 pins</b> <code>pmod[4:0] = {cout, sum[3:0]}</code> on PMOD B (<code>B15, A15, B17, A17, B16</code>)</td><td><b>9 pins</b> <code>pmod[8:0] = {cout1, sum[7:0]}</code> on PMOD B (<code>B15, A15, B17, A17, B16, A16, C17, B18</code>) + PMOD A <code>JA2_P</code> (<code>B14</code>)</td></tr>
     </tbody>
   </table></div>
-  <div class="careful"><b>What the probes and logic analyzer actually measure</b>
-    <p>A 24 MHz logic analyzer samples every 41.7 ns, and the Boolean Board's output paths include FPGA LUT routing and 3.3 V LVCMOS I/O buffers. So the board and probes verify <b>functional correctness</b> (and carry gating in SIMD mode 0 vs mode 1), not the picosecond transistor delay of Parts I and II.</p>
+  <h3>Dedicated PMOD pin map for DSO measurement</h3>
+  <p>Along with the HDMI display and 16 onboard LEDs, every Vivado build (and standalone 7-segment top) routes all adder outputs directly to dedicated 3.3 V LVCMOS PMOD pins (<code>SLEW FAST</code>, 12 mA) so any sum bit or carry-out can be measured directly on a digital storage oscilloscope (DSO) without changing switch muxes:</p>
+  <div class="scroll"><table class="t" style="min-width:560px">
+    <thead><tr><th>Port</th><th>Header / Pin</th><th>Package Pin</th><th>4-bit CLA signal</th><th>8-bit SIMD signal</th></tr></thead>
+    <tbody>
+      <tr><td><code>pmod[0]</code></td><td>PMOD B <code>JB1_P</code> (J1-10)</td><td><code>B15</code></td><td><code>sum[0]</code></td><td><code>sum[0]</code></td></tr>
+      <tr><td><code>pmod[1]</code></td><td>PMOD B <code>JB1_N</code> (J1-11)</td><td><code>A15</code></td><td><code>sum[1]</code></td><td><code>sum[1]</code></td></tr>
+      <tr><td><code>pmod[2]</code></td><td>PMOD B <code>JB2_P</code> (J1-12)</td><td><code>B17</code></td><td><code>sum[2]</code></td><td><code>sum[2]</code></td></tr>
+      <tr><td><code>pmod[3]</code></td><td>PMOD B <code>JB2_N</code> (J1-13)</td><td><code>A17</code></td><td><code>sum[3]</code></td><td><code>sum[3]</code></td></tr>
+      <tr><td><code>pmod[4]</code></td><td>PMOD B <code>JB3_P</code> (J1-21)</td><td><code>B16</code></td><td><code>cout</code> (C<sub>4</sub>)</td><td><code>sum[4]</code></td></tr>
+      <tr><td><code>pmod[5]</code></td><td>PMOD B <code>JB3_N</code> (J1-20)</td><td><code>A16</code></td><td>—</td><td><code>sum[5]</code></td></tr>
+      <tr><td><code>pmod[6]</code></td><td>PMOD B <code>JB4_P</code> (J1-19)</td><td><code>C17</code></td><td>—</td><td><code>sum[6]</code></td></tr>
+      <tr><td><code>pmod[7]</code></td><td>PMOD B <code>JB4_N</code> (J1-18)</td><td><code>B18</code></td><td>—</td><td><code>sum[7]</code></td></tr>
+      <tr><td><code>pmod[8]</code></td><td>PMOD A <code>JA2_P</code> (J1-3)</td><td><code>B14</code></td><td>—</td><td><code>cout1</code> (C<sub>8</sub>)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="careful"><b>What the DSO, probes, and logic analyzer actually measure</b>
+    <p>On a DSO, trigger CH1 on <code>probe[0]</code> (<code>sync</code>, pin <code>B13</code>) or <code>clk_adder</code> and probe any of the 5 (CLA4) or 9 (SIMD8) <code>pmod</code> pins on CH2–CH4. Note that a 24 MHz logic analyzer samples every 41.7 ns, and all FPGA output pins include Spartan-7 LUT routing and 3.3 V LVCMOS I/O buffers—so hardware captures verify <b>functional correctness</b> (and carry gating in SIMD mode 0 vs mode 1), not the picosecond transistor delay of Parts I and II.</p>
   </div>
   <p class="back"><a href="#contents">Back to contents</a></p>
 </section>
@@ -338,7 +355,7 @@ pre.work { margin: 0; font: 400 .86rem/1.65 var(--mono); background: var(--panel
     <li><b>Run all Icarus Verilog testbenches.</b><p>Compiles and checks all 265,293 vectors across <code>tb_cla4</code>, <code>tb_simd8</code>, <code>tb_registered</code>, and <code>tb_fpga_tops</code>, syncing logs to <code>sim_logs/</code>.</p><p class="file">bash FPGA-Implementation/Verilog/scripts/run_sim.sh</p></li>
     <li><b>Open a Vivado project.</b><p>Open any of the four <code>.xpr</code> projects under <code>FPGA-Implementation/vivado_projects/</code> in Vivado 2019.2+ and run Synthesis / Implementation / Generate Bitstream.</p><p class="file">FPGA-Implementation/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.xpr</p></li>
     <li><b>Program the Boolean Board.</b><p>Open Hardware Manager → Auto Connect → Program Device with the generated <code>.bit</code> file, connect an HDMI monitor (for the <code>_hdmi_top</code> builds), and cycle modes with <code>btn[3]</code>.</p><p class="file">fpga_simd_hdmi_top.runs/impl_1/fpga_simd_hdmi_top.bit</p></li>
-    <li><b>Capture header signals with PulseView (optional).</b><p>Connect analyzer GND to board GND and probes to <code>B13</code>, <code>E12</code>, <code>A13</code>, <code>C14</code>; sample at 24 MHz and trigger on <code>probe[0]</code> (sync).</p></li>
+    <li><b>Measure on a DSO or capture with PulseView (optional).</b><p>Connect probe/scope GND to board GND. For a DSO, trigger on <code>probe[0]</code> (<code>B13</code>) and probe any of the 5 CLA4 outputs (<code>pmod[4:0]</code> on <code>B15, A15, B17, A17, B16</code>) or 9 SIMD8 outputs (<code>pmod[8:0]</code> on <code>B15..B18</code> + <code>B14</code>). For PulseView, connect <code>B13</code>, <code>E12</code>, <code>A13</code>, <code>C14</code> and sample at 24 MHz.</p></li>
   </ol>
   <p class="back"><a href="#contents">Back to contents</a></p>
 </section>

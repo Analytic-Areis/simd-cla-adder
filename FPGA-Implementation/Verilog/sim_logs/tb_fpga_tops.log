@@ -6,6 +6,7 @@ VCD info: dumpfile tb_fpga_tops.vcd opened for output.
 
 --- TEST 2: CLA4 board, manual: A on sw[3:0], B on sw[8:5], Cin on sw[10] ---
   ok   7 + 1 + 1: registered {C4,S} = 9: 0009
+  ok   CLA4 pmod[4:0] = {C4,S}: 0009
   ok   left display A=07 B=01: 0701
   ok   right display S=09: 0009
   ok   LED0 Cin on: 0001
@@ -22,7 +23,9 @@ VCD info: dumpfile tb_fpga_tops.vcd opened for output.
 
 --- TEST 4: SIMD8 board, manual A=0x37, B=0x59, Cin=1 ---
   ok   8-bit: {Cout,S} = 0x091: 0091
+  ok   SIMD8 pmod[8:0] = {C8,S}: 0091
   ok   dual: {Cout,CoutLo,S} = 0x181: 0181
+  ok   SIMD8 pmod[8:0] dual = 0x081: 0081
   ok   gated carry LED3 off: 0000
 
 --- TEST 5: self-check catches a fault ---
@@ -30,4 +33,4 @@ VCD info: dumpfile tb_fpga_tops.vcd opened for output.
   ok   error clears in manual mode: 0000
 
 --- RESULT: 0 errors: PASS ---
-/Users/bhargav_vemparala/Documents/Projects/projects/ECE_Projects/simd-cla-adder/FPGA-Implementation/Verilog/tb/tb_fpga_tops.v:110: $finish called at 126095000 (1ps)
+/Users/bhargav_vemparala/Documents/Projects/projects/ECE_Projects/simd-cla-adder/FPGA-Implementation/Verilog/tb/tb_fpga_tops.v:115: $finish called at 126095000 (1ps)

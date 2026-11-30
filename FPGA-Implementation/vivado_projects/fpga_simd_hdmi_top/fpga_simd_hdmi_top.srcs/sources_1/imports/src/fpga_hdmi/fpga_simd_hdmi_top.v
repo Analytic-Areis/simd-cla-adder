@@ -9,6 +9,7 @@ module fpga_simd_hdmi_top #(
     input  wire [3:0]  btn,
     output wire [15:0] led,
     output reg  [3:0]  probe,
+    output wire [8:0]  pmod,
     output wire [2:0]  hdmi_tx_p,
     output wire [2:0]  hdmi_tx_n,
     output wire        hdmi_clk_p,
@@ -74,7 +75,8 @@ module fpga_simd_hdmi_top #(
             else if (mode_s != 2'd0 && {cout1, cout0, sum} != exp2) err <= 1'b1;
         end
     end
-    assign led = {err, slow, mode == 2'd2, mode == 2'd1, 1'b0, simd_mode, cout1, cout0, sum};
+    assign led  = {err, slow, mode == 2'd2, mode == 2'd1, 1'b0, simd_mode, cout1, cout0, sum};
+    assign pmod = {cout1, sum};
     wire [1:0] group = (mode_s == 2'd0) ? 2'b00 : sw[15:14];
     always @* begin
         probe[0] = sync;

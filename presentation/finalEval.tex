@@ -613,11 +613,14 @@
 \begin{frame}{Hardware Test Plan (Boolean Board)}
   \begin{itemize}[<+->]\small
     \item \textbf{Board:} Real Digital Boolean Board, Spartan-7 \texttt{xc7s50csga324-1}, 100\,MHz clock.
-    \item \textbf{Tops:} switches for $A$, $B$, $c_{in}$ and SIMD\_MODE; 7-segment displays; on-chip self-test against a \texttt{+} model with an error LED.
-    \item \textbf{Self-test phases:} brief's vector, reverse vector, random inputs, all 512 inputs (CLA4); mode switching (SIMD8).
-    \item \textbf{Logic analyzer} (24\,MHz, 8 channels, PulseView): step clock, $c_{in}$, $S_3$, $C_4$, error flag on header pins; trigger on the step clock.
-    \item 41.7\,ns per sample: it checks function, not the adder's picosecond delay.
-    \item Vivado build scripts (\texttt{create\_project.tcl}, \texttt{build.tcl}) ready; synthesis and board test to be run on a lab machine.
+    \item \textbf{Displays:} 16 onboard LEDs (\texttt{led[15:0]}), 7-segment display tops, and 640$\times$480 @ 60\,Hz HDMI rolling oscilloscope (\texttt{fpga\_cla4\_hdmi\_top}, \texttt{fpga\_simd\_hdmi\_top}) with on-chip \texttt{+} self-check.
+    \item \textbf{PMOD DSO outputs (\texttt{LVCMOS33}, \texttt{FAST}, 12\,mA):}
+    \begin{itemize}\scriptsize
+      \item \textbf{4-bit CLA (5 PMOD pins):} \texttt{pmod[4:0] = \{C4, S[3:0]\}} on PMOD~B (\texttt{B15, A15, B17, A17, B16}).
+      \item \textbf{8-bit SIMD (9 PMOD pins):} \texttt{pmod[8:0] = \{C8, S[7:0]\}} on PMOD~B (\texttt{B15..B18}) + PMOD~A (\texttt{B14}).
+      \item \textbf{Trigger / taps:} \texttt{probe[3:0]} on PMOD~A (\texttt{B13, E12, A13, C14}) carries \texttt{sync}, \texttt{clk\_adder}, $c_{in}$, $c_{in,1}$.
+    \end{itemize}
+    \item Measure outputs directly on a DSO (triggered on \texttt{sync} or \texttt{clk\_adder}) or 24\,MHz logic analyzer alongside HDMI + LEDs; verifies function rather than 180\,nm transistor delay.
   \end{itemize}
 \end{frame}
 

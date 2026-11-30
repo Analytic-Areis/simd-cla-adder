@@ -25,6 +25,8 @@
 // Scope header probes:
 //   probe[0] step clock    probe[1] Cin at the adder    probe[2] S3 at the adder
 //   probe[3] C4 at the adder    probe[4] error flag
+// Dedicated DSO PMOD output pins (PMOD B: B15, A15, B17, A17, B16):
+//   pmod[3:0] sum[3:0]    pmod[4] cout (C4)
 module fpga_cla4_top #(parameter DIV_SHIFT = 0) (
     input  wire        clk,
     input  wire [15:0] sw,
@@ -34,7 +36,8 @@ module fpga_cla4_top #(parameter DIV_SHIFT = 0) (
     output wire [7:0]  d1_seg,
     output wire [6:0]  led,
     output wire [3:0]  led_hi,
-    output wire [4:0]  probe
+    output wire [4:0]  probe,
+    output wire [4:0]  pmod
 );
 
     wire rst;
@@ -115,5 +118,6 @@ module fpga_cla4_top #(parameter DIV_SHIFT = 0) (
     assign led    = {err, auto, 1'b0, cout, 2'b00, cin};
     assign led_hi = {2'b00, phase};
     assign probe  = {err, cout, s[3], cin, tclk};
+    assign pmod   = {cout, s};
 
 endmodule

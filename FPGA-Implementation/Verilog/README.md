@@ -148,6 +148,8 @@ The self-test checks every result against a `+` model on the chip itself. A mism
 | `probe[3]` | C14 | C4 at the adder output | Cout at the adder output |
 | `probe[4]` | A14 | Error flag | Gated carry into the upper block |
 
+**Dedicated DSO PMOD outputs** (`SLEW FAST`, 12 mA): 5 pins for CLA4 (`pmod[4:0] = {cout, s[3:0]}` on PMOD B: `B15, A15, B17, A17, B16`) and 9 pins for SIMD8 (`pmod[8:0] = {cout, s[7:0]}` on PMOD B: `B15, A15, B17, A17, B16, A16, C17, B18` + PMOD A `JA2_P`: `B14`).
+
 Suggested captures:
 1. Phase 0 at the 781 kHz rate: Cin against S3, or S7, and Cout. Every Cin edge flips the sum and carry.
 2. SIMD8 in phases 0 and 1: the gated carry, probe 4, follows Cin in 8-bit mode and stays low in dual mode.

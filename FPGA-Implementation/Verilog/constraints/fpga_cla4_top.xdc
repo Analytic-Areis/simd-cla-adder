@@ -92,8 +92,17 @@ set_property -dict { PACKAGE_PIN C14 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [g
 set_property -dict { PACKAGE_PIN A14 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { probe[4] }]; # self-test error flag
 
 ## ------------------------------------------------------------------------------
+## 6b. Dedicated 5-pin DSO PMOD outputs on PMOD B (JB1_P..JB3_P)
+## ------------------------------------------------------------------------------
+set_property -dict { PACKAGE_PIN B15 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { pmod[0] }]; # sum[0] (JB1_P)
+set_property -dict { PACKAGE_PIN A15 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { pmod[1] }]; # sum[1] (JB1_N)
+set_property -dict { PACKAGE_PIN B17 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { pmod[2] }]; # sum[2] (JB2_P)
+set_property -dict { PACKAGE_PIN A17 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { pmod[3] }]; # sum[3] (JB2_N)
+set_property -dict { PACKAGE_PIN B16 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12 } [get_ports { pmod[4] }]; # cout C4 (JB3_P)
+
+## ------------------------------------------------------------------------------
 ## 7. Timing exceptions: switches are slow asynchronous inputs, and LEDs, displays
 ##    and probes are observed by eye or by the scope, not by another clocked circuit
 ## ------------------------------------------------------------------------------
 set_false_path -from [get_ports { sw[*] }]
-set_false_path -to   [get_ports { led[*] led_hi[*] d0_a[*] d0_seg[*] d1_a[*] d1_seg[*] probe[*] }]
+set_false_path -to   [get_ports { led[*] led_hi[*] d0_a[*] d0_seg[*] d1_a[*] d1_seg[*] probe[*] pmod[*] }]

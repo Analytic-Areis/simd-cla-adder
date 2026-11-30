@@ -16,12 +16,14 @@ module tb_fpga_tops;
     wire [6:0]  led_c, led_m;
     wire [3:0]  hi_c, hi_m;
     wire [4:0]  probe_c, probe_m;
+    wire [4:0]  pmod_c;
+    wire [8:0]  pmod_m;
 
     // DIV_SHIFT = 5 makes the fastest rate one step every 4 clocks
     fpga_cla4_top  #(.DIV_SHIFT(5)) board_c (.clk(clk), .sw(sw_c), .d0_a(), .d0_seg(), .d1_a(), .d1_seg(),
-                                             .led(led_c), .led_hi(hi_c), .probe(probe_c));
+                                             .led(led_c), .led_hi(hi_c), .probe(probe_c), .pmod(pmod_c));
     fpga_simd8_top #(.DIV_SHIFT(5)) board_m (.clk(clk), .sw(sw_m), .d0_a(), .d0_seg(), .d1_a(), .d1_seg(),
-                                             .led(led_m), .led_hi(hi_m), .probe(probe_m));
+                                             .led(led_m), .led_hi(hi_m), .probe(probe_m), .pmod(pmod_m));
 
     integer errors = 0;
     reg [3:0] phases_c, phases_m;
@@ -64,6 +66,7 @@ module tb_fpga_tops;
         sw_c = 16'b0011_0100_0010_0111;            // Cin=1, B=1, A=7
         repeat (40) @(posedge clk);
         expect("7 + 1 + 1: registered {C4,S} = 9", {board_c.q_cout, board_c.q_s}, 5'd9);
+        expect("CLA4 pmod[4:0] = {C4,S}", pmod_c, 5'd9);
         expect("left display A=07 B=01", board_c.disp.left_val, 16'h0701);
         expect("right display S=09", board_c.disp.right_val, 16'h0009);
         expect("LED0 Cin on", led_c[0], 1'b1);
@@ -90,9 +93,11 @@ module tb_fpga_tops;
         sw_m = 16'b0111_0001_0101_1001;            // sw14=1: B = 0x59, Cin=1, mode 0
         repeat (40) @(posedge clk);
         expect("8-bit: {Cout,S} = 0x091", {board_m.q_cout, board_m.q_s}, 9'h091);
+        expect("SIMD8 pmod[8:0] = {C8,S}", pmod_m, 9'h091);
         sw_m = 16'b0111_0011_0101_1001;            // mode 1
         repeat (40) @(posedge clk);
         expect("dual: {Cout,CoutLo,S} = 0x181", {board_m.q_cout, board_m.q_cout_lo, board_m.q_s}, 10'h181);
+        expect("SIMD8 pmod[8:0] dual = 0x081", pmod_m, 9'h081);
         expect("gated carry LED3 off", led_m[3], 1'b0);
 
         $display("\n--- TEST 5: self-check catches a fault ---");
