@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 module hdmi_roll_scope #(
     parameter            PART     = 2,
-    parameter [8*32-1:0] TITLE1   = "KUSHWANTH_LANKA-2025102072-P3-II",
+    parameter [8*32-1:0] TITLE1   = "BHARGAV-2025102061-P3-II        ",
     parameter [8*32-1:0] TITLE2S  = "SIMD 8-BIT ADDER   ROLLING VIEW ",
     parameter [8*32-1:0] TITLE2F  = "SIMD 8-BIT ADDER   1 MHZ, STILL ",
     parameter            ROLL_DIV = 1000000

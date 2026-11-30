@@ -89,7 +89,7 @@ module fpga_simd_hdmi_top #(
     wire        v_de, v_hs, v_vs, pix_clk;
     hdmi_roll_scope #(
         .PART     (2),
-        .TITLE1   ("KUSHWANTH_LANKA-2025102072-P3-II"),
+        .TITLE1   ("BHARGAV-2025102061-P3-II        "),
         .TITLE2S  ("SIMD 8-BIT ADDER   ROLLING VIEW "),
         .TITLE2F  ("SIMD 8-BIT ADDER   1 MHZ, STILL "),
         .ROLL_DIV (DIV_SLOW / 16)

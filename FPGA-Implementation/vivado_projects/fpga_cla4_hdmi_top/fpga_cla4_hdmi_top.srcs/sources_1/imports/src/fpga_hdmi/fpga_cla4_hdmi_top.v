@@ -88,7 +88,7 @@ module fpga_cla4_hdmi_top #(
     wire        v_de, v_hs, v_vs, pix_clk;
     hdmi_roll_scope #(
         .PART     (1),
-        .TITLE1   ("KUSHWANTH_LANKA-2025102072-P3-I "),
+        .TITLE1   ("BHARGAV-2025102061-P3-I         "),
         .TITLE2S  ("4-BIT CLA ADDER    ROLLING VIEW "),
         .TITLE2F  ("4-BIT CLA ADDER    1 MHZ, STILL "),
         .ROLL_DIV (DIV_SLOW / 16)
