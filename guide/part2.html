@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SIMD Adder Build Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=STIX+Two+Text:ital@0;1&display=swap">
+<style>
+:root { color-scheme: light; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+/* Layout: one reading column under a Part I / Part II switch and a numbered contents grid.
+   Colours follow MAGIC layers: metal blue = PMOS, pull-up and links; diffusion green = NMOS, pull-down and "now";
+   poly red = problems, "was" and the clock; tan = clock-to-Q. */
+:root {
+  --bg: #f5f7f8; --panel: #ffffff; --soft: #e9eef0; --fg: #1a2428; --muted: #566870; --rule: #c9d4d8;
+  --metal: #1f5fa8; --metal-soft: #e1eaf6; --poly: #b8362f; --poly-soft: #f7e3e1; --diff: #2f7d4f; --diff-soft: #e0f0e6; --tan: #a0702a;
+  --scrim: rgba(18, 25, 28, .92);
+  --display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12191c; --panel: #182125; --soft: #1f2a2f; --fg: #e4ebed; --muted: #9db0b7; --rule: #33444a;
+  --metal: #79aee6; --metal-soft: #1b2a3d; --poly: #ee8a80; --poly-soft: #3a2220; --diff: #72c493; --diff-soft: #17301f; --tan: #d7ab6a;
+  --scrim: rgba(8, 12, 14, .94); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12191c; --panel: #182125; --soft: #1f2a2f; --fg: #e4ebed; --muted: #9db0b7; --rule: #33444a;
+  --metal: #79aee6; --metal-soft: #1b2a3d; --poly: #ee8a80; --poly-soft: #3a2220; --diff: #72c493; --diff-soft: #17301f; --tan: #d7ab6a;
+  --scrim: rgba(8, 12, 14, .94); color-scheme: dark }
+
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { background: var(--bg); color: var(--fg); font: 400 17px/1.6 var(--body); }
+.wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 64px; padding-block: 32px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap > * { min-width: 0; }
+section { display: grid; gap: 14px; scroll-margin-top: 16px; }
+section > * { min-width: 0; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; }
+h2 { font-size: 1.7rem; font-weight: 700; display: flex; gap: 12px; align-items: baseline; padding-top: 18px; border-top: 1px solid var(--rule); }
+h2 .num { font: 500 1rem var(--mono); color: var(--muted); }
+h3 { font-size: 1.15rem; font-weight: 700; margin-top: 12px; }
+p, ul, ol { margin: 0; max-width: 68ch; }
+ul, ol { padding-left: 1.2em; display: grid; gap: 5px; }
+a { color: var(--metal); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--poly); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 5px; }
+.lede { font-size: 1.15rem; color: var(--muted); }
+.meta { font: 500 .8rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+
+/* part switch and contents */
+.parts { display: flex; flex-wrap: wrap; gap: 8px; font: 500 .85rem/1.3 var(--mono); }
+.parts a, .parts span { padding: 7px 13px; border: 1px solid var(--rule); background: var(--panel); text-decoration: none; }
+.parts span { color: var(--fg); border-color: var(--fg); }
+.parts a:hover { border-color: var(--metal); }
+.toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2px 24px; padding: 14px 18px;
+  margin: 0; list-style: none; background: var(--panel); border: 1px solid var(--rule); }
+.toc li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); align-items: baseline; }
+.toc li b { font: 500 .8rem var(--mono); color: var(--muted); }
+.toc a { text-decoration: none; padding: 3px 0; line-height: 1.35; }
+.toc a:hover { text-decoration: underline; }
+.back { font-size: .85rem; }
+
+/* maths */
+.math { font-family: "STIX Two Text", "Cambria Math", Georgia, serif; font-style: italic; font-size: 1.1em; white-space: nowrap; }
+.math sub { font-size: .72em; }
+.no { text-decoration: overline; }
+.eqs { display: grid; background: var(--panel); border: 1px solid var(--rule); padding: 4px 16px; }
+.eqs > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4px 20px; padding: 10px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.eqs > div:last-child { border-bottom: 0; }
+.eqs > div > .math { font-size: 1.2em; overflow-x: auto; display: block; }
+.eqs .say { font-size: .95rem; color: var(--muted); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: .95rem; }
+@media (max-width: 640px) { .eqs > div { grid-template-columns: minmax(0, 1fr); } }
+
+/* blocks */
+.concept { background: var(--panel); border: 1px solid var(--rule); padding: 16px 18px; display: grid; gap: 8px; }
+.concept > b.tag { font: 500 .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--diff); }
+.why { border-left: 3px solid var(--metal); padding: 2px 0 2px 14px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; }
+.stats div { display: grid; gap: 2px; align-content: start; }
+.stats b { font: 700 1.5rem var(--display); font-variant-numeric: tabular-nums; }
+.stats span { font-size: .88rem; color: var(--muted); line-height: 1.35; }
+.scroll { overflow-x: auto; }
+table.t { border-collapse: collapse; width: 100%; font-size: .94rem; font-variant-numeric: tabular-nums; }
+.t th { text-align: left; font: 500 .76rem var(--mono); color: var(--muted); border-bottom: 2px solid var(--fg); padding: 6px 12px 6px 0; vertical-align: bottom; }
+.t td { border-bottom: 1px solid var(--rule); padding: 8px 12px 8px 0; vertical-align: top; }
+.t td.n, .t th.n { text-align: right; white-space: nowrap; }
+.t tr.pick td { font-weight: 600; }
+.t .was { color: var(--poly); } .t .now { color: var(--diff); }
+figure { margin: 0; display: grid; gap: 10px; background: var(--panel); border: 1px solid var(--rule); padding: 16px; position: relative; }
+figure img { display: block; width: 100%; height: auto; background: #fff; }
+figure.narrow img { max-width: 420px; margin: 0 auto; }
+figure img.zoomable { cursor: zoom-in; }
+figcaption { font-size: .88rem; color: var(--muted); max-width: 72ch; }
+.zoom-btn { position: absolute; top: 24px; right: 24px; font: 500 .8rem/1 var(--mono); padding: 8px 11px; border: 1px solid var(--rule); background: var(--panel); color: var(--fg); cursor: pointer; }
+.zoom-btn:hover { border-color: var(--metal); }
+svg { width: 100%; height: auto; display: block; min-width: 560px; }
+svg text { font-family: var(--mono); font-size: 12px; fill: var(--fg); }
+svg text.s { fill: var(--muted); font-size: 11px; }
+svg text.h { font-family: var(--display); font-size: 14px; font-weight: 700; }
+svg .box { fill: var(--soft); stroke: var(--fg); stroke-width: 1.2; }
+svg .pm { fill: var(--metal-soft); stroke: var(--metal); stroke-width: 1.5; }
+svg .nm { fill: var(--diff-soft); stroke: var(--diff); stroke-width: 1.5; }
+svg .bad { fill: var(--poly-soft); stroke: var(--poly); stroke-width: 1.5; }
+svg .rail { stroke: var(--fg); stroke-width: 2.5; }
+svg .w { fill: none; stroke: var(--fg); stroke-width: 1.3; }
+svg .main { fill: none; stroke: var(--metal); stroke-width: 2; }
+svg .wire { fill: none; stroke: var(--muted); stroke-width: 1.3; }
+svg .clk { fill: none; stroke: var(--poly); stroke-width: 1.8; }
+svg .sig { fill: none; stroke: var(--fg); stroke-width: 1.6; }
+svg .zone { fill: var(--poly); opacity: .18; }
+svg .guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+svg .dot { fill: var(--fg); }
+svg text.r { fill: var(--poly); } svg text.g { fill: var(--diff); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .84rem; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; border: 1px solid; }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font: 400 .82rem var(--mono); }
+.flow span { background: var(--panel); border: 1px solid var(--rule); padding: 5px 9px; }
+.flow em { font-style: normal; color: var(--muted); }
+.bars { display: grid; gap: 12px; font-size: .86rem; }
+.bar { display: flex; height: 24px; }
+.bar i { display: block; height: 100%; margin-right: 2px; }
+.c-tcq { background: var(--tan); } .c-tpd { background: var(--metal); } .c-tsu { background: var(--diff); } .c-th { background: var(--poly); } .c-gap { background: var(--rule); }
+
+/* was / now cards */
+.prob { display: grid; gap: 0; border: 1px solid var(--rule); background: var(--panel); }
+.prob > h3 { margin: 0; padding: 12px 16px; font-size: 1.05rem; border-bottom: 1px solid var(--rule); display: flex; gap: 10px; align-items: baseline; }
+.prob > h3 .num { font: 500 .8rem var(--mono); color: var(--muted); }
+.prob .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.prob .pair > div { padding: 12px 16px; display: grid; gap: 4px; align-content: start; }
+.prob .was { background: var(--poly-soft); }
+.prob .now { background: var(--diff-soft); }
+.prob .was b, .prob .now b { font: 500 .72rem var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+.prob .was b { color: var(--poly); } .prob .now b { color: var(--diff); }
+.prob .pair p { font-size: .95rem; }
+.prob .lesson { padding: 10px 16px; font-size: .92rem; color: var(--muted); border-top: 1px solid var(--rule); }
+.prob .body { padding: 12px 16px; display: grid; gap: 8px; }
+.prob .body p { font-size: .97rem; }
+.prob.open .now { background: var(--soft); }
+.prob.open .now b { color: var(--muted); }
+@media (max-width: 640px) { .prob .pair { grid-template-columns: minmax(0, 1fr); } }
+.probgroup { display: grid; gap: 12px; }
+.steps { counter-reset: st; list-style: none; padding: 0; display: grid; gap: 10px; }
+.steps > li { counter-increment: st; position: relative; padding: 12px 14px 12px 56px; background: var(--panel); border: 1px solid var(--rule); }
+.steps > li::before { content: counter(st); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--metal-soft); color: var(--metal); font: 600 .9rem/28px var(--mono); text-align: center; }
+.steps > li p { margin-top: 4px; }
+.qa { display: grid; gap: 14px; margin: 0; }
+.qa dt { font-family: var(--display); font-weight: 700; }
+.qa dd { margin: 4px 0 0; max-width: 68ch; }
+.gl { display: grid; grid-template-columns: minmax(110px, max-content) minmax(0, 1fr); gap: 8px 20px; margin: 0; }
+.gl dt { font-weight: 600; }
+.gl dd { margin: 0; }
+@media (max-width: 560px) { .gl { grid-template-columns: minmax(0, 1fr); } .gl dd { margin-bottom: 6px; } }
+
+/* zoom viewer */
+.zoom { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: var(--scrim); }
+.zoom-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--panel); border-bottom: 1px solid var(--rule);
+  padding-block: calc(10px + env(safe-area-inset-top, 0px)) 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.zoom-bar button { font: 500 .9rem/1 var(--mono); min-width: 44px; min-height: 40px; padding: 0 12px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer; }
+.zoom-bar button:hover { border-color: var(--metal); }
+#zoom-pct { font: 500 .9rem/1 var(--mono); min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; color: var(--fg); }
+.zoom-tip { color: var(--muted); font-size: .85rem; }
+#zoom-close { margin-left: auto; }
+.zoom-stage { flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab;
+  padding-bottom: env(safe-area-inset-bottom, 0px); }
+.zoom-stage.drag { cursor: grabbing; }
+.zoom-stage img { max-width: 100%; max-height: 100%; background: #fff; user-select: none; -webkit-user-select: none; transform-origin: center center; }
+@media (max-width: 560px) { .zoom-tip { display: none; } }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header style="display:grid;gap:16px">
+  <nav class="parts" aria-label="Guide parts"><a href="index.html">Part I · 4-bit CLA adder</a><span aria-current="page">Part II · 8-bit SIMD adder</span><a href="fpga.html">Part III · FPGA &amp; Verilog</a></nav>
+  <div class="meta">VLSI Design · IIIT Hyderabad · Monsoon 2026 · Part II · Bhargav, 2025102061</div>
+  <h1>How the SIMD 8-bit adder was built</h1>
+  <p class="lede">Two copies of the Part I adder and one small gate make an adder that does one 8-bit addition or two 4-bit ones. What the gate costs in delay, power and area, what changed from the first attempt, the registered versions (including the variant without a SIMD_MODE flip-flop), and how each number was measured. <b>Current numbers are draft 7</b> (compact five-row Part I cells + optimised 30λ TSPC flip-flop); draft 5 and draft 2 walkthroughs are kept below and marked.</p>
+</header>
+<nav aria-label="Contents" id="contents">
+  <ol class="toc">
+    <li><b>00</b><a href="#draft7">Draft 7: current design &amp; numbers</a></li><li><b>01</b><a href="#task">What Part II asks</a></li><li><b>02</b><a href="#structure">The structure</a></li><li><b>03</b><a href="#gate">The carry-gating cell</a></li><li><b>04</b><a href="#draft1">The first layout attempt</a></li><li><b>05</b><a href="#layout">The layouts (draft 5)</a></li><li><b>06</b><a href="#measure">How each number is measured</a></li><li><b>07</b><a href="#results">Results (draft 5)</a></li><li><b>07a</b><a href="#registered">Registered versions</a></li><li><b>07b</b><a href="#drafts">Draft 1 against draft 2</a></li><li><b>08</b><a href="#scratch">Doing Part II from scratch</a></li><li><b>09</b><a href="#open">Open items and limits</a></li><li><b>10</b><a href="#viva">Viva questions, short answers</a></li>
+  </ol>
+</nav>
+<section id="draft7">
+  <h2><span class="num">00</span>Draft 7: the current design and numbers</h2>
+  <p>The final submission (<code>8-bit-SIMD-Reconfigurable-Adder/</code>) stacks two instances of the compact draft 7 <code>adder4</code> cell with the 8-transistor carry-gating row (<code>carry_gate_n1_i1</code>, 181 × 136 λ = 199.4 µm², DRC 0, LVS match) between them, using metal 1 to metal 4 only.</p>
+  <div class="stats">
+    <div><b>+102.07 ps</b><span>delay penalty on the brief's vector (+14.22% rising, +19.73% falling), post-layout</span></div>
+    <div><b>+1.18%</b><span>combinational power penalty at common 1350 ps clock (+20.8% EDP)</span></div>
+    <div><b>1055.71 ps</b><span>worst-case delay, SIMD mode 0 (640.63 ps in mode 1; baseline 965.98 ps)</span></div>
+    <div><b>1390.6 ps</b><span>registered SIMD mode 0 clock (0.719 GHz; mode 1: 921.9 ps / 1.085 GHz)</span></div>
+  </div>
+  <div class="scroll"><table class="t" style="min-width:600px">
+    <thead><tr><th>Final layout (draft 7)</th><th class="n">Size (λ)</th><th class="n">Area (µm²)</th><th class="n">Transistors</th><th class="n">Worst delay / clock (post)</th></tr></thead>
+    <tbody>
+      <tr><td><code>base8</code> (combinational baseline)</td><td class="n">1115 × 876</td><td class="n">7,911.6</td><td class="n">356</td><td class="n">965.98 ps</td></tr>
+      <tr class="pick"><td><code>simd8</code> (combinational SIMD)</td><td class="n">1115 × 1024</td><td class="n">9,248.3 (+16.9%)</td><td class="n">364</td><td class="n">1055.71 ps (m0) / 640.63 ps (m1)</td></tr>
+      <tr><td><code>reg_base8</code> (registered baseline)</td><td class="n">1279 × 1468</td><td class="n">15,208.3</td><td class="n">642</td><td class="n">1250.0 ps (0.800 GHz)</td></tr>
+      <tr class="pick"><td><code>reg_simd8</code> (registered SIMD)</td><td class="n">1279 × 1616</td><td class="n">16,741.6</td><td class="n">672</td><td class="n">1390.6 ps (m0) / 921.9 ps (m1)</td></tr>
+      <tr><td><code>reg_simdnm8</code> (static mode, no mode FF)</td><td class="n">1279 × 1616</td><td class="n">16,741.6</td><td class="n">661</td><td class="n">1386.7 ps (m0) / 921.9 ps (m1)</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Carry-gating cell alone (draft 7):</b> 84.06 ps rising / 93.32 ps falling schematic; 101.97 ps rising / 113.32 ps falling post-layout. At the common combinational clock (1350.0 ps, 10 cycles), baseline draws 1789.3 µW, SIMD mode 0 draws 1810.4 µW (+1.18%), and mode 1 draws 1709.5 µW. For the registered adders at the common 1390.6 ps clock, <code>reg_base8</code> draws 4234.9 µW, <code>reg_simd8</code> draws 4456.1 µW (+5.22% in mode 0) and 4007.4 µW in mode 1, while <code>reg_simdnm8</code> draws 4360.4 µW (mode 0) and 4006.8 µW (mode 1).</p>
+  <p class="back"><a href="#contents">Back to contents</a></p>
+</section>
+<section id="task">
+  <h2><span class="num">01</span>What Part II asks</h2>
+  <p>Two copies of the Part I adder, CLA0 for bits 3 to 0 and CLA1 for bits 7 to 4, become one adder that can work in two ways. A control input, SIMD_MODE, chooses. GPUs use the same idea to run one wide operation or several narrow ones, such as 4-bit arithmetic for inference.</p>
+  <div class="scroll"><table class="t" style="min-width:520px">
+    <thead><tr><th>SIMD_MODE</th><th>What it does</th><th>Carry into CLA1</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>One 8-bit addition, A + B + C<sub>in</sub> into S[7:0] and C<sub>8</sub></td><td>CLA0's carry-out</td></tr>
+      <tr><td>1</td><td>Two separate 4-bit additions, in bits 3 to 0 and 7 to 4</td><td>Forced to 0</td></tr>
+    </tbody>
+  </table></div>
+  <p>The cost of that choice is measured against a <b>baseline</b>: the same two adders with CLA0's carry-out wired straight into CLA1's carry-in. The brief asks for the delay penalty on one vector (A = 0xFF, B = 0x00, C<sub>in</sub> 0 → 1, to S<sub>7</sub>), the power penalty over 10 cycles at f<sub>max</sub>, and the energy-delay product, EDP = P × t<sub>pd</sub>².</p>
+  <div class="stats">
+    <div><b>+134.54 ps</b><span>delay penalty on the brief's vector, +19.94%, post-layout (draft 5)</span></div>
+    <div><b>+0.94%</b><span>power penalty over 10 cycles</span></div>
+    <div><b>1023.40 ps</b><span>worst-case delay, SIMD adder in 8-bit mode</span></div>
+    <div><b>8 transistors</b><span>in the carry-gating cell</span></div>
+  </div>
+  <p class="back"><a href="#contents">Back to contents</a></p>
+</section>
+
+<section id="structure">
+  <h2><span class="num">02</span>The structure</h2>
+  <figure>
+    <div class="scroll"><svg viewBox="0 0 720 230" role="img" aria-label="SIMD adder: CLA0 feeds its carry-out through the gating cell into CLA1; the baseline wires the carry straight across">
+      <text x="20" y="22" class="h">SIMD adder</text>
+      <rect class="box" x="40" y="50" width="160" height="70"/><text x="120" y="82" text-anchor="middle">CLA0</text><text x="120" y="100" text-anchor="middle" class="s">bits 3..0</text>
+      <rect class="pm" x="280" y="60" width="140" height="50"/><text x="350" y="82" text-anchor="middle">gating cell</text><text x="350" y="98" text-anchor="middle" class="s">c4lo · ¬SIMD_MODE</text>
+      <rect class="box" x="500" y="50" width="160" height="70"/><text x="580" y="82" text-anchor="middle">CLA1</text><text x="580" y="100" text-anchor="middle" class="s">bits 7..4</text>
+      <path class="main" d="M200 85H280M420 85H500"/>
+      <text x="215" y="78" class="s">c4lo</text><text x="432" y="78" class="s">cinh</text>
+      <path class="wire" d="M350 40V60"/><text x="350" y="34" text-anchor="middle" class="s">SIMD_MODE</text>
+      <path class="wire" d="M240 85V140"/><text x="240" y="154" text-anchor="middle" class="s">c4lo is an output too</text>
+      <path class="clk" d="M10 85H40"/><text x="8" y="76" class="s">Cin</text>
+      <text x="20" y="192" class="h">Baseline</text>
+      <path class="main" d="M200 210H500"/><text x="350" y="204" text-anchor="middle" class="s">CLA0's carry-out wired straight to CLA1's carry-in</text>
+    </svg></div>
+    <figcaption>In 4-bit mode, CLA0's carry-out c4lo is the carry of the lower result, so the SIMD adder brings it out as an output. It drives the same 20/10 λ load as every other output. In the baseline it is an internal wire.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/p2_blocks.png" alt="Block drawing of the SIMD 8-bit adder: two adder instances and the gating cell, with every port named" loading="lazy">
+    <figcaption>The SIMD adder as drawn from its netlist: CLA0, the gating cell and CLA1.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">Back to contents</a></p>
+</section>
+
+<section id="gate">
+  <h2><span class="num">03</span>The carry-gating cell</h2>
+  <p>The carry into CLA1 must equal CLA0's carry-out in mode 0 and be 0 in mode 1:</p>
+  <div class="eqs">
+    <div><span class="math">cinh = c4lo · <span class="no">SIMD_MODE</span></span><span class="say">An AND of the carry with the inverted mode.</span></div>
+    <div><span class="math">= <span class="no"><span class="no">c4lo · <span class="no">SIMD_MODE</span></span></span></span><span class="say">Built as a NAND2 followed by an inverter, because the Part I adder brings out only the active-high carry-out.</span></div>
+  </div>
+  <ul>
+    <li><b>On the carry path:</b> the NAND2 and the output inverter, 6 transistors.</li>
+    <li><b>Off the path:</b> a unit inverter makes <span class="math"><span class="no">SIMD_MODE</span></span>, 2 transistors. The mode is a static control, so this inverter is never timed.</li>
+  </ul>
+  <h3>Sizing: bigger is not better</h3>
+  <p>A gate that drives CLA1's carry-in looks as if it should be large. It also loads CLA0's carry-out, which is on the critical path. So 25 sizes were swept on the schematic of the full draft 2 SIMD adder in mode 0, timing C<sub>in</sub> to S<sub>7</sub> on A = 0xFF, B = 0x00. Like every other gate in the design, the cell itself is kept at unit size: NAND2 × 1 and inverter × 1. (This sweep is from draft 2; draft 5 uses the same unit cell.)</p>
+  <div class="scroll"><table class="t" style="min-width:420px">
+    <thead><tr><th>NAND2 size</th><th class="n">Best output inverter</th><th class="n">C<sub>in</sub> → S<sub>7</sub>, worst edge</th></tr></thead>
+    <tbody>
+      <tr><td>× 0.6</td><td class="n">× 1.5</td><td class="n">710.98 ps</td></tr>
+      <tr><td>× 0.8</td><td class="n">× 2</td><td class="n">706.69 ps</td></tr>
+      <tr><td>× 1</td><td class="n">× 1.5</td><td class="n">703.07 ps</td></tr>
+      <tr class="pick"><td>× 1 with × 1 inverter, used</td><td class="n">× 1</td><td class="n">717.65 ps</td></tr>
+      <tr><td>× 1.5</td><td class="n">× 2.5</td><td class="n">705.66 ps</td></tr>
+      <tr><td>× 2</td><td class="n">× 2.5</td><td class="n">710.09 ps</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <img src="img/p2_sweep.png" alt="Gating-cell size sweep: C-in to S7 delay against NAND2 size for each output inverter size" loading="lazy">
+    <figcaption>The whole sweep, draft 2. The fastest pair is 14.6 ps faster than unit size; a × 2 NAND2 with a × 2 inverter, the obvious "make it strong" choice, gives 712.31 ps.</figcaption>
+  </figure>
+  <h3>The cell on its own</h3>
+  <div class="scroll"><table class="t" style="min-width:420px">
+    <thead><tr><th>c4lo → cinh, 20/10 λ load</th><th class="n">Schematic</th><th class="n">Post-layout</th></tr></thead>
+    <tbody>
+      <tr><td>Rising</td><td class="n">84.06 ps</td><td class="n">83.51 ps <span class="sp">(draft 2: 91.41)</span></td></tr>
+      <tr><td>Falling</td><td class="n">93.32 ps</td><td class="n">93.85 ps <span class="sp">(draft 2: 102.48)</span></td></tr>
+    </tbody>
+  </table></div>
+  <figure class="narrow">
+    <img src="img/d5p2_gate.png" alt="MAGIC window of the carry-gating row: mode inverter, NAND2 and output inverter side by side, each a reference cell inside its frame" loading="lazy">
+    <figcaption>Draft 5: the gating cell is one row of three reference cells in frames (mode inverter, NAND2, inverter), 162 × 231 λ including its wiring channel, DRC 0, LVS match on 8 devices and 8 nets. It has the same 184 λ cell height as every other row, so it stacks between the two adders. (Draft 2's cell was 127 × 156 λ with its pads.)</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">Back to contents</a></p>
+</section>
+
+<section id="draft1">
+  <h2><span class="num">04</span>The first layout attempt</h2>
+  <p>Part II reused the Part I adder unchanged, so most of its problems were in the layout and the measurement method. Each card is a real step on the way to the layout both drafts use. (The draft 1 to draft 2 changes are in <a href="#drafts">07b</a>.)</p>
+  <div class="probgroup">
+    <div class="prob"><h3><span class="num">Change 1</span>Layout: one flat set of rows → two placed adder cells</h3>
+      <div class="pair">
+        <div class="was"><b>First attempt</b><p>Every gate of both adders placed in one set of rows. The router ran out of tracks in the carry row.</p></div>
+        <div class="now"><b>Now</b><p>The Part I adder laid out once as a cell and placed twice, with the gating cell between them. Inter-block carries run on metal 5, which no cell uses.</p></div>
+      </div>
+      <p class="lesson">This also matches the brief, which asks for two instances of the 4-bit adder.</p>
+    </div>
+    <div class="prob"><h3><span class="num">Change 2</span>Connecting to the cells: pin vias → separate pads</h3>
+      <div class="pair">
+        <div class="was"><b>First attempt</b><p>The top level dropped its via onto the cell's own pin via. That cut a metal 2 to metal 3 link inside the cell. DRC passed, and LVS caught it.</p></div>
+        <div class="now"><b>Now</b><p>Each cell got two extra metal 3 pads above its top row, for C<sub>4</sub> and C<sub>0</sub>, routed inside the cell like any pin. The top level lands on plain metal 3.</p></div>
+      </div>
+      <p class="lesson">The pads cost area: the draft 2 adder cell grew from 2352.4 to 2498.5 µm².</p>
+    </div>
+    <div class="prob"><h3><span class="num">Change 3</span>Two more layout rules</h3>
+      <div class="pair">
+        <div class="was"><b>First attempt</b><p>Separate vias stacked from metal 3 to metal 5, and one pad placed too close to a metal 4 track. Both failed DRC.</p></div>
+        <div class="now"><b>Now</b><p>One stacked contact from metal 3 to metal 5, and every pad moved midway between routing tracks.</p></div>
+      </div>
+    </div>
+    <div class="prob"><h3><span class="num">Change 4</span>The power clock: each design's f<sub>max</sub> → one clock where all settle</h3>
+      <div class="pair">
+        <div class="was"><b>First attempt</b><p>Each design run at its own course-formula f<sub>max</sub>. On 10 random cycles the outputs were wrong 1, 2 and 9 times (baseline, mode 0, mode 1).</p></div>
+        <div class="now"><b>Now</b><p>The shortest clock at which all three settle on 200 random vectors: 1400 ps. All three power figures use it, with identical inputs.</p></div>
+      </div>
+      <p class="lesson">The worst-case search changes one input at a time. Random vectors change several at once, and those are slower.</p>
+    </div>
+  </div>
+  <p class="back"><a href="#contents">Back to contents</a></p>
+</section>
+
+<section id="layout">
+  <h2><span class="num">05</span>The layouts (draft 5)</h2>
+  <p>Draft 5 lays Part II out in the same bit-slice style as Part I. Every bit is one row, and the rows stack upward from bit 0 to bit 7.</p>
+  <ol class="steps">
+    <li><b>Adder cell, <code>cla4</code>.</b><p>The Part I adder without its flip-flops: its four bit slices (P/G gates, carry gates and TG6 sum of one bit each) stacked into one cell. 925 × 1387 λ, 10,392.1 µm². DRC 0 as built and flattened, LVS match: 178 devices, 96 nets.</p></li>
+    <li><b>Gating row, <code>carry_gate</code>.</b><p>Mode inverter, NAND2 and output inverter, the reference cells in their frames, as one row. c4lo enters from below, the gated carry leaves at the top.</p></li>
+    <li><b>Top level.</b><p>The <b>same</b> <code>cla4</code> cell placed twice, named cla0 (bits 0 to 3, bottom) and cla1 (bits 4 to 7, top). In <code>simd8</code> the gating row sits between them; in <code>base8</code> CLA0's carry-out runs straight up to CLA1's carry-in in the channel between them. The wiring rules are Part I's: 5 λ wires on a 12 λ pitch, 14 λ from every row.</p></li>
+  </ol>
+  <figure>
+    <img src="img/d5p2_simd8_cells.png" alt="MAGIC window of the SIMD adder in cell view: the cla4 box named cla0 at the bottom, a small gate box above it, and the cla4 box named cla1 at the top; DRC 0" loading="lazy">
+    <figcaption>SIMD adder in MAGIC, cell view: two instances of one <code>cla4</code> cell with the gating row between them. 1009 × 3118 λ, 25,483.1 µm², DRC 0 as built and expanded, LVS match on 364 devices and 194 nets.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/d5p2_base8_cells.png" alt="MAGIC window of the baseline adder in cell view: two cla4 boxes, cla0 below cla1" loading="lazy">
+    <figcaption>Baseline in MAGIC: 1009 × 2835 λ, 23,170.2 µm², DRC 0, LVS match on 356 devices and 189 nets.</figcaption>
+  </figure>
+  <p>The SIMD layout is 10.0% larger than the baseline: one extra row (the gating cell and its channel) in a stack of eight bit slices. In draft 2 the two adders sat side by side and the gating cell's slot made the SIMD layout 14.3% larger (7439.4 against 6507.5 µm²); draft 5 is about 3.4× the area of draft 2, for the same wiring-space reasons as Part I.</p>
+  <p class="back"><a href="#contents">Back to contents</a></p>
+</section>
+
+<section id="measure">
+  <h2><span class="num">06</span>How each number is measured</h2>
+  <p>The bench is the Part I bench: each input through two real inverters, every output on the 20/10 λ inverter, delay to the output's last 50% crossing. "Post-layout" is the netlist MAGIC extracted from the full 8-bit layout, with every wire's capacitance. The common power clock is found by running all three cases on the same 200 random additions at every period from 900 to 2400 ps in 50 ps steps, and taking the shortest period at and above which all three give 0 wrong answers.</p>
+  <div class="scroll"><table class="t" style="min-width:640px">
+    <thead><tr><th>Number</th><th>How it is measured</th><th>Conditions</th></tr></thead>
+    <tbody>
+      <tr><td>Worst-case delay</td><td>Guided search, 13,312 single-input transitions per case. Delay from the adder pin to the output's last 50% crossing.</td><td>Each input through a 20/10 λ shaper and a 40/20 λ driver. Every output, c4lo included in the SIMD design, drives a 20/10 λ inverter.</td></tr>
+      <tr><td>Delay penalty</td><td>The brief's vector, A = 0xFF, B = 0x00, C<sub>in</sub> rising and falling, to S<sub>7</sub>.</td><td>SIMD adder in mode 0 against the baseline, same bench.</td></tr>
+      <tr><td>f<sub>max</sub></td><td>The course formula 1 / (t<sub>pd,max</sub> + t<sub>setup</sub> + t<sub>hold</sub>).</td><td>Part I flip-flop, post-layout: t<sub>setup</sub> 44.0 ps, t<sub>hold</sub> 41.0 ps (draft 5 unit TSPC; draft 2: 22.0 and 32.8 ps).</td></tr>
+      <tr><td>Power</td><td>Average current from the adder's own supply, times 1.8 V.</td><td>10 cycles at one common clock, the same random vectors for all three cases: 1300 ps in draft 5 (1400 ps in draft 2). 200 vectors as a check on the short sample.</td></tr>
+      <tr><td>EDP</td><td>P<sub>avg</sub> × t<sub>pd,max</sub>².</td><td>Each case's own worst-case delay and 10-cycle power.</td></tr>
+      <tr><td>Function</td><td>Every settled output in every search, penalty and power run checked against A + B + C<sub>in</sub>.</td><td>0 errors in every search and at the common clock, both designs, both modes.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>The guided search</h3>
+  <p>Every transition of all 17 inputs would be 2<sup>17</sup> × 17, about 2.2 million. The search instead covers every path that can be slow, in four walks:</p>
+  <ol class="steps">
+    <li><b>CLA0's inputs, carry passed up.</b><p>Every transition of CLA0's 9 inputs, with CLA1 set to pass a carry through all four bits: A<sub>hi</sub> = F, B<sub>hi</sub> = 0.</p></li>
+    <li><b>The same, the other way.</b><p>A<sub>hi</sub> = 0, B<sub>hi</sub> = F. Walks 1 and 2 hold every path from a CLA0 input across the block boundary to S<sub>7</sub> and C<sub>8</sub>.</p></li>
+    <li><b>CLA1's inputs, no carry in.</b><p>Every transition of CLA1's 8 inputs, with CLA0's carry-out held at 0.</p></li>
+    <li><b>CLA1's inputs, carry in.</b><p>The same with CLA0's carry-out held at 1.</p></li>
+  </ol>
+  <p class="back"><a href="#contents">Back to contents</a></p>
+</section>
+
+<section id="results">
+  <h2><span class="num">07</span>Results (draft 5)</h2>
+  <h3>Worst-case delay in both modes</h3>
+  <div class="scroll"><table class="t" style="min-width:600px">
+    <thead><tr><th>Case</th><th class="n">Schematic</th><th class="n">Post-layout</th><th>Worst path, post-layout</th><th class="n">Draft 2 post</th></tr></thead>
+    <tbody>
+      <tr><td>Baseline</td><td class="n">844.29 ps</td><td class="n">892.73 ps</td><td>a1 rising to S<sub>7</sub> falling, A = 05 → 07, B = F9</td><td class="n">991.27 ps</td></tr>
+      <tr><td>SIMD, mode 0</td><td class="n">939.19 ps</td><td class="n">1023.40 ps</td><td>a1 rising to S<sub>7</sub> falling, A = 09 → 0B, B = F5</td><td class="n">1138.61 ps</td></tr>
+      <tr><td>SIMD, mode 1</td><td class="n">564.71 ps</td><td class="n">595.74 ps</td><td>b1 falling to S<sub>3</sub> falling, A = FD, B = 0B → 09</td><td class="n">644.12 ps</td></tr>
+    </tbody>
+  </table></div>
+  <p class="why">The schematic numbers are the same as draft 2's, because the circuit is the same; only the layout differs. The worst path starts at a<sub>1</sub>, not at C<sub>in</sub>, so the brief's vector is again not the worst case. In mode 1 each half is a Part I adder on its own: 595.74 ps, close to Part I's 591.12 ps worst single-input delay.</p>
+  <div class="scroll"><table class="t" style="min-width:640px">
+    <thead><tr><th>Worst post-layout delay (ps)</th><th class="n">S0</th><th class="n">S1</th><th class="n">S2</th><th class="n">S3</th><th class="n">S4</th><th class="n">S5</th><th class="n">S6</th><th class="n">S7</th><th class="n">C8</th><th class="n">c4lo</th></tr></thead>
+    <tbody>
+      <tr><td>Baseline</td><td class="n">293.67</td><td class="n">357.08</td><td class="n">562.92</td><td class="n">586.10</td><td class="n">578.92</td><td class="n">873.84</td><td class="n">892.46</td><td class="n">892.73</td><td class="n">801.87</td><td class="n">—</td></tr>
+      <tr><td>SIMD, mode 0</td><td class="n">299.47</td><td class="n">364.30</td><td class="n">570.65</td><td class="n">595.84</td><td class="n">719.78</td><td class="n">1004.60</td><td class="n">1023.14</td><td class="n">1023.40</td><td class="n">930.66</td><td class="n">519.88</td></tr>
+      <tr><td>SIMD, mode 1</td><td class="n">299.47</td><td class="n">364.50</td><td class="n">570.65</td><td class="n">595.74</td><td class="n">299.69</td><td class="n">324.35</td><td class="n">561.02</td><td class="n">591.98</td><td class="n">482.72</td><td class="n">517.52</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Delay penalty of the gating cell</h3>
+  <div class="scroll"><table class="t" style="min-width:600px">
+    <thead><tr><th>C<sub>in</sub> → S<sub>7</sub>, A = 0xFF, B = 0x00</th><th class="n">Baseline</th><th class="n">SIMD, mode 0</th><th class="n">Penalty</th><th class="n">Draft 2 penalty</th></tr></thead>
+    <tbody>
+      <tr class="pick"><td>Rising, post-layout (the brief's case)</td><td class="n">674.83 ps</td><td class="n">809.37 ps</td><td class="n">+134.54 ps, 19.94%</td><td class="n">+146.48 ps, 18.65%</td></tr>
+      <tr><td>Falling, post-layout</td><td class="n">630.83 ps</td><td class="n">780.80 ps</td><td class="n">+149.97 ps, 23.77%</td><td class="n">+170.48 ps, 23.53%</td></tr>
+      <tr><td>Rising, schematic</td><td class="n">617.88 ps</td><td class="n">717.65 ps</td><td class="n">+99.77 ps, 16.15%</td><td class="n">same</td></tr>
+      <tr><td>Falling, schematic</td><td class="n">573.43 ps</td><td class="n">695.06 ps</td><td class="n">+121.63 ps, 21.21%</td><td class="n">same</td></tr>
+      <tr><td>Worst case, post-layout</td><td class="n">892.73 ps</td><td class="n">1023.40 ps</td><td class="n">+130.67 ps, 14.64%</td><td class="n">+147.34 ps, 14.86%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="concept"><b class="tag">How the penalty compares with the gate's own delay</b>
+    <p>After layout the gate alone takes 83.51 ps rising and 93.85 ps falling, so it is most of the 134.54 / 149.97 ps penalty. Extracted carry nets in draft 5: in the baseline, the wire from CLA0's carry-out to CLA1's carry-in carries 4.82 fF. In the SIMD design, c4lo (CLA0's carry-out, also an output) carries 11.08 fF and the gate's output wire into CLA1 3.27 fF. How the remaining 51 ps (rising) and 56 ps (falling) split between this wire and the gate's input load on c4lo was not separated.</p>
+  </div>
+  <figure>
+    <img src="img/d5p2_waves.png" alt="Post-layout waveforms of the brief's vector for the baseline and SIMD adders: C-in, CLA0's carry-out, CLA1's carry-in, S7 and C8" loading="lazy">
+    <figcaption>The brief's vector after layout, draft 5. The SIMD carry into CLA1 (blue) lags the baseline's (grey) by the gate's delay, and S<sub>7</sub> and C<sub>8</sub> lag by about the same amount. In mode 1 (red) the carry stops at CLA0, so CLA1's carry-in and S<sub>7</sub> stay put.</figcaption>
+  </figure>
+  <h3>f<sub>max</sub>, power and EDP</h3>
+  <div class="scroll"><table class="t" style="min-width:600px">
+    <thead><tr><th>Measure</th><th class="n">Baseline</th><th class="n">SIMD, mode 0</th><th class="n">SIMD, mode 1</th></tr></thead>
+    <tbody>
+      <tr><td>Course-formula f<sub>max</sub></td><td class="n">1.023 GHz</td><td class="n">0.902 GHz</td><td class="n">1.469 GHz</td></tr>
+      <tr><td>Wrong outputs at that clock, 10 cycles</td><td class="n">1</td><td class="n">1</td><td class="n">7</td></tr>
+      <tr class="pick"><td>Power, 10 cycles at 1300 ps</td><td class="n">1648.6 µW</td><td class="n">1664.1 µW</td><td class="n">1568.3 µW</td></tr>
+      <tr><td>Power, 200 vectors at 1300 ps</td><td class="n">1795.4 µW</td><td class="n">1825.8 µW</td><td class="n">1675.5 µW</td></tr>
+      <tr><td>EDP, P × t<sub>pd,max</sub>²</td><td class="n">1.31 × 10⁻²¹ J·s</td><td class="n">1.74 × 10⁻²¹ J·s</td><td class="n">0.56 × 10⁻²¹ J·s</td></tr>
+      <tr><td>Transistors</td><td class="n">356</td><td class="n">364</td><td class="n">364</td></tr>
+      <tr><td>Area</td><td class="n">23,170.2 µm²</td><td class="n">25,483.1 µm²</td><td class="n">25,483.1 µm²</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Power penalty:</b> +0.94% over 10 cycles, +1.69% over 200 vectors (draft 2: +1.05% and +1.65%).</li>
+    <li><b>EDP penalty:</b> +32.7%. Delay enters squared, so the 14.64% worst-case delay penalty dominates it.</li>
+    <li><b>Mode 1</b> draws the least: CLA1's carry-in is held at 0, so carry changes in CLA0 no longer reach CLA1.</li>
+    <li><b>Why 1300 ps:</b> at the course-formula clocks some multi-input additions did not settle (table above), so all three powers are taken at the shortest clock where every case settles on the same 200 random additions.</li>
+  </ul>
+  <p class="back"><a href="#contents">Back to contents</a></p>
+</section>
+
+
+<section id="registered">
+  <h2><span class="num">07a</span>Registered versions</h2>
+  <p>To time Part II the way Part I is timed, both 8-bit adders are also built with the Part I flip-flop (draft 5: the unit TSPC). The flip-flops go on A<sub>7..0</sub>, B<sub>7..0</sub> and C<sub>in</sub> at the inputs and on S<sub>7..0</sub> and C<sub>8</sub> at the outputs. Draft 5's SIMD design adds two more:</p>
+  <ul>
+    <li><b>SIMD_MODE,</b> so a mode change takes effect on a clock edge together with its data.</li>
+    <li><b>CLA0's carry-out (C<sub>4</sub>),</b> which is the lower result's carry in dual mode. This flip-flop only taps the signal: the carry into CLA1 still goes straight through the gating cell in the same cycle.</li>
+  </ul>
+  <p>That is 28 flip-flops for the SIMD design and 26 for the baseline. An 8-bit add still finishes in one clock cycle.</p>
+  <ol class="steps">
+    <li><b>Registered 4-bit adder, one cell.</b><p>Each bit-slice row of <code>cla4</code> gains its own flip-flops, exactly as in Part I: FF a<sub>i</sub>, FF b<sub>i</sub> at the left, FF s<sub>i</sub> at the right. The result, <code>reg_cla4</code> (1287 × 1466 λ), is again one cell placed twice.</p></li>
+    <li><b>Small rows for the rest.</b><p>A row with the C<sub>in</sub> flip-flop below CLA0, a row with the C<sub>8</sub> flip-flop above CLA1, and in the SIMD design the gating row also holds the SIMD_MODE and C<sub>4</sub> flip-flops.</p></li>
+    <li><b>Clock to each block.</b><p>Each block (each bit slice and each small row) has its own clock pin, and no clock is routed between blocks: the clock is supplied to every block from outside. The post-layout netlists used for timing leave out the clock wiring's capacitance, so no clock-network delay is in the numbers. In simulation every clock pin is driven by one 8× inverter on the test bench's own supply.</p></li>
+    <li><b>Clocked test.</b><p>264 additions per case: the brief's carry vector, the 30 slowest changes from that case's delay search and 200 random ones. Each sum must be at the output flip-flops two clock edges after its input. Bisection to 5 ps finds the shortest clock with no wrong output. On the extracted netlists, every period from that limit to 40 ps above it is then run again in 5 ps steps.</p></li>
+  </ol>
+  <figure>
+    <img src="img/d5p2_reg_simd8_cells.png" alt="MAGIC window of the registered SIMD adder in cell view: the Cin flip-flop row, reg_cla4 as cla0, the registered gating row, reg_cla4 as cla1 and the C8 flip-flop row, stacked" loading="lazy">
+    <figcaption>Registered SIMD adder, draft 5, cell view: 1371 × 3814 λ, 42,354.9 µm², DRC 0 as built and flattened, LVS match on 672 devices and 391 nets. The registered baseline is 1371 × 3514 λ, 39,023.3 µm², 642 devices.</figcaption>
+  </figure>
+  <figure class="narrow">
+    <img src="img/d5p2_reg_gate.png" alt="MAGIC window of the registered gating row: SIMD_MODE flip-flop, mode inverter, NAND2, inverter and the carry-out flip-flop" loading="lazy">
+    <figcaption>The registered gating row: SIMD_MODE flip-flop, the gating cell, and the flip-flop on CLA0's carry-out. 390 × 255 λ, 30 devices.</figcaption>
+  </figure>
+  <div class="concept"><b class="tag">Draft 7 registered re-run (final results)</b>
+    <p>With the optimised 30λ TSPC flip-flop and per-row clock pins (<code>reg_freq.json</code>, <code>reg_variant.json</code>), the post-layout registered limits improve to <b>1250.0 ps</b> (<code>reg_base8</code>, 4702.7 µW at limit), <b>1390.6 ps</b> (<code>reg_simd8</code> mode 0, 4456.0 µW), and <b>921.9 ps</b> (<code>reg_simd8</code> mode 1, 5892.8 µW). At a common 1390.6 ps clock, <code>reg_simd8</code> mode 0 draws 4456.1 µW against 4234.9 µW for <code>reg_base8</code> (+5.22%). Leaving out the <code>SIMD_MODE</code> flip-flop (<code>reg_simdnm8</code>, 661 transistors) runs at <b>1386.7 ps</b> (mode 0) / <b>921.9 ps</b> (mode 1) and draws 4360.4 µW at 1390.6 ps. The table below keeps the earlier draft 5 bit-slice run alongside draft 2 for comparison.</p>
+  </div>
+  <div class="scroll"><table class="t" style="min-width:600px">
+    <thead><tr><th>Shortest working clock (draft 5)</th><th class="n">Schematic</th><th class="n">Post-layout</th><th class="n">f<sub>max</sub>, post-layout</th><th class="n">Draft 2 post</th></tr></thead>
+    <tbody>
+      <tr><td>Registered baseline</td><td class="n">1117.2 ps</td><td class="n">1195.3 ps</td><td class="n">0.837 GHz</td><td class="n">1269.5 ps</td></tr>
+      <tr class="pick"><td>Registered SIMD, mode 0</td><td class="n">1230.5 ps</td><td class="n">1304.7 ps</td><td class="n">0.766 GHz</td><td class="n">1367.2 ps</td></tr>
+      <tr><td>Registered SIMD, mode 1</td><td class="n">886.7 ps</td><td class="n">929.7 ps</td><td class="n">1.076 GHz</td><td class="n">868.3 ps</td></tr>
+    </tbody>
+  </table></div>
+  <p>The 5 ps grid re-run gave 0 wrong outputs at every period from each post-layout limit to 40 ps above it, for all three cases.</p>
+  <div class="scroll"><table class="t" style="min-width:460px">
+    <thead><tr><th>At a common 1304.7 ps clock, post-layout, flip-flops included</th><th class="n">Wrong outputs</th><th class="n">Power</th></tr></thead>
+    <tbody>
+      <tr><td>Registered baseline</td><td class="n">0</td><td class="n">4239.8 µW</td></tr>
+      <tr><td>Registered SIMD, mode 0</td><td class="n">0</td><td class="n">4507.7 µW</td></tr>
+      <tr><td>Registered SIMD, mode 1</td><td class="n">0</td><td class="n">4041.9 µW</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Clock:</b> with registers, 8-bit mode needs a 9.2% longer clock than the baseline (draft 2: 7.7%).</li>
+    <li><b>Power:</b> it costs 6.32% more power with the flip-flops counted (draft 2: 1.53%).</li>
+    <li><b>Mode 1:</b> the registered adder runs at 1.076 GHz, close to the Part I circuit's 1.092 GHz.</li>
+  </ul>
+  <div class="careful"><b>Be careful in the viva</b>
+    <p>The registered power penalty (6.32%) is larger than the adder-only one (0.94%) because the registered SIMD adder has two flip-flops the baseline lacks, SIMD_MODE and C<sub>4</sub>, and both are clocked every cycle. Draft 2 registered neither. How much each flip-flop contributes was not measured. The brief's power penalty is the adder-only figure in <a href="#results">07</a>.</p>
+  </div>
+  <details><summary>Draft 2's registered versions</summary>
+    <p>Draft 2 had 26 flip-flops in both designs (SIMD_MODE and C<sub>4</sub> not registered), the optimised TSPC, and each half laid out flat in five rows, the two halves side by side.</p>
+  <figure>
+    <img src="img/p2_magic_reg_simd8.png" alt="MAGIC layout of the registered SIMD 8-bit adder" loading="lazy">
+    <figcaption>Registered SIMD adder: 2051 × 1008 λ, 16,746.0 µm², 650 transistors, DRC 0, LVS match on 650 devices and 377 nets. The registered baseline is 1874 × 1008 λ, 15,300.8 µm², 642 transistors.</figcaption>
+  </figure>
+  <div class="scroll"><table class="t" style="min-width:560px">
+    <thead><tr><th>Shortest working clock</th><th class="n">Schematic</th><th class="n">Post-layout</th><th class="n">f<sub>max</sub>, post-layout</th></tr></thead>
+    <tbody>
+      <tr><td>Registered baseline</td><td class="n">1035.2 ps</td><td class="n">1269.5 ps</td><td class="n">0.788 GHz</td></tr>
+      <tr class="pick"><td>Registered SIMD, mode 0</td><td class="n">1121.1 ps</td><td class="n">1367.2 ps</td><td class="n">0.731 GHz</td></tr>
+      <tr><td>Registered SIMD, mode 1</td><td class="n">765.6 ps</td><td class="n">868.3 ps</td><td class="n">1.152 GHz</td></tr>
+    </tbody>
+  </table></div>
+  <div class="careful"><b>Be careful in the viva</b>
+    <p>In mode 1 the bisection stopped at 863.3 ps, but the grid re-run at 863.3 ps gave one wrong output, so 868.3 ps is the limit. Every period from there to 903.3 ps passed.</p>
+  </div>
+  <div class="scroll"><table class="t" style="min-width:460px">
+    <thead><tr><th>At a common 1367.2 ps clock, post-layout</th><th class="n">Wrong outputs</th><th class="n">Power</th></tr></thead>
+    <tbody>
+      <tr><td>Registered baseline</td><td class="n">0</td><td class="n">4208.6 µW</td></tr>
+      <tr><td>Registered SIMD, mode 0</td><td class="n">0</td><td class="n">4273.0 µW</td></tr>
+      <tr><td>Registered SIMD, mode 1</td><td class="n">0</td><td class="n">3860.5 µW</td></tr>
+    </tbody>
+  </table></div>
+  <p>With registers, 8-bit mode needs a 7.7% longer clock than the baseline, and costs 1.53% more power. In mode 1 the registered adder runs at 1.152 GHz, close to the Part I circuit's 1.102 GHz.</p>
+  </details>
+  <p class="back"><a href="#contents">Back to contents</a></p>
+</section>
+
+<section id="drafts">
+  <h2><span class="num">07b</span>Draft 1 against draft 2</h2>
+  <p>Part II changed only through its parts: the Part I adder now has TG6 sums (178 transistors instead of 194), and the flip-flop used by the f<sub>max</sub> formula is the optimised TSPC. The gating cell, the layout method and the measurement method are the same. Draft 2 adds the registered versions.</p>
+  <div class="scroll"><table class="t" style="min-width:560px">
+    <thead><tr><th>Post-layout</th><th class="n">Draft 1</th><th class="n">Draft 2</th></tr></thead>
+    <tbody>
+      <tr><td>Worst delay, baseline</td><td class="n was">1068.28 ps</td><td class="n now">991.27 ps</td></tr>
+      <tr class="pick"><td>Worst delay, SIMD mode 0</td><td class="n was">1169.38 ps</td><td class="n now">1138.61 ps</td></tr>
+      <tr><td>Worst delay, SIMD mode 1</td><td class="n was">684.68 ps</td><td class="n now">644.12 ps</td></tr>
+      <tr><td>Delay penalty, rising</td><td class="n">+104.73 ps, 12.11%</td><td class="n">+146.48 ps, 18.65%</td></tr>
+      <tr><td>Delay penalty, falling</td><td class="n">17.58%</td><td class="n">23.53%</td></tr>
+      <tr><td>Power penalty, 10 cycles</td><td class="n">1.14% at 1450 ps</td><td class="n">1.05% at 1400 ps</td></tr>
+      <tr><td>Transistors, baseline / SIMD</td><td class="n">388 / 396</td><td class="n">356 / 364</td></tr>
+      <tr><td>Area, baseline / SIMD</td><td class="n">6898.0 / 7885.8 µm²</td><td class="n">6507.5 / 7439.4 µm²</td></tr>
+      <tr><td>Registered versions</td><td class="n">not built</td><td class="n">built, clocked to 1367.2 ps in 8-bit mode</td></tr>
+    </tbody>
+  </table></div>
+  <p class="why">Every delay dropped, because each half is the faster TG6 adder. The penalty grew in both picoseconds and percent although the gating cell is the same: the baseline sped up more than the SIMD path did. Why the SIMD path gained less was not separated.</p>
+  <p class="back"><a href="#contents">Back to contents</a></p>
+</section>
+
+<section id="scratch">
+  <h2><span class="num">08</span>Doing Part II from scratch</h2>
+  <p>In the final repository, Part II's layouts live in <code>8-bit-SIMD-Reconfigurable-Adder/MAGIC/</code>, extracted and schematic netlists in <code>8-bit-SIMD-Reconfigurable-Adder/NGSPICE/</code>, and the experiment runners in <code>8-bit-SIMD-Reconfigurable-Adder/MAGIC/generator/</code> (<code>run_measure.sh</code>, <code>run_reg.sh</code>, and <code>simd.py</code>).</p>
+  <ol class="steps">
+    <li><b>Freeze the Part I adder.</b><p>Use its final netlist and layout unchanged, so Part II measures only what Part II adds.</p></li>
+    <li><b>Write both netlists.</b><p>The baseline, and the SIMD adder with its gating cell. Check both modes logically before any timing.</p></li>
+    <li><b>Size the gating cell on the whole adder.</b><p>Sweep sizes on the brief's vector in mode 0, never on the cell alone, because the cell loads CLA0's carry-out.</p></li>
+    <li><b>Lay out two instances, not one flat circuit.</b><p>Place the Part I adder cell twice with the carry-gating row between them, DRC 0 and LVS match on <code>simd8</code>, <code>base8</code>, and all registered variants.</p></li>
+    <li><b>Search for the worst case in every mode.</b><p>Run <code>./run_measure.sh</code> to cover every path across the block boundary (<code>simd.py search</code>). Expect the worst path not to be the brief's vector.</p></li>
+    <li><b>Measure the brief's vector on both edges.</b><p>Report the rising edge as asked, and the falling edge too, because its penalty is larger (<code>simd.py penalty</code>).</p></li>
+    <li><b>Pick one power clock that all designs survive.</b><p>Find the shortest clock where every case settles on 200 random vectors (<code>simd.py settle</code>), then compare power and EDP (<code>simd.py power</code>).</p></li>
+    <li><b>Test the registered circuits.</b><p>Run <code>./run_reg.sh</code> for <code>reg_base8</code>, <code>reg_simd8</code>, and <code>reg_simdnm8</code> (results saved to <code>results/reg_freq.json</code> and <code>results/reg_variant.json</code>).</p></li>
+  </ol>
+  <p class="back"><a href="#contents">Back to contents</a></p>
+</section>
+
+<section id="open">
+  <h2><span class="num">09</span>Open items and limits</h2>
+  <ul>
+    <li><b>Flip-flops in Part II.</b> The brief's figures are combinational, and the course f<sub>max</sub> formula uses the Part I flip-flop. Draft 2 adds registered versions too (<a href="#registered">07a</a>), so both readings are covered. Which one the TAs expect is still to be confirmed.</li>
+    <li><b>Single-input worst case.</b> The plain adders' search changes one input at a time. Multi-input changes are slower, which is why power uses a 1400 ps clock; the registered test includes random multi-input vectors.</li>
+    <li><b>Wire resistance</b> is not extracted, as in Part I: MAGIC's resistance extraction crashed.</li>
+    <li><b>Mode switching</b> is not timed. SIMD_MODE is treated as a static control.</li>
+    <li><b>Area</b> is the top-level bounding box, including gaps, the metal 5 channels and the power buses.</li>
+  </ul>
+  <p class="back"><a href="#contents">Back to contents</a></p>
+</section>
+
+<section id="viva">
+  <h2><span class="num">10</span>Viva questions, short answers</h2>
+  <dl class="qa">
+    <dt>Why a NAND2 and an inverter, not a single gate?</dt><dd>The gate must compute c4lo AND NOT SIMD_MODE. The Part I adder brings out only the active-high carry, so an AND is needed: NAND2 then inverter. The mode inverter is off the timing path.</dd>
+    <dt>Why is the gating cell small?</dt><dd>Every gate in the design is at unit size. A larger NAND2 also loads CLA0's carry-out, which is on the critical path. The sweep found NAND2 × 1 with an × 1.5 inverter fastest, 703.07 ps, against 717.65 ps at unit size, a 14.6 ps difference.</dd>
+    <dt>Why is the penalty larger than the gate's delay?</dt><dd>The gate alone takes 91.41 ps rising after layout, but the rising penalty is 146.48 ps. In the SIMD design the carry also crosses the gate's output wire, 12.49 fF, into CLA1. The split between wire and gate was not measured.</dd>
+    <dt>Why is the falling penalty larger?</dt><dd>Measured: +170.48 ps against +146.48 ps. Part of it is the gate itself, which is slower falling than rising: 102.48 against 91.41 ps after layout. The rest was not separated.</dd>
+    <dt>Why is power measured at 1400 ps, not at f<sub>max</sub>?</dt><dd>At each design's course-formula f<sub>max</sub>, random multi-input vectors gave wrong outputs. 1400 ps is the shortest clock where all three settle on 200 random vectors.</dd>
+    <dt>Is the brief's vector the worst case?</dt><dd>No. The worst post-layout path is a<sub>1</sub> to S<sub>7</sub>, 1138.61 ps in mode 0, against 931.99 ps for the brief's vector.</dd>
+    <dt>How fast is the registered 8-bit adder?</dt><dd>1367.2 ps (0.731 GHz) in 8-bit mode and 868.3 ps (1.152 GHz) in 4-bit mode, both checked by simulation after layout.</dd>
+    <dt>Why does mode 1 use less power?</dt><dd>CLA1's carry-in is held at 0, so carry changes in CLA0 no longer switch anything in CLA1.</dd>
+    <dt>Why lay out two instances instead of one flat circuit?</dt><dd>The flat layout ran out of routing tracks in the carry row, and the brief asks for two instances of the 4-bit adder anyway.</dd>
+  </dl>
+  <p style="margin-top:18px"><a href="fpga.html">Next: Part III · FPGA &amp; Verilog →</a></p>
+  <p class="back"><a href="#contents">Back to contents</a></p>
+</section>
+
+</div>
+<script>
+(function () {
+  // Every figure image gets a Zoom button. The viewer zooms with the buttons, the wheel or a pinch, and pans by dragging.
+  var box = document.createElement("div");
+  box.className = "zoom"; box.hidden = true;
+  box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Zoomed figure");
+  box.innerHTML = '<div class="zoom-bar"><button type="button" id="zoom-out" aria-label="Zoom out">−</button>' +
+    '<span id="zoom-pct">100%</span><button type="button" id="zoom-in" aria-label="Zoom in">+</button>' +
+    '<button type="button" id="zoom-fit">Fit</button><span class="zoom-tip">Drag to move. Scroll or pinch to zoom.</span>' +
+    '<button type="button" id="zoom-close">Close</button></div><div class="zoom-stage"><img alt=""></div>';
+  document.body.appendChild(box);
+  var stage = box.querySelector(".zoom-stage"), img = stage.querySelector("img"), pct = box.querySelector("#zoom-pct");
+  var s = 1, x = 0, y = 0, last = null, opener = null, pts = {}, pinch0 = 0, s0 = 1;
+  function draw() { img.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")"; pct.textContent = Math.round(s * 100) + "%"; }
+  function set(n) { s = Math.min(8, Math.max(1, n)); if (s === 1) { x = 0; y = 0; } draw(); }
+  function open(src, alt, from) { opener = from; img.src = src; img.alt = alt; s = 1; x = 0; y = 0; draw(); box.hidden = false; box.querySelector("#zoom-close").focus(); }
+  function close() { box.hidden = true; img.removeAttribute("src"); if (opener) opener.focus(); }
+  box.querySelector("#zoom-in").onclick = function () { set(s * 1.5); };
+  box.querySelector("#zoom-out").onclick = function () { set(s / 1.5); };
+  box.querySelector("#zoom-fit").onclick = function () { set(1); };
+  box.querySelector("#zoom-close").onclick = close;
+  box.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") close();
+    else if (e.key === "+" || e.key === "=") set(s * 1.5);
+    else if (e.key === "-") set(s / 1.5);
+  });
+  stage.addEventListener("wheel", function (e) { e.preventDefault(); set(s * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
+  stage.addEventListener("pointerdown", function (e) {
+    pts[e.pointerId] = [e.clientX, e.clientY]; stage.setPointerCapture(e.pointerId);
+    var k = Object.keys(pts);
+    if (k.length === 2) { var a = pts[k[0]], b = pts[k[1]]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); s0 = s; last = null; }
+    else { last = [e.clientX, e.clientY]; stage.classList.add("drag"); }
+  });
+  stage.addEventListener("pointermove", function (e) {
+    if (!pts[e.pointerId]) return;
+    pts[e.pointerId] = [e.clientX, e.clientY];
+    var k = Object.keys(pts);
+    if (k.length === 2 && pinch0) { var a = pts[k[0]], b = pts[k[1]]; set(s0 * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch0); return; }
+    if (last && s > 1) { x += e.clientX - last[0]; y += e.clientY - last[1]; draw(); }
+    last = [e.clientX, e.clientY];
+  });
+  function up(e) { delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinch0 = 0; last = null; stage.classList.remove("drag"); }
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  document.querySelectorAll("figure img").forEach(function (im) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "zoom-btn"; b.textContent = "Zoom";
+    b.setAttribute("aria-label", "Zoom: " + (im.alt || "figure"));
+    b.onclick = function () { open(im.currentSrc || im.src, im.alt, b); };
+    im.classList.add("zoomable");
+    im.addEventListener("click", function () { open(im.currentSrc || im.src, im.alt, b); });
+    im.parentNode.appendChild(b);
+  });
+})();
+
+</script>
+</body>
+</html>
