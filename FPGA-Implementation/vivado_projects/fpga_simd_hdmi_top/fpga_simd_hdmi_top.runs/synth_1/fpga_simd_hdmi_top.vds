@@ -1,0 +1,648 @@
+#-----------------------------------------------------------
+# Vivado v2019.2 (64-bit)
+# SW Build 2708876 on Wed Nov  6 21:40:23 MST 2019
+# IP Build 2700528 on Thu Nov  7 00:09:20 MST 2019
+# Start of session at: Sun Nov 29 20:58:31 2026
+# Process ID: 12088
+# Current directory: C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.runs/synth_1
+# Command line: vivado.exe -log fpga_simd_hdmi_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source fpga_simd_hdmi_top.tcl
+# Log file: C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.runs/synth_1/fpga_simd_hdmi_top.vds
+# Journal file: C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.runs/synth_1\vivado.jou
+#-----------------------------------------------------------
+source fpga_simd_hdmi_top.tcl -notrace
+Command: synth_design -top fpga_simd_hdmi_top -part xc7s50csga324-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7s50'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7s50'
+INFO: [Device 21-403] Loading part xc7s50csga324-1
+INFO: Launching helper process for spawning children vivado processes
+INFO: Helper process launched with PID 18680 
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 829.926 ; gain = 233.203
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'fpga_simd_hdmi_top' [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga_hdmi/fpga_simd_hdmi_top.v:2]
+	Parameter DIV_FAST bound to: 50 - type: integer 
+	Parameter DIV_SLOW bound to: 16000000 - type: integer 
+	Parameter DEB bound to: 1000000 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'board_ctrl' [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga/board_ctrl.v:2]
+	Parameter DIV_FAST bound to: 50 - type: integer 
+	Parameter DIV_SLOW bound to: 16000000 - type: integer 
+	Parameter DEB bound to: 1000000 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'board_ctrl' (1#1) [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga/board_ctrl.v:2]
+INFO: [Synth 8-6157] synthesizing module 'simd_adder8_reg' [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/simd_adder8_reg.v:2]
+INFO: [Synth 8-6157] synthesizing module 'simd_adder8' [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/simd_adder8.v:2]
+INFO: [Synth 8-6157] synthesizing module 'cla4' [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/cla4.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'cla4' (2#1) [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/cla4.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'simd_adder8' (3#1) [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/simd_adder8.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'simd_adder8_reg' (4#1) [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/simd_adder8_reg.v:2]
+INFO: [Synth 8-6157] synthesizing module 'hdmi_roll_scope' [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga_hdmi/hdmi_roll_scope.v:2]
+	Parameter PART bound to: 2 - type: integer 
+	Parameter TITLE1 bound to: KUSHWANTH_LANKA-2025102072-P3-II - type: string 
+	Parameter TITLE2S bound to: SIMD 8-BIT ADDER   ROLLING VIEW  - type: string 
+	Parameter TITLE2F bound to: SIMD 8-BIT ADDER   1 MHZ, STILL  - type: string 
+	Parameter ROLL_DIV bound to: 1000000 - type: integer 
+	Parameter TRIGB bound to: 29 - type: integer 
+	Parameter X0 bound to: 112 - type: integer 
+	Parameter X1 bound to: 624 - type: integer 
+	Parameter NR bound to: 9 - type: integer 
+	Parameter RH bound to: 28 - type: integer 
+	Parameter RY0 bound to: 66 - type: integer 
+	Parameter YH bound to: 5 - type: integer 
+	Parameter YL bound to: 22 - type: integer 
+	Parameter TY bound to: 3 - type: integer 
+	Parameter LBY bound to: 2 - type: integer 
+	Parameter FONT bound to: 6144'b000000000000000000000000011111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001110000000100000001000000010000000100000001000001110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001110000010000000100000001000000010000000100000001110000000000000000000000000000000000000000000011111000100000000100000000100000000100000000100011111000000000000000000000000000000000000000000000100000001000000010000000100000010100001000100010001000000000000000000000000000000000000000000010001000100010000101000000100000010100001000100010001000000000000000000000000000000000000000000001010000101010001010100010101000100010001000100010001000000000000000000000000000000000000000000000100000010100001000100010001000100010001000100010001000000000000000000000000000000000000000000001110000100010001000100010001000100010001000100010001000000000000000000000000000000000000000000000100000001000000010000000100000001000000010000011111000000000000000000000000000000000000000000011110000000010000000100001110000100000001000000001111000000000000000000000000000000000000000000010001000100100001010000011110000100010001000100011110000000000000000000000000000000000000000000001101000100100001010100010001000100010001000100001110000000000000000000000000000000000000000000010000000100000001000000011110000100010001000100011110000000000000000000000000000000000000000000001110000100010001000100010001000100010001000100001110000000000000000000000000000000000000000000010001000100010001001100010101000110010001000100010001000000000000000000000000000000000000000000010001000100010001000100010101000101010001101100010001000000000000000000000000000000000000000000011111000100000001000000010000000100000001000000010000000000000000000000000000000000000000000000010001000100100001010000011000000101000001001000010001000000000000000000000000000000000000000000001100000100100000001000000010000000100000001000000111000000000000000000000000000000000000000000001110000001000000010000000100000001000000010000001110000000000000000000000000000000000000000000010001000100010001000100011111000100010001000100010001000000000000000000000000000000000000000000001111000100010001000100010111000100000001000100001110000000000000000000000000000000000000000000010000000100000001000000011110000100000001000000011111000000000000000000000000000000000000000000011111000100000001000000011110000100000001000000011111000000000000000000000000000000000000000000011100000100100001000100010001000100010001001000011100000000000000000000000000000000000000000000001110000100010001000000010000000100000001000100001110000000000000000000000000000000000000000000011110000100010001000100011110000100010001000100011110000000000000000000000000000000000000000000010001000100010001000100011111000100010001000100001110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111100000000000111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011000000110000000000000011000000110000000000000000000000000000000000000000000000000000001100000000100000000100001111000100010001000100001110000000000000000000000000000000000000000000001110000100010001000100001110000100010001000100001110000000000000000000000000000000000000000000001000000010000000100000000100000000100000000100011111000000000000000000000000000000000000000000001110000100010001000100011110000100000000100000000110000000000000000000000000000000000000000000001110000100010000000100000001000111100001000000011111000000000000000000000000000000000000000000000010000000100001111100010010000010100000011000000010000000000000000000000000000000000000000000001110000100010000000100000010000001000000001000011111000000000000000000000000000000000000000000011111000010000000010000000010000000010001000100001110000000000000000000000000000000000000000000001110000001000000010000000100000001000000110000000100000000000000000000000000000000000000000000001110000100010001100100010101000100110001000100001110000000000000000000000000000000000000000000000000000100000000100000000100000000100000000100000000000000000000000000000000000000000000000000001100000011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111000000000000000000000000000000000000000000000000000000000000000000001000000001000000110000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000010000011111000001000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000001000000001000000010000000100000010000001000000000000000000000000000000000000000000000000010000001000000100000001000000010000000010000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 
+INFO: [Synth 8-6155] done synthesizing module 'hdmi_roll_scope' (5#1) [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga_hdmi/hdmi_roll_scope.v:2]
+INFO: [Synth 8-6157] synthesizing module 'hdmi_tx' [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga_hdmi/hdmi_tx.v:2]
+INFO: [Synth 8-6157] synthesizing module 'MMCME2_BASE' [C:/Xilinx/Vivado/2019.2/scripts/rt/data/unisim_comp.v:40060]
+	Parameter BANDWIDTH bound to: OPTIMIZED - type: string 
+	Parameter CLKFBOUT_MULT_F bound to: 10.000000 - type: double 
+	Parameter CLKFBOUT_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKIN1_PERIOD bound to: 10.000000 - type: double 
+	Parameter CLKOUT0_DIVIDE_F bound to: 8.000000 - type: double 
+	Parameter CLKOUT0_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT0_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT1_DIVIDE bound to: 40 - type: integer 
+	Parameter CLKOUT1_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT1_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT2_DIVIDE bound to: 1 - type: integer 
+	Parameter CLKOUT2_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT2_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT3_DIVIDE bound to: 1 - type: integer 
+	Parameter CLKOUT3_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT3_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT4_CASCADE bound to: FALSE - type: string 
+	Parameter CLKOUT4_DIVIDE bound to: 1 - type: integer 
+	Parameter CLKOUT4_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT4_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT5_DIVIDE bound to: 1 - type: integer 
+	Parameter CLKOUT5_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT5_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT6_DIVIDE bound to: 1 - type: integer 
+	Parameter CLKOUT6_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT6_PHASE bound to: 0.000000 - type: double 
+	Parameter DIVCLK_DIVIDE bound to: 1 - type: integer 
+	Parameter REF_JITTER1 bound to: 0.010000 - type: double 
+	Parameter STARTUP_WAIT bound to: FALSE - type: string 
+INFO: [Synth 8-6155] done synthesizing module 'MMCME2_BASE' (6#1) [C:/Xilinx/Vivado/2019.2/scripts/rt/data/unisim_comp.v:40060]
+INFO: [Synth 8-6157] synthesizing module 'BUFG' [C:/Xilinx/Vivado/2019.2/scripts/rt/data/unisim_comp.v:1075]
+INFO: [Synth 8-6155] done synthesizing module 'BUFG' (7#1) [C:/Xilinx/Vivado/2019.2/scripts/rt/data/unisim_comp.v:1075]
+INFO: [Synth 8-6157] synthesizing module 'tmds_enc' [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga_hdmi/tmds_enc.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'tmds_enc' (8#1) [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga_hdmi/tmds_enc.v:2]
+INFO: [Synth 8-6157] synthesizing module 'tmds_ser' [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga_hdmi/hdmi_tx.v:55]
+INFO: [Synth 8-6157] synthesizing module 'OSERDESE2' [C:/Xilinx/Vivado/2019.2/scripts/rt/data/unisim_comp.v:50288]
+	Parameter DATA_RATE_OQ bound to: DDR - type: string 
+	Parameter DATA_RATE_TQ bound to: SDR - type: string 
+	Parameter DATA_WIDTH bound to: 10 - type: integer 
+	Parameter INIT_OQ bound to: 1'b0 
+	Parameter INIT_TQ bound to: 1'b0 
+	Parameter IS_CLKDIV_INVERTED bound to: 1'b0 
+	Parameter IS_CLK_INVERTED bound to: 1'b0 
+	Parameter IS_D1_INVERTED bound to: 1'b0 
+	Parameter IS_D2_INVERTED bound to: 1'b0 
+	Parameter IS_D3_INVERTED bound to: 1'b0 
+	Parameter IS_D4_INVERTED bound to: 1'b0 
+	Parameter IS_D5_INVERTED bound to: 1'b0 
+	Parameter IS_D6_INVERTED bound to: 1'b0 
+	Parameter IS_D7_INVERTED bound to: 1'b0 
+	Parameter IS_D8_INVERTED bound to: 1'b0 
+	Parameter IS_T1_INVERTED bound to: 1'b0 
+	Parameter IS_T2_INVERTED bound to: 1'b0 
+	Parameter IS_T3_INVERTED bound to: 1'b0 
+	Parameter IS_T4_INVERTED bound to: 1'b0 
+	Parameter SERDES_MODE bound to: MASTER - type: string 
+	Parameter SRVAL_OQ bound to: 1'b0 
+	Parameter SRVAL_TQ bound to: 1'b0 
+	Parameter TBYTE_CTL bound to: FALSE - type: string 
+	Parameter TBYTE_SRC bound to: FALSE - type: string 
+	Parameter TRISTATE_WIDTH bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'OSERDESE2' (9#1) [C:/Xilinx/Vivado/2019.2/scripts/rt/data/unisim_comp.v:50288]
+INFO: [Synth 8-6157] synthesizing module 'OSERDESE2__parameterized0' [C:/Xilinx/Vivado/2019.2/scripts/rt/data/unisim_comp.v:50288]
+	Parameter DATA_RATE_OQ bound to: DDR - type: string 
+	Parameter DATA_RATE_TQ bound to: SDR - type: string 
+	Parameter DATA_WIDTH bound to: 10 - type: integer 
+	Parameter INIT_OQ bound to: 1'b0 
+	Parameter INIT_TQ bound to: 1'b0 
+	Parameter IS_CLKDIV_INVERTED bound to: 1'b0 
+	Parameter IS_CLK_INVERTED bound to: 1'b0 
+	Parameter IS_D1_INVERTED bound to: 1'b0 
+	Parameter IS_D2_INVERTED bound to: 1'b0 
+	Parameter IS_D3_INVERTED bound to: 1'b0 
+	Parameter IS_D4_INVERTED bound to: 1'b0 
+	Parameter IS_D5_INVERTED bound to: 1'b0 
+	Parameter IS_D6_INVERTED bound to: 1'b0 
+	Parameter IS_D7_INVERTED bound to: 1'b0 
+	Parameter IS_D8_INVERTED bound to: 1'b0 
+	Parameter IS_T1_INVERTED bound to: 1'b0 
+	Parameter IS_T2_INVERTED bound to: 1'b0 
+	Parameter IS_T3_INVERTED bound to: 1'b0 
+	Parameter IS_T4_INVERTED bound to: 1'b0 
+	Parameter SERDES_MODE bound to: SLAVE - type: string 
+	Parameter SRVAL_OQ bound to: 1'b0 
+	Parameter SRVAL_TQ bound to: 1'b0 
+	Parameter TBYTE_CTL bound to: FALSE - type: string 
+	Parameter TBYTE_SRC bound to: FALSE - type: string 
+	Parameter TRISTATE_WIDTH bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'OSERDESE2__parameterized0' (9#1) [C:/Xilinx/Vivado/2019.2/scripts/rt/data/unisim_comp.v:50288]
+INFO: [Synth 8-6157] synthesizing module 'OBUFDS' [C:/Xilinx/Vivado/2019.2/scripts/rt/data/unisim_comp.v:46225]
+	Parameter CAPACITANCE bound to: DONT_CARE - type: string 
+	Parameter IOSTANDARD bound to: TMDS_33 - type: string 
+	Parameter SLEW bound to: SLOW - type: string 
+INFO: [Synth 8-6155] done synthesizing module 'OBUFDS' (10#1) [C:/Xilinx/Vivado/2019.2/scripts/rt/data/unisim_comp.v:46225]
+INFO: [Synth 8-6155] done synthesizing module 'tmds_ser' (11#1) [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga_hdmi/hdmi_tx.v:55]
+INFO: [Synth 8-6155] done synthesizing module 'hdmi_tx' (12#1) [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga_hdmi/hdmi_tx.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'fpga_simd_hdmi_top' (13#1) [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga_hdmi/fpga_simd_hdmi_top.v:2]
+WARNING: [Synth 8-3917] design fpga_simd_hdmi_top has port led[11] driven by constant 0
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 903.867 ; gain = 307.145
+---------------------------------------------------------------------------------
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 903.867 ; gain = 307.145
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 903.867 ; gain = 307.145
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.050 . Memory (MB): peak = 903.867 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 5 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/constrs_1/imports/fpga_hdmi/boolean_hdmi.xdc]
+Finished Parsing XDC File [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/constrs_1/imports/fpga_hdmi/boolean_hdmi.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/constrs_1/imports/fpga_hdmi/boolean_hdmi.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/fpga_simd_hdmi_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/fpga_simd_hdmi_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+INFO: [Timing 38-2] Deriving generated clocks
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 995.332 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1 instances were transformed.
+  MMCME2_BASE => MMCME2_ADV: 1 instance 
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 995.332 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 995.332 ; gain = 398.609
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7s50csga324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 995.332 ; gain = 398.609
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 995.332 ; gain = 398.609
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3936] Found unconnected internal register 'e_out_reg' and it is trimmed from '32' to '31' bits. [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga_hdmi/hdmi_roll_scope.v:78]
+WARNING: [Synth 8-3936] Found unconnected internal register 'e_mid_reg' and it is trimmed from '32' to '27' bits. [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga_hdmi/hdmi_roll_scope.v:77]
+WARNING: [Synth 8-3936] Found unconnected internal register 'e_in_reg' and it is trimmed from '32' to '26' bits. [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga_hdmi/hdmi_roll_scope.v:76]
+INFO: [Synth 8-5544] ROM "rcol" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "kind" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "rname" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "src" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "shk" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5818] HDL ADVISOR - The operator resource <adder> is shared. To prevent sharing consider applying a KEEP on the output of the operator [C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.srcs/sources_1/imports/src/fpga_hdmi/tmds_enc.v:38]
+INFO: [Synth 8-3971] The signal "hdmi_roll_scope:/hist_reg" was recognized as a true dual port RAM template.
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 995.332 ; gain = 398.609
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     32 Bit       Adders := 9     
+	   2 Input     20 Bit       Adders := 2     
+	   2 Input     18 Bit       Adders := 1     
+	   2 Input     10 Bit       Adders := 10    
+	   3 Input     10 Bit       Adders := 1     
+	   2 Input      7 Bit       Adders := 11    
+	   3 Input      6 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 1     
+	   2 Input      5 Bit       Adders := 15    
+	   3 Input      5 Bit       Adders := 3     
+	   5 Input      5 Bit       Adders := 6     
+	   4 Input      5 Bit       Adders := 3     
+	   2 Input      4 Bit       Adders := 6     
+	   8 Input      4 Bit       Adders := 6     
+	   2 Input      2 Bit       Adders := 2     
++---XORs : 
+	   2 Input      4 Bit         XORs := 2     
+	   2 Input      1 Bit         XORs := 29    
++---Registers : 
+	               32 Bit    Registers := 2     
+	               31 Bit    Registers := 1     
+	               27 Bit    Registers := 1     
+	               26 Bit    Registers := 1     
+	               24 Bit    Registers := 1     
+	               20 Bit    Registers := 2     
+	               18 Bit    Registers := 2     
+	               10 Bit    Registers := 11    
+	                8 Bit    Registers := 3     
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 2     
+	                5 Bit    Registers := 12    
+	                4 Bit    Registers := 1     
+	                3 Bit    Registers := 1     
+	                2 Bit    Registers := 4     
+	                1 Bit    Registers := 16    
++---RAMs : 
+	             1024 Bit         RAMs := 1     
++---Muxes : 
+	   2 Input     47 Bit        Muxes := 1     
+	   8 Input     47 Bit        Muxes := 1     
+	   2 Input     24 Bit        Muxes := 6     
+	   8 Input     24 Bit        Muxes := 1     
+	   3 Input     22 Bit        Muxes := 1     
+	   2 Input     20 Bit        Muxes := 2     
+	   2 Input     18 Bit        Muxes := 3     
+	   8 Input     17 Bit        Muxes := 1     
+	   5 Input     10 Bit        Muxes := 3     
+	   2 Input     10 Bit        Muxes := 6     
+	   2 Input      8 Bit        Muxes := 8     
+	   2 Input      7 Bit        Muxes := 14    
+	   3 Input      7 Bit        Muxes := 1     
+	  12 Input      7 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 15    
+	  14 Input      6 Bit        Muxes := 1     
+	  21 Input      6 Bit        Muxes := 1     
+	   2 Input      5 Bit        Muxes := 18    
+	   8 Input      5 Bit        Muxes := 1     
+	   2 Input      4 Bit        Muxes := 6     
+	   2 Input      3 Bit        Muxes := 1     
+	   4 Input      3 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 4     
+	   8 Input      2 Bit        Muxes := 2     
+	   2 Input      1 Bit        Muxes := 28    
+	  10 Input      1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Hierarchical Component Statistics 
+---------------------------------------------------------------------------------
+Hierarchical RTL Component report 
+Module fpga_simd_hdmi_top 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     18 Bit       Adders := 1     
+	   3 Input      5 Bit       Adders := 2     
+	   2 Input      4 Bit       Adders := 1     
+	   2 Input      2 Bit       Adders := 1     
++---Registers : 
+	               18 Bit    Registers := 2     
+	               10 Bit    Registers := 2     
+	                2 Bit    Registers := 3     
+	                1 Bit    Registers := 2     
++---Muxes : 
+	   2 Input     18 Bit        Muxes := 3     
+	   8 Input     17 Bit        Muxes := 1     
+	   4 Input      3 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 1     
+Module board_ctrl 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     32 Bit       Adders := 1     
+	   2 Input     20 Bit       Adders := 1     
+	   2 Input      2 Bit       Adders := 1     
++---Registers : 
+	               20 Bit    Registers := 1     
+	                3 Bit    Registers := 1     
+	                2 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input     24 Bit        Muxes := 1     
+	   2 Input     20 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 1     
+Module cla4 
+Detailed RTL Component Info : 
++---XORs : 
+	   2 Input      4 Bit         XORs := 1     
+	   2 Input      1 Bit         XORs := 4     
+Module simd_adder8_reg 
+Detailed RTL Component Info : 
++---Registers : 
+	                8 Bit    Registers := 3     
+	                1 Bit    Registers := 4     
+Module hdmi_roll_scope 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     32 Bit       Adders := 8     
+	   2 Input     20 Bit       Adders := 1     
+	   2 Input     10 Bit       Adders := 10    
+	   3 Input     10 Bit       Adders := 1     
+	   2 Input      7 Bit       Adders := 11    
+	   3 Input      6 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 1     
+	   2 Input      5 Bit       Adders := 15    
+	   3 Input      5 Bit       Adders := 1     
+	   2 Input      4 Bit       Adders := 2     
++---Registers : 
+	               32 Bit    Registers := 2     
+	               31 Bit    Registers := 1     
+	               27 Bit    Registers := 1     
+	               26 Bit    Registers := 1     
+	               24 Bit    Registers := 1     
+	               20 Bit    Registers := 1     
+	               10 Bit    Registers := 6     
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 2     
+	                5 Bit    Registers := 9     
+	                1 Bit    Registers := 7     
++---RAMs : 
+	             1024 Bit         RAMs := 1     
++---Muxes : 
+	   2 Input     47 Bit        Muxes := 1     
+	   8 Input     47 Bit        Muxes := 1     
+	   2 Input     24 Bit        Muxes := 5     
+	   8 Input     24 Bit        Muxes := 1     
+	   3 Input     22 Bit        Muxes := 1     
+	   2 Input     20 Bit        Muxes := 1     
+	   2 Input      8 Bit        Muxes := 5     
+	   2 Input      7 Bit        Muxes := 14    
+	   3 Input      7 Bit        Muxes := 1     
+	  12 Input      7 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 15    
+	  14 Input      6 Bit        Muxes := 1     
+	  21 Input      6 Bit        Muxes := 1     
+	   2 Input      5 Bit        Muxes := 6     
+	   8 Input      5 Bit        Muxes := 1     
+	   2 Input      4 Bit        Muxes := 6     
+	   2 Input      3 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 2     
+	   8 Input      2 Bit        Muxes := 2     
+	   2 Input      1 Bit        Muxes := 6     
+	  10 Input      1 Bit        Muxes := 1     
+Module tmds_enc 
+Detailed RTL Component Info : 
++---Adders : 
+	   5 Input      5 Bit       Adders := 2     
+	   4 Input      5 Bit       Adders := 1     
+	   8 Input      4 Bit       Adders := 2     
+	   2 Input      4 Bit       Adders := 1     
++---XORs : 
+	   2 Input      1 Bit         XORs := 7     
++---Registers : 
+	               10 Bit    Registers := 1     
+	                5 Bit    Registers := 1     
++---Muxes : 
+	   5 Input     10 Bit        Muxes := 1     
+	   2 Input     10 Bit        Muxes := 2     
+	   2 Input      8 Bit        Muxes := 1     
+	   2 Input      5 Bit        Muxes := 4     
+	   2 Input      1 Bit        Muxes := 7     
+Module hdmi_tx 
+Detailed RTL Component Info : 
++---Registers : 
+	                4 Bit    Registers := 1     
+---------------------------------------------------------------------------------
+Finished RTL Hierarchical Component Statistics
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 120 (col length:60)
+BRAMs: 150 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+Warning: Parallel synthesis criteria is not met 
+WARNING: [Synth 8-3917] design fpga_simd_hdmi_top has port led[11] driven by constant 0
+INFO: [Synth 8-3971] The signal "u_scope/hist_reg" was recognized as a true dual port RAM template.
+INFO: [Synth 8-3886] merging instance 'u_scope/ia_reg_rep[0]' (FD) to 'u_scope/ia_reg[0]'
+INFO: [Synth 8-3886] merging instance 'u_scope/ia_reg_rep[1]' (FD) to 'u_scope/ia_reg[1]'
+INFO: [Synth 8-3886] merging instance 'u_scope/ia_reg_rep[2]' (FD) to 'u_scope/ia_reg[2]'
+INFO: [Synth 8-3886] merging instance 'u_scope/ia_reg_rep[3]' (FD) to 'u_scope/ia_reg[3]'
+INFO: [Synth 8-3886] merging instance 'u_scope/ia_reg_rep[4]' (FD) to 'u_scope/ia_reg[4]'
+INFO: [Synth 8-3886] merging instance 'u_scope/rgb_reg[18]' (FD) to 'u_scope/rgb_reg[16]'
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:17 ; elapsed = 00:01:20 . Memory (MB): peak = 1206.930 ; gain = 610.207
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP and Shift Register Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping	Report (see note below)
+-------NONE-------
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP and Shift Register Reporting
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:26 ; elapsed = 00:01:29 . Memory (MB): peak = 1206.930 ; gain = 610.207
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:27 ; elapsed = 00:01:29 . Memory (MB): peak = 1206.930 ; gain = 610.207
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP and Shift Register Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping	Report
+-------NONE-------
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP and Shift Register Reporting
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7053] The timing for the instance u_scope/hist_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7053] The timing for the instance u_scope/hist_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7053] The timing for the instance u_scope/hist_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7053] The timing for the instance u_scope/hist_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7053] The timing for the instance u_scope/hist_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:28 ; elapsed = 00:01:31 . Memory (MB): peak = 1206.930 ; gain = 610.207
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:32 ; elapsed = 00:01:35 . Memory (MB): peak = 1206.930 ; gain = 610.207
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:32 ; elapsed = 00:01:35 . Memory (MB): peak = 1206.930 ; gain = 610.207
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:32 ; elapsed = 00:01:36 . Memory (MB): peak = 1206.930 ; gain = 610.207
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:32 ; elapsed = 00:01:36 . Memory (MB): peak = 1206.930 ; gain = 610.207
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:33 ; elapsed = 00:01:36 . Memory (MB): peak = 1206.930 ; gain = 610.207
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:33 ; elapsed = 00:01:36 . Memory (MB): peak = 1206.930 ; gain = 610.207
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+------------+------+
+|      |Cell        |Count |
++------+------------+------+
+|1     |BUFG        |     5|
+|2     |CARRY4      |   265|
+|3     |LUT1        |    86|
+|4     |LUT2        |   514|
+|5     |LUT3        |   298|
+|6     |LUT4        |   319|
+|7     |LUT5        |   416|
+|8     |LUT6        |   919|
+|9     |MMCME2_BASE |     1|
+|10    |MUXF7       |    37|
+|11    |MUXF8       |     2|
+|12    |OSERDESE2   |     4|
+|13    |OSERDESE2_1 |     4|
+|14    |RAMB18E1    |     5|
+|15    |FDPE        |     4|
+|16    |FDRE        |   364|
+|17    |FDSE        |     9|
+|18    |IBUF        |    21|
+|19    |OBUF        |    20|
+|20    |OBUFDS      |     4|
++------+------------+------+
+
+Report Instance Areas: 
++------+------------+----------------+------+
+|      |Instance    |Module          |Cells |
++------+------------+----------------+------+
+|1     |top         |                |  3297|
+|2     |  u_adder   |simd_adder8_reg |    52|
+|3     |  u_ctrl    |board_ctrl      |   122|
+|4     |  u_scope   |hdmi_roll_scope |  2849|
+|5     |  u_tx      |hdmi_tx         |    94|
+|6     |    u_enc_b |tmds_enc        |    27|
+|7     |    u_enc_g |tmds_enc_0      |    21|
+|8     |    u_enc_r |tmds_enc_1      |    25|
+|9     |    u_ser_b |tmds_ser        |     3|
+|10    |    u_ser_c |tmds_ser_2      |     3|
+|11    |    u_ser_g |tmds_ser_3      |     3|
+|12    |    u_ser_r |tmds_ser_4      |     3|
++------+------------+----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:33 ; elapsed = 00:01:36 . Memory (MB): peak = 1206.930 ; gain = 610.207
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 4 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:25 ; elapsed = 00:01:33 . Memory (MB): peak = 1206.930 ; gain = 518.742
+Synthesis Optimization Complete : Time (s): cpu = 00:01:33 ; elapsed = 00:01:36 . Memory (MB): peak = 1206.930 ; gain = 610.207
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.033 . Memory (MB): peak = 1206.930 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 314 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'fpga_simd_hdmi_top' is not ideal for floorplanning, since the cellview 'hdmi_roll_scope' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1206.930 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1 instances were transformed.
+  MMCME2_BASE => MMCME2_ADV: 1 instance 
+
+INFO: [Common 17-83] Releasing license: Synthesis
+62 Infos, 6 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:37 ; elapsed = 00:01:41 . Memory (MB): peak = 1206.930 ; gain = 900.691
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1206.930 ; gain = 0.000
+WARNING: [Constraints 18-5210] No constraints selected for write.
+Resolution: This message can indicate that there are no constraints for the design, or it can indicate that the used_in flags are set such that the constraints are ignored. This later case is used when running synth_design to not write synthesis constraints to the resulting checkpoint. Instead, project constraints are read when the synthesized design is opened.
+INFO: [Common 17-1381] The checkpoint 'C:/Users/Katta Srikaushik/IIITH/fpgs/vivado_projects/fpga_simd_hdmi_top/fpga_simd_hdmi_top.runs/synth_1/fpga_simd_hdmi_top.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file fpga_simd_hdmi_top_utilization_synth.rpt -pb fpga_simd_hdmi_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 21:00:17 2026...

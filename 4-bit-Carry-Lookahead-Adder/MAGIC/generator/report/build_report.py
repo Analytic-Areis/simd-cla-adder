@@ -427,7 +427,7 @@ To time Part II like Part I, both adders were also built with the TSPC flip-flop
                 txt += (rf""" A version with SIMD\_MODE as a static input and no flip-flop on it ({lay2['reg_simdnm8']['area_um2']}\,$\mu$m$^2$, {dev('reg_simdnm8')} transistors) runs at the same post-layout clocks as the registered SIMD adder, {V[('post', 0)]['min_period_ps']}\,ps in mode 0 and {V[('post', 1)]['min_period_ps']}\,ps in mode 1, and uses {V[('post', 0)]['pavg_uw_at_limit']}\,$\mu$W in mode 0 at {V[('post', 0)]['min_period_ps']}\,ps.""")
         add(txt)
 
-    VER = P1 / "Verilog"
+    VER = DRAFT / "FPGA-Implementation" / "Verilog"
     vres = {n: re.search(r"--- RESULT: (?:(\d+) checks, )?(\d+) errors", (VER / "sim_logs" / f"{n}.log").read_text()).groups()
             for n in ("tb_cla4", "tb_simd8", "tb_registered", "tb_fpga_tops")}
     vtot = sum(int(v[0]) for v in vres.values() if v[0])
