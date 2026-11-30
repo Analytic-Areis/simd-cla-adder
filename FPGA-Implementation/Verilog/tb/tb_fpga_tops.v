@@ -15,6 +15,8 @@ module tb_fpga_tops;
     reg  [15:0] sw_c, sw_m;
     wire [6:0]  led_c, led_m;
     wire [3:0]  hi_c, hi_m;
+    wire [3:0]  d0_a_m, d1_a_m;
+    wire [7:0]  d0_seg_m, d1_seg_m;
     wire [4:0]  probe_c, probe_m;
     wire [4:0]  pmod_c;
     wire [8:0]  pmod_m;
@@ -22,7 +24,8 @@ module tb_fpga_tops;
     // DIV_SHIFT = 5 makes the fastest rate one step every 4 clocks
     fpga_cla4_top  #(.DIV_SHIFT(5)) board_c (.clk(clk), .sw(sw_c), .d0_a(), .d0_seg(), .d1_a(), .d1_seg(),
                                              .led(led_c), .led_hi(hi_c), .probe(probe_c), .pmod(pmod_c));
-    fpga_simd8_top #(.DIV_SHIFT(5)) board_m (.clk(clk), .sw(sw_m), .d0_a(), .d0_seg(), .d1_a(), .d1_seg(),
+    fpga_simd8_top #(.DIV_SHIFT(5)) board_m (.clk(clk), .sw(sw_m), .d0_a(d0_a_m), .d0_seg(d0_seg_m),
+                                             .d1_a(d1_a_m), .d1_seg(d1_seg_m),
                                              .led(led_m), .led_hi(hi_m), .probe(probe_m), .pmod(pmod_m));
 
     integer errors = 0;
@@ -99,6 +102,28 @@ module tb_fpga_tops;
         expect("dual: {Cout,CoutLo,S} = 0x181", {board_m.q_cout, board_m.q_cout_lo, board_m.q_s}, 10'h181);
         expect("SIMD8 pmod[8:0] dual = 0x081", pmod_m, 9'h081);
         expect("gated carry LED3 off", led_m[3], 1'b0);
+
+        $display("\n--- TEST 4b: SIMD8 7-seg 0F.01 -> 01.10 / 01.00 / 01.01 ---");
+        sw_m = 16'b0011_0000_0000_1111;            // sw14=0: A = 0x0F
+        repeat (5) @(posedge clk);
+        sw_m = 16'b0111_0000_0000_0001;            // sw14=1: B = 0x01, Cin=0, mode 0
+        repeat (40) @(posedge clk);
+        expect("left display D0 = 0F01", board_m.disp.left_val, 16'h0F01);
+        expect("right display D1 = 0110 (8-bit)", board_m.disp.right_val, 16'h0110);
+        expect("D0 dp_l = 0100 (0F.01)", board_m.disp.dp_l, 4'b0100);
+        expect("D1 dp_r = 0100 (01.10)", board_m.disp.dp_r, 4'b0100);
+        wait (d0_a_m == 4'b1011);
+        expect("D0 digit 2 shows F with dp ON", d0_seg_m, 8'b0_0001110);
+        expect("D1 digit 2 shows 1 with dp ON", d1_seg_m, 8'b0_1111001);
+        wait (d0_a_m == 4'b1110);
+        expect("D0 digit 0 shows 1 with dp OFF", d0_seg_m, 8'b1_1111001);
+        expect("D1 digit 0 shows 0 with dp OFF", d1_seg_m, 8'b1_1000000);
+        sw_m = 16'b0111_0010_0000_0001;            // mode 1, Cin=0
+        repeat (40) @(posedge clk);
+        expect("right display D1 = 0100 (SIMD)", board_m.disp.right_val, 16'h0100);
+        sw_m = 16'b0111_0011_0000_0001;            // mode 1, Cin=1
+        repeat (40) @(posedge clk);
+        expect("right display D1 = 0101 (SIMD+Cin)", board_m.disp.right_val, 16'h0101);
 
         $display("\n--- TEST 5: self-check catches a fault ---");
         sw_m = 16'b1011_0000_0000_0000;

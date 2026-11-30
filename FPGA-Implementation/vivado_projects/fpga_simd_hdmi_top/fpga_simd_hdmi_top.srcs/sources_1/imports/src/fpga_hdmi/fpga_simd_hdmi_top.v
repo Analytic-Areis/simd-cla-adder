@@ -8,6 +8,10 @@ module fpga_simd_hdmi_top #(
     input  wire [15:0] sw,
     input  wire [3:0]  btn,
     output wire [15:0] led,
+    output wire [3:0]  d0_a,
+    output wire [7:0]  d0_seg,
+    output wire [3:0]  d1_a,
+    output wire [7:0]  d1_seg,
     output reg  [3:0]  probe,
     output wire [8:0]  pmod,
     output wire [2:0]  hdmi_tx_p,
@@ -59,12 +63,23 @@ module fpga_simd_hdmi_top #(
     wire [4:0] hi   = a[7:4] + b[7:4] + (simd_mode ? 1'b0 : lo[4]);
     wire [9:0] want = {hi[4], lo[4], hi[3:0], lo[3:0]};
     reg [9:0] exp1 = 0, exp2 = 0;
+    reg [7:0] a_d1 = 0, a_d2 = 0, b_d1 = 0, b_d2 = 0;
+    reg       cin_d1 = 1'b0, cin_d2 = 1'b0;
+    reg       simd_d1 = 1'b0, simd_d2 = 1'b0;
     reg       err  = 1'b0;
     always @(posedge clk_adder) begin
         mode_s   <= mode;
         mode_old <= mode_s;
         exp1     <= want;
         exp2     <= exp1;
+        a_d1     <= a;
+        a_d2     <= a_d1;
+        b_d1     <= b;
+        b_d2     <= b_d1;
+        cin_d1   <= cin;
+        cin_d2   <= cin_d1;
+        simd_d1  <= simd_mode;
+        simd_d2  <= simd_d1;
         if (mode_s != mode_old) begin
             idx  <= 0;
             warm <= 0;
@@ -75,7 +90,21 @@ module fpga_simd_hdmi_top #(
             else if (mode_s != 2'd0 && {cout1, cout0, sum} != exp2) err <= 1'b1;
         end
     end
-    assign led  = {err, slow, mode == 2'd2, mode == 2'd1, 1'b0, simd_mode, cout1, cout0, sum};
+    hex_display2x4 u_disp (
+        .clk       (clk),
+        .rst       (1'b0),
+        .left_val  ({a_d2, b_d2}),
+        .right_val ({3'b000, cout1, 3'b000, cout0, sum}),
+        .blank_l   (4'b0000),
+        .blank_r   (4'b0000),
+        .dp_l      (4'b0100),
+        .dp_r      (4'b0100),
+        .d0_a      (d0_a),
+        .d0_seg    (d0_seg),
+        .d1_a      (d1_a),
+        .d1_seg    (d1_seg)
+    );
+    assign led  = {err, slow, mode == 2'd2, mode == 2'd1, cin_d2, simd_d2, cout1, cout0, sum};
     assign pmod = {cout1, sum};
     wire [1:0] group = (mode_s == 2'd0) ? 2'b00 : sw[15:14];
     always @* begin

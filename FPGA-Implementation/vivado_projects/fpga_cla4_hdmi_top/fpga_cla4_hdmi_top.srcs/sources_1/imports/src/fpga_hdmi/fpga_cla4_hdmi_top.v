@@ -8,6 +8,10 @@ module fpga_cla4_hdmi_top #(
     input  wire [15:0] sw,
     input  wire [3:0]  btn,
     output wire [15:0] led,
+    output wire [3:0]  d0_a,
+    output wire [7:0]  d0_seg,
+    output wire [3:0]  d1_a,
+    output wire [7:0]  d1_seg,
     output reg  [3:0]  probe,
     output wire [4:0]  pmod,
     output wire [2:0]  hdmi_tx_p,
@@ -59,12 +63,20 @@ module fpga_cla4_hdmi_top #(
     wire       cout;
     cla4_reg u_adder (.clk(clk_adder), .a(a), .b(b), .cin(cin), .sum(sum), .cout(cout));
     reg [4:0] exp1 = 0, exp2 = 0;
+    reg [3:0] a_d1 = 0, a_d2 = 0, b_d1 = 0, b_d2 = 0;
+    reg       cin_d1 = 1'b0, cin_d2 = 1'b0;
     reg       err  = 1'b0;
     always @(posedge clk_adder) begin
         mode_s   <= mode;
         mode_old <= mode_s;
         exp1     <= a + b + cin;
         exp2     <= exp1;
+        a_d1     <= a;
+        a_d2     <= a_d1;
+        b_d1     <= b;
+        b_d2     <= b_d1;
+        cin_d1   <= cin;
+        cin_d2   <= cin_d1;
         if (mode_s != mode_old) begin
             idx  <= 0;
             warm <= 0;
@@ -75,7 +87,21 @@ module fpga_cla4_hdmi_top #(
             else if (mode_s != 2'd0 && {cout, sum} != exp2) err <= 1'b1;
         end
     end
-    assign led  = {err, slow, mode == 2'd2, mode == 2'd1, 7'd0, cout, sum};
+    hex_display2x4 u_disp (
+        .clk       (clk),
+        .rst       (1'b0),
+        .left_val  ({4'h0, a_d2, 4'h0, b_d2}),
+        .right_val ({4'h0, 3'b000, cout, 4'h0, sum}),
+        .blank_l   (4'b0000),
+        .blank_r   (4'b0000),
+        .dp_l      (4'b0100),
+        .dp_r      (4'b0100),
+        .d0_a      (d0_a),
+        .d0_seg    (d0_seg),
+        .d1_a      (d1_a),
+        .d1_seg    (d1_seg)
+    );
+    assign led  = {err, slow, mode == 2'd2, mode == 2'd1, cin_d2, 6'd0, cout, sum};
     assign pmod = {cout, sum};
     always @* begin
         probe[0] = sync;

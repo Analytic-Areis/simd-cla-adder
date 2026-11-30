@@ -111,8 +111,8 @@ module fpga_cla4_top #(parameter DIV_SHIFT = 0) (
 
     hex_display2x4 disp (
         .clk(clk), .rst(rst),
-        .left_val({to_decimal(a), to_decimal(b)}), .blank_l(4'b0000),
-        .right_val({8'h00, to_decimal(s)}), .blank_r(4'b1100),
+        .left_val({to_decimal(a), to_decimal(b)}), .blank_l(4'b0000), .dp_l(4'b0100),
+        .right_val({8'h00, to_decimal(s)}), .blank_r(4'b1100), .dp_r(4'b0000),
         .d0_a(d0_a), .d0_seg(d0_seg), .d1_a(d1_a), .d1_seg(d1_seg));
 
     assign led    = {err, auto, 1'b0, cout, 2'b00, cin};

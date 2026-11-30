@@ -122,8 +122,8 @@ module fpga_simd8_top #(parameter DIV_SHIFT = 0) (
     // ---------------- outputs ----------------
     hex_display2x4 disp (
         .clk(clk), .rst(rst),
-        .left_val({a, b}), .blank_l(4'b0000),
-        .right_val({3'b000, cout, 3'b000, cout_lo, s}), .blank_r(4'b0000),
+        .left_val({a, b}), .blank_l(4'b0000), .dp_l(4'b0100),
+        .right_val({3'b000, cout, 3'b000, cout_lo, s}), .blank_r(4'b0000), .dp_r(4'b0100),
         .d0_a(d0_a), .d0_seg(d0_seg), .d1_a(d1_a), .d1_seg(d1_seg));
 
     assign led    = {err, auto, cout, cin_hi, cout_lo, simd_mode, cin};

@@ -28,9 +28,21 @@ VCD info: dumpfile tb_fpga_tops.vcd opened for output.
   ok   SIMD8 pmod[8:0] dual = 0x081: 0081
   ok   gated carry LED3 off: 0000
 
+--- TEST 4b: SIMD8 7-seg 0F.01 -> 01.10 / 01.00 / 01.01 ---
+  ok   left display D0 = 0F01: 0f01
+  ok   right display D1 = 0110 (8-bit): 0110
+  ok   D0 dp_l = 0100 (0F.01): 0004
+  ok   D1 dp_r = 0100 (01.10): 0004
+  ok   D0 digit 2 shows F with dp ON: 000e
+  ok   D1 digit 2 shows 1 with dp ON: 0079
+  ok   D0 digit 0 shows 1 with dp OFF: 00f9
+  ok   D1 digit 0 shows 0 with dp OFF: 00c0
+  ok   right display D1 = 0100 (SIMD): 0100
+  ok   ght display D1 = 0101 (SIMD+Cin): 0101
+
 --- TEST 5: self-check catches a fault ---
   ok   error LED6 lights: 0001
   ok   error clears in manual mode: 0000
 
 --- RESULT: 0 errors: PASS ---
-/Users/bhargav_vemparala/Documents/Projects/projects/ECE_Projects/simd-cla-adder/FPGA-Implementation/Verilog/tb/tb_fpga_tops.v:115: $finish called at 126095000 (1ps)
+/Users/bhargav_vemparala/Documents/Projects/projects/ECE_Projects/simd-cla-adder/FPGA-Implementation/Verilog/tb/tb_fpga_tops.v:140: $finish called at 1312525000 (1ps)

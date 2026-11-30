@@ -74,7 +74,8 @@ endmodule
 
 
 // Two 4-digit hex displays, time-multiplexed, active-low, as in the reference wrapper.
-// d0 shows left_val, d1 shows right_val. seg[7] is the decimal point, kept off.
+// d0 shows left_val, d1 shows right_val.
+// dp_l / dp_r turn on individual decimal points (bit 3 = leftmost, active-high input).
 // blank_l / blank_r turn off individual digits (bit 3 = leftmost).
 module hex_display2x4 (
     input  wire        clk,
@@ -83,12 +84,14 @@ module hex_display2x4 (
     input  wire [15:0] right_val,
     input  wire [3:0]  blank_l,
     input  wire [3:0]  blank_r,
+    input  wire [3:0]  dp_l,
+    input  wire [3:0]  dp_r,
     output reg  [3:0]  d0_a,
     output reg  [7:0]  d0_seg,
     output reg  [3:0]  d1_a,
     output reg  [7:0]  d1_seg
 );
-    reg [17:0] refresh;
+    reg [17:0] refresh = 18'd0;
     always @(posedge clk) begin
         if (rst) refresh <= 18'd0;
         else     refresh <= refresh + 1'b1;
@@ -123,16 +126,17 @@ module hex_display2x4 (
     reg [3:0] nib_l, nib_r;
     reg [3:0] anode;
     reg       off_l, off_r;
+    reg       dot_l, dot_r;
     always @(*) begin
         case (digit)
-            2'd0: begin anode = 4'b1110; nib_l = left_val[3:0];   nib_r = right_val[3:0];   off_l = blank_l[0]; off_r = blank_r[0]; end
-            2'd1: begin anode = 4'b1101; nib_l = left_val[7:4];   nib_r = right_val[7:4];   off_l = blank_l[1]; off_r = blank_r[1]; end
-            2'd2: begin anode = 4'b1011; nib_l = left_val[11:8];  nib_r = right_val[11:8];  off_l = blank_l[2]; off_r = blank_r[2]; end
-            default: begin anode = 4'b0111; nib_l = left_val[15:12]; nib_r = right_val[15:12]; off_l = blank_l[3]; off_r = blank_r[3]; end
+            2'd0:    begin anode = 4'b1110; nib_l = left_val[3:0];   nib_r = right_val[3:0];   off_l = blank_l[0]; off_r = blank_r[0]; dot_l = dp_l[0]; dot_r = dp_r[0]; end
+            2'd1:    begin anode = 4'b1101; nib_l = left_val[7:4];   nib_r = right_val[7:4];   off_l = blank_l[1]; off_r = blank_r[1]; dot_l = dp_l[1]; dot_r = dp_r[1]; end
+            2'd2:    begin anode = 4'b1011; nib_l = left_val[11:8];  nib_r = right_val[11:8];  off_l = blank_l[2]; off_r = blank_r[2]; dot_l = dp_l[2]; dot_r = dp_r[2]; end
+            default: begin anode = 4'b0111; nib_l = left_val[15:12]; nib_r = right_val[15:12]; off_l = blank_l[3]; off_r = blank_r[3]; dot_l = dp_l[3]; dot_r = dp_r[3]; end
         endcase
         d0_a   = off_l ? 4'b1111 : anode;
         d1_a   = off_r ? 4'b1111 : anode;
-        d0_seg = {1'b1, hex_to_7seg(nib_l)};
-        d1_seg = {1'b1, hex_to_7seg(nib_r)};
+        d0_seg = {~dot_l, hex_to_7seg(nib_l)};
+        d1_seg = {~dot_r, hex_to_7seg(nib_r)};
     end
 endmodule
