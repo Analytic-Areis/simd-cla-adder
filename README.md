@@ -1,95 +1,79 @@
-# Draft 7: draft 6 with the optimised TSPC
+# 4-Bit CLA & 8-Bit SIMD-Reconfigurable Adder (TSMC 180 nm & FPGA)
 
-A copy of draft 6. The only circuit change is the flip-flop: the **optimised TSPC** (`dff_tspc_opt`).
-- **Stage-1 stack:** the PMOS stack is VDD, P(clk), P(d), node a (stack order 100).
-- **Widths (λ):** p1d 30, p1c 30, n1d 10, p2c 6, n2a 20, n2c 28, p3b 30, n3c 25, n3b 22, pq 30, nq 33.
-- **Layout:** drawn in the friend's column style, 155 × 136λ. That is one column wider than the friend's 137λ cell, because the D NMOS and the clocked stage-2 PMOS cannot share columns with this stack order.
+VLSI Design Course Project implementing a registered 4-bit Carry-Lookahead Adder (Part I), an 8-bit SIMD-reconfigurable CLA (Part II) in TSMC 180 nm CMOS, and an FPGA hardware implementation on the Real Digital Boolean Board (`xc7s50csga324-1`) with HDMI oscilloscope visualization (Part III).
 
-The adder is unchanged from draft 6: unit sizing and TG6 sums.
+## Repository Structure
 
-**Why stage 1 is 30λ, not 40λ.** The sum cells drive the flip-flop's D input through transmission gates, so a smaller D input helps. A pre-layout width comparison (`MAGIC/generator/results/ffw_compare/`) gave these registered clocks:
+| Path | Contents |
+|---|---|
+| `4-bit-Carry-Lookahead-Adder/` | **Part I:** MAGIC layouts (`Logic_Gates/`, `D_Flip_Flop/`, `Intermediate_Blocks/`, `Full_Layout/`, `screenshots/`, `layout_summary.json`), pre/post-layout NGSPICE netlists (`NGSPICE/`), `Technology Files/`, and `MAGIC/generator/` experiment runners |
+| `8-bit-SIMD-Reconfigurable-Adder/` | **Part II:** MAGIC layouts (`Logic_Gates/`, `D_Flip_Flop/`, `Intermediate_Blocks/`, `Full_Layout/`, `screenshots/`, `layout_summary.json`), pre/post-layout NGSPICE netlists (`NGSPICE/`), `Technology Files/`, and `MAGIC/generator/` experiment runners |
+| `FPGA-Implementation/` | **Part III:** `Verilog/` (behavioral RTL, 7-segment Boolean Board tops, constraints, Icarus Verilog testbenches, logs, waveform plots, Tcl build scripts) and `vivado_projects/` (all four Vivado 2019.2 `.xpr` projects, including the routed `fpga_simd_hdmi_top.bit` bitstream) |
+| `presentation/` | Final evaluation slides (`finalEval.pdf`, `finalEval_handout.pdf`, LaTeX source, and figures) |
+| `report/` | LaTeX source (`report.tex`) and `tex_figures/` for editing and rebuilding `Project_Report.pdf` |
+| `Project_Report.pdf` | Final project report (`15` pages, compiled from `report/report.tex`) |
+| `Course_project.pdf` | Course project specification |
 
-| Stage-1 widths p1d / p1c (λ) | Registered clock | t_hold |
-|---|---|---|
-| 40 / 40 | 781.2 ps | 42.2 ps |
-| 32 / 40 | 769.5 ps | 50.4 ps |
-| 26 / 40 | 763.7 ps | 63.3 ps |
-| **30 / 30** | **763.7 ps** | **41.0 ps** |
-| 20 / 40 | 749.0 ps | 300 ps, rejected |
+## Circuit & Architecture Highlights
 
-That comparison was run with an extra parallel c3 gate (c3p) in the adder. c3p was dropped afterwards, because it slowed the adder: pre-layout worst single-input change 586.32 ps against 564.30 ps without it.
+- **4-bit CLA (`adder4`, `cla4_reg`):** Prefix carry tree with OR-type transmit ($t_i = a_i + b_i$), unit-sized NAND2 / NOR2 / AOI21 / OAI21 front-end gates, transmission-gate XOR (`xor_tg6_x1`) sums, and an optimised TSPC D flip-flop (`dff_tspc_opt`).
+- **8-bit SIMD Adder (`simd8`, `reg_simd8`):** Two `adder4` blocks coupled through a carry-gating cell (`cin_hi = cout_lo & ~SIMD_MODE`), operating as one 8-bit adder in mode `0` or two independent 4-bit adders in mode `1`, compared against a directly wired baseline (`base8`, `reg_base8`) and a static-mode variant (`reg_simdnm8`).
+- **FPGA & HDMI Visualizer (`FPGA-Implementation/`):** Behavioral RTL verified across 265,293 Icarus Verilog checks (0 errors) plus four Vivado 2019.2 `.xpr` projects (`fpga_cla4_top`, `fpga_cla4_hdmi_top`, `fpga_simd_top`, `fpga_simd_hdmi_top`) driving Boolean Board switches/LEDs, logic-analyzer probes, and a 640×480 @ 60 Hz DVI-D rolling scope.
 
-## Results (full run, 2026-11-26)
+## Post-Layout Results (TSMC 180 nm)
 
-All numbers are post-layout, from the extracted netlists. The adder is the same as draft 6, so its delays are unchanged; only the flip-flop changed.
+All numbers are post-layout from the extracted netlists (`Project_Report.pdf`).
 
-| Quantity | Draft 6 | Draft 7 |
-|---|---|---|
-| t_cq / t_su / t_hold (43.98 fF load) | 226.9 / 46.0 / 34.0 ps | 172.6 / 28.0 / 41.0 ps |
-| t_pd,max, every input change | 693.74 ps | 693.74 ps |
-| f_max formula, 1/(t_cq + t_pd,max + t_su) | 1.035 GHz (966.64 ps) | 1.118 GHz (894.34 ps) |
-| **Shortest working clock, registered adder** | 995.1 ps, **1.005 GHz** | 880.9 ps, **1.135 GHz** |
-| P_avg at that clock | 2.9435 mW | 3.6012 mW |
-| Registered 8-bit clock: baseline / mode 0 / mode 1 | 1339.8 / 1464.8 / 1003.9 ps | 1250.0 / 1390.6 / 921.9 ps |
-
-The simulated clock is 1.5% shorter than the formula estimate, because the estimate adds the worst case of each term even when they do not occur on the same edge and data value. Power is higher because the clock is faster.
-
-`Project_Report.pdf` is the draft 7 report (18 pages).
+| Quantity | Value |
+|---|---|
+| `dff_tspc_opt` timing (43.98 fF load): $t_{cq}$ / $t_{su}$ / $t_{hold}$ | 172.6 / 28.0 / 41.0 ps |
+| Combinational 4-bit CLA worst delay $t_{pd,\max}$ (all input changes) | 693.74 ps |
+| Formula limit $1 / (t_{cq} + t_{pd,\max} + t_{su})$ | 1.118 GHz (894.34 ps) |
+| **Shortest working clock, registered 4-bit CLA (`cla4_reg`)** | **880.9 ps (1.135 GHz)** |
+| Average power $P_{\text{avg}}$ at 880.9 ps | 3.6012 mW |
+| Registered 8-bit clock: `reg_base8` / `reg_simd8` (mode 0) / `reg_simd8` (mode 1) | 1250.0 / 1390.6 / 921.9 ps |
 
 ## Layouts
 
-Every layout has DRC 0 and matches LVS.
+Every layout passes DRC with 0 errors and matches its schematic in LVS.
 
-| Layout | Size (λ) | Area (µm²) | Transistors | Draft 6 area (µm²) |
-|---|---|---|---|---|
-| dff_tspc_opt | 155 × 136 | 170.7 | 11 | 150.9 (dff_tspc_f) |
-| adder4 | 1115 × 432 | 3,901.6 | 178 | 3,901.6 |
-| **cla4_reg** | 1270 × 728 | **7,488.9** | 332 | 7,382.8 |
-| simd8 | 1115 × 1024 | 9,248.3 | 364 | 9,248.3 |
-| base8 | 1115 × 876 | 7,911.6 | 356 | 7,911.6 |
-| reg_simd8 | 1279 × 1616 | 16,741.6 | 672 | 16,506.0 |
-| reg_simdnm8 | 1279 × 1616 | 16,741.6 | 661 | 16,506.0 |
-| reg_base8 | 1279 × 1468 | 15,208.3 | 642 | 14,994.3 |
+| Layout | Size ($\lambda$) | Area ($\mu\text{m}^2$) | Transistors |
+|---|---|---|---|
+| `dff_tspc_opt` | 155 × 136 | 170.7 | 11 |
+| `adder4` | 1115 × 432 | 3,901.6 | 178 |
+| **`cla4_reg`** | 1270 × 728 | **7,488.9** | 332 |
+| `simd8` | 1115 × 1024 | 9,248.3 | 364 |
+| `base8` | 1115 × 876 | 7,911.6 | 356 |
+| `reg_simd8` | 1279 × 1616 | 16,741.6 | 672 |
+| `reg_simdnm8` | 1279 × 1616 | 16,741.6 | 661 |
+| `reg_base8` | 1279 × 1468 | 15,208.3 | 642 |
 
-A placement trial (`magic/layout_variants.py`) compared bit-aligned columns and bit slices with this layout, by the extracted capacitance of each net. Neither lowered the capacitance on the slow path, so the placement is unchanged.
+## Running Experiments & Simulations
 
-## Rebuilding
-
-```bash
-cd 4-bit-Carry-Lookahead-Adder/MAGIC/generator/magic && python3 layout6.py
-```
-
-```bash
-cd 8-bit-SIMD-Reconfigurable-Adder/MAGIC/generator/magic && python3 layout6_p2.py
-```
-
-```bash
-cd 4-bit-Carry-Lookahead-Adder/MAGIC/generator && DISPLAY=:6 python3 organize6.py
-```
-
-## Running the numbers
+### Part I (NGSPICE Timing, Sweeps & Power)
 
 ```bash
 cd 4-bit-Carry-Lookahead-Adder/MAGIC/generator/cells && ./run_measure.sh
 ```
 
+Low-voltage $f_{\max}$ and power sweep (`undervolt.py`):
+
+```bash
+cd 4-bit-Carry-Lookahead-Adder/MAGIC/generator/cells && python3 undervolt.py
+```
+
+### Part II (8-bit SIMD NGSPICE Measurements)
+
 ```bash
 cd 8-bit-SIMD-Reconfigurable-Adder/MAGIC/generator && DISPLAY=:6 ./run_measure.sh && ./run_reg.sh
 ```
 
-- **Part I** (about 3 hours when run beside Part II): every input change on the extracted adder4 and the schematic, flip-flop timing, the registered clock limit, the course-formula check and power. Results go to `MAGIC/generator/results/final/`.
-- **Part II, combinational** (about 35 minutes): worst case in both modes, the penalty vector, the common clock, power and EDP.
-- **Part II, registered** (about 40 minutes): clock limits and power for the registered designs and the variant without the SIMD_MODE flip-flop.
+### Part III (Verilog Simulation & Vivado Projects)
 
-Then redraw the figures that depend on the new results and rebuild the report. This needs the Xvfb display `:6`:
+Run all Icarus Verilog testbenches (results logged to `FPGA-Implementation/Verilog/sim_logs/`):
 
 ```bash
-4-bit-Carry-Lookahead-Adder/MAGIC/generator/finish7.sh
+bash FPGA-Implementation/Verilog/scripts/run_sim.sh
 ```
 
-That script waits for `MEASURE_DONE` (Part I) and `REG_DONE` (Part II), then does three things in order:
-1. Re-runs the Part II gate stage.
-2. Redraws the flip-flop and system plots, the brief's-vector, worst-change, flip-flop-sweep and timing-window figures.
-3. Runs `report/build_report.py`.
-
-The report is written to `Project_Report.pdf` in this folder: one column, answering the brief question by question.
+Open any of the four Vivado 2019.2 `.xpr` projects under `FPGA-Implementation/vivado_projects/` (`fpga_cla4_top`, `fpga_cla4_hdmi_top`, `fpga_simd_top`, `fpga_simd_hdmi_top`) — see [FPGA-Implementation/README.md](FPGA-Implementation/README.md) for board controls, probe pinouts, and batch Tcl instructions.
