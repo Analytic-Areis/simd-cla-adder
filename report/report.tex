@@ -708,6 +708,34 @@ Both registered adders are also packaged as complete Vivado 2019.2 projects (\te
 \end{itemize}
 Triggering a DSO on \texttt{probe[0]} (\texttt{sync}) or \texttt{probe[3]} (\texttt{clk\_adder}) lets any sum or carry bit on \texttt{pmod} be measured directly on hardware alongside the live HDMI and LED displays.
 
+Figs.~\ref{fig:fpga_cla4}--\ref{fig:fpga_simd1} show the Boolean Board hardware verification and live HDMI rolling-scope captures for the 4-bit CLA and both modes of the 8-bit SIMD adder (operands and results match the onboard 7-segment display and status LEDs, with \texttt{OK} confirming zero mismatches against the reference model). Figs.~\ref{fig:fpga_cla4_sch} and~\ref{fig:fpga_simd_sch} show the post-synthesis Vivado schematics of \texttt{fpga\_cla4\_top} (\texttt{cla4\_reg}) and \texttt{fpga\_simd\_top} (\texttt{simd\_adder8\_reg}).
+
+\begin{figure*}[tbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth,height=0.28\textheight,keepaspectratio]{tex_figures/fpga_cla4_board.jpg}\\[2pt]{\scriptsize (a) Boolean Board: $A = 6$, $B = 9$, $c_{\text{in}} = 0 \Rightarrow C_4 S = \text{0F}$ (\texttt{06.09} $\rightarrow$ \texttt{00.0F})}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth,height=0.28\textheight,keepaspectratio]{tex_figures/fpga_cla4_screen.jpg}\\[2pt]{\scriptsize (b) HDMI scope: $6 + 9 + 1 = 10_{16}$ ($16_{10}$), capturing $c_{\text{in}}$ $0 \rightarrow 1$}\end{minipage}
+\par\medskip\caption{\label{fig:fpga_cla4}Hardware verification of the registered 4-bit CLA (\texttt{fpga\_cla4\_hdmi\_top}) on the Boolean Board and 640$\times$480 HDMI rolling scope.}\end{figure*}
+
+\begin{figure*}[tbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth,height=0.28\textheight,keepaspectratio]{tex_figures/fpga_simd_mode0_board.jpg}\\[2pt]{\scriptsize (a) Boolean Board (\texttt{SIMD = 0}, \texttt{LD10} off): $\text{96} + \text{D6} + 0 = \text{16C}$ (\texttt{10.6C})}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth,height=0.28\textheight,keepaspectratio]{tex_figures/fpga_simd_mode0_screen.jpg}\\[2pt]{\scriptsize (b) HDMI scope (\texttt{8-BIT MODE}): $\text{96} + \text{D6} + 1 = \text{16D}$ ($365$), capturing $c_{\text{in}}$ $0 \rightarrow 1$}\end{minipage}
+\par\medskip\caption{\label{fig:fpga_simd0}Hardware verification of the registered 8-bit SIMD adder in 8-bit mode (\texttt{SIMD = 0}) on the Boolean Board and HDMI rolling scope.}\end{figure*}
+
+\begin{figure*}[tbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth,height=0.28\textheight,keepaspectratio]{tex_figures/fpga_simd_mode1_board.jpg}\\[2pt]{\scriptsize (a) Boolean Board (\texttt{SIMD = 1}, \texttt{LD10} on): \texttt{9F.F7} $\rightarrow$ \texttt{11.86} ($C_8=1$, $C_4=1$)}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth,height=0.28\textheight,keepaspectratio]{tex_figures/fpga_simd_mode1_screen.jpg}\\[2pt]{\scriptsize (b) HDMI scope (\texttt{TWO 4-BIT ADDERS}): $\text{F} + 7 = 16$, $9 + \text{F} = 18$, $c_{\text{in,hi}} = 0$}\end{minipage}
+\par\medskip\caption{\label{fig:fpga_simd1}Hardware verification of the registered 8-bit SIMD adder in dual 4-bit mode (\texttt{SIMD = 1}): lower carry-out ($C_4 = 1$) is gated from the upper nibble ($c_{\text{in,hi}} = 0$).}\end{figure*}
+
+\begin{figure*}[tbp]\centering
+\rotatebox{-90}{\includegraphics[height=0.95\textwidth,width=0.60\textheight,keepaspectratio]{tex_figures/fpga_cla4_top_schematic.pdf}}
+\par\medskip\caption{\label{fig:fpga_cla4_sch}Vivado synthesized schematic of \texttt{fpga\_cla4\_top}, showing the registered 4-bit CLA (\texttt{cla4\_reg}) input flip-flops, LUT carry/sum logic, output flip-flops and I/O buffers.}\end{figure*}
+
+\begin{figure*}[tbp]\centering
+\rotatebox{-90}{\includegraphics[height=0.95\textwidth,width=0.62\textheight,keepaspectratio]{tex_figures/fpga_simd_top_schematic.pdf}}
+\par\medskip\caption{\label{fig:fpga_simd_sch}Vivado synthesized schematic of \texttt{fpga\_simd\_top}, showing the registered 8-bit SIMD adder (\texttt{simd\_adder8\_reg}) with carry gating between the two 4-bit halves.}\end{figure*}
+
 \FloatBarrier
 \section{Conclusion}
 The registered 4-bit CLA uses a prefix carry tree with OR-type transmit, TG6 sums and TSPC flip-flops, laid out compactly in five rows of 7488.9\,$\mu$m$^2$. After layout its worst delay over all 261,632 input changes is 693.74\,ps, and the circuit runs correctly at 1.135\,GHz at 3.6012\,mW. In Part II, two instances of the adder and a unit-size gating cell give a SIMD 8-bit adder that costs 14.22\% in carry delay, 1.18\% in power and 16.9\% in area against the directly wired adder. Every layout passes DRC with zero errors and matches its schematic in LVS, and the Verilog descriptions of both adders pass all 265,293 simulation checks.
