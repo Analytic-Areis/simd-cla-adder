@@ -1,0 +1,96 @@
+Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2019.2 (win64) Build 2708876 Wed Nov  6 21:40:23 MST 2019
+| Date         : Tue Dec  1 11:46:52 2026
+| Host         : LAPTOP-CARETEIN running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file fpga_simd_hdmi_top_control_sets_placed.rpt
+| Design       : fpga_simd_hdmi_top
+| Device       : xc7s50
+-----------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    18 |
+|    Minimum number of control sets                        |    18 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    75 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    18 |
+| >= 0 to < 4        |     1 |
+| >= 4 to < 6        |     3 |
+| >= 6 to < 8        |     4 |
+| >= 8 to < 10       |     0 |
+| >= 10 to < 12      |     2 |
+| >= 12 to < 14      |     0 |
+| >= 14 to < 16      |     0 |
+| >= 16              |     8 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |             255 |           96 |
+| No           | No                    | Yes                    |               4 |            2 |
+| No           | Yes                   | No                     |             116 |           43 |
+| Yes          | No                    | No                     |              35 |           14 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |              19 |            6 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++-----------------+-----------------+-------------------------+------------------+----------------+
+|   Clock Signal  |  Enable Signal  |     Set/Reset Signal    | Slice Load Count | Bel Load Count |
++-----------------+-----------------+-------------------------+------------------+----------------+
+|  clk_IBUF_BUFG  | u_ctrl/btn_old  |                         |                2 |              3 |
+|  u_tx/pix_clk   |                 | u_tx/rst_sr[3]_i_1_n_0  |                2 |              4 |
+|  u_tx/pix_clk   |                 | u_scope/rgb[10]_i_1_n_0 |                2 |              4 |
+|  clk_IBUF_BUFG  | u_scope/trig_at |                         |                1 |              5 |
+|  u_tx/pix_clk   | u_scope/slow_p0 |                         |                3 |              6 |
+|  u_tx/pix_clk   | u_scope/slow_p0 | u_scope/offp            |                2 |              6 |
+|  clk_IBUF_BUFG  | u_scope/off     | u_ctrl/SR[0]            |                2 |              6 |
+|  clk_IBUF_BUFG  | u_scope/sel     | u_ctrl/SR[0]            |                2 |              7 |
+|  u_tx/pix_clk   | u_scope/vy      |                         |                4 |             10 |
+|  clk_IBUF_BUFG  | u_scope/wen     |                         |                4 |             11 |
+|  clk_IBUF_BUFG  |                 | u_ctrl/btn_old          |                5 |             19 |
+|  clk_IBUF_BUFG  |                 | u_ctrl/SR[0]            |                5 |             20 |
+|  clk_adder_BUFG |                 | idx[17]_i_1_n_0         |                6 |             21 |
+|  clk_IBUF_BUFG  |                 |                         |               10 |             25 |
+|  clk_IBUF_BUFG  |                 | u_ctrl/clear            |                7 |             25 |
+|  u_tx/pix_clk   |                 | u_scope/de_reg_0        |               18 |             27 |
+|  clk_adder_BUFG |                 |                         |               37 |            109 |
+|  u_tx/pix_clk   |                 |                         |               49 |            121 |
++-----------------+-----------------+-------------------------+------------------+----------------+
+
+
