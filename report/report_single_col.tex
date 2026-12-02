@@ -20,10 +20,11 @@
 \renewcommand{\headrulewidth}{0.4pt}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
 \raggedbottom
+\emergencystretch=1.5em
 \interlinepenalty=10000\clubpenalty=10000\widowpenalty=10000\predisplaypenalty=10000
-\renewcommand{\topfraction}{0.85}\renewcommand{\bottomfraction}{0.85}\renewcommand{\textfraction}{0.07}
-\renewcommand{\floatpagefraction}{0.75}
-\setcounter{totalnumber}{6}\setcounter{topnumber}{4}\setcounter{bottomnumber}{4}
+\renewcommand{\topfraction}{0.75}\renewcommand{\bottomfraction}{0.45}\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.65}
+\setcounter{totalnumber}{4}\setcounter{topnumber}{3}\setcounter{bottomnumber}{1}
 \onehalfspacing
 \begin{document}
 \raggedbottom
@@ -136,25 +137,28 @@ Ms3n1 q qb gnd gnd CMOSN W=2.9700e-06 L=1.8000e-07
 \end{scriptsize}
 \end{minipage}\par\medskip
 
+\FloatBarrier
 \subsection{Q3. Simulating each block}
 Each gate is driven through two inverters and loads the $20\lambda/10\lambda$ inverter. Its inputs walk through every single-input change from every state, and delay is taken from the input's 50\% point to the output's \emph{last} 50\% crossing, so a glitch cannot make a delay look short. Every gate gave the right output for every input (Table~\ref{tab:gates}). The whole adder gave the right sum for all 512 input combinations, twice (1024 vectors, 0 errors), and the flip-flop takes D on each rising edge only (Fig.~\ref{fig:pre}).
 
-\begin{figure}[htbp]\centering\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/figures_gate_inv_x1_schematic.png}\\[1pt]{\scriptsize (a) Inverter}\end{minipage}
+\begin{figure}[tbp]\centering\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.17\textheight,keepaspectratio]{tex_figures/figures_gate_inv_x1_schematic.png}\\[1pt]{\scriptsize (a) Inverter}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/figures_gate_nand2_x1_schematic.png}\\[1pt]{\scriptsize (b) NAND2}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.17\textheight,keepaspectratio]{tex_figures/figures_gate_nand2_x1_schematic.png}\\[1pt]{\scriptsize (b) NAND2}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/figures_gate_nor2_x1_schematic.png}\\[1pt]{\scriptsize (c) NOR2}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.17\textheight,keepaspectratio]{tex_figures/figures_gate_nor2_x1_schematic.png}\\[1pt]{\scriptsize (c) NOR2}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/figures_gate_aoi21_x1_schematic.png}\\[1pt]{\scriptsize (d) AOI21}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.17\textheight,keepaspectratio]{tex_figures/figures_gate_aoi21_x1_schematic.png}\\[1pt]{\scriptsize (d) AOI21}\end{minipage}
 \par\medskip
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/figures_gate_oai21_x1_schematic.png}\\[1pt]{\scriptsize (e) OAI21}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.17\textheight,keepaspectratio]{tex_figures/figures_gate_oai21_x1_schematic.png}\\[1pt]{\scriptsize (e) OAI21}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/figures_gate_xor_tg6_x1_schematic.png}\\[1pt]{\scriptsize (f) TG6 XOR (sum)}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.17\textheight,keepaspectratio]{tex_figures/figures_gate_xor_tg6_x1_schematic.png}\\[1pt]{\scriptsize (f) TG6 XOR (sum)}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/figures_dff_schematic.png}\\[1pt]{\scriptsize (g) TSPC: clk, D, Q}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.17\textheight,keepaspectratio]{tex_figures/figures_dff_schematic.png}\\[1pt]{\scriptsize (g) TSPC: clk, D, Q}\end{minipage}
 \par\medskip\caption{\label{fig:pre}Pre-layout NGSPICE plots: inputs at the top, the output at the bottom.}\end{figure}
 
+\FloatBarrier
 \subsection{Q4. Flip-flop setup, hold and clock-to-Q}
+\begin{samepage}
 The flip-flop is measured at the load it really drives, 43.98\,fF (the busiest adder input, including its wire), for both data values~\cite{stoj}:
 \begin{itemize}
 \item \textbf{Clock-to-Q}: rising clock (50\%) to Q (50\%), with D set up long before.
@@ -162,6 +166,7 @@ The flip-flop is measured at the load it really drives, 43.98\,fF (the busiest a
 \item \textbf{Hold}: the earliest D can change after the edge without disturbing Q (no glitch above 10\% of $V_{DD}$).
 \end{itemize}
 A negative value means D may change that long after (setup) or before (hold) the edge.
+\end{samepage}
 
 \begin{table}[htbp]\centering\footnotesize
 \caption{TSPC timing, pre-layout ($C_L$ = 43.98 fF)}
@@ -179,52 +184,53 @@ $t_{hold}$ & 34.0 & 41.0 & 41.0 \\
 \end{adjustbox}
 \end{table}
 
-\begin{figure}[htbp]\centering\includegraphics[width=0.75\textwidth,height=0.26\textheight,keepaspectratio]{tex_figures/figures_dff_sweep.png}\caption{Clock-to-Q and D-to-Q against the D-to-clock time (schematic); setup is where clock-to-Q has grown 10\%.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.75\textwidth,height=0.25\textheight,keepaspectratio]{tex_figures/figures_dff_sweep.png}\caption{Clock-to-Q and D-to-Q against the D-to-clock time (schematic); setup is where clock-to-Q has grown 10\%.}\end{figure}
 
+\FloatBarrier
 \subsection{Q5. Layout of each block, and post-layout comparison}
 Every cell is 136$\lambda$ tall with shared rails, so cells abut in rows. Each gate is drawn from its own netlist with one vertical poly line per input on an Euler path through both networks, so neighbouring transistors share diffusion. Cells use metal 1 and 2; between cells each net is one metal 4 track with metal 3 drops, running over the cells. Every layout has 0 DRC errors (also when flattened) and matches its schematic in LVS (Table~\ref{tab:lay}). Each layout was then extracted in MAGIC (\texttt{extract all}, then \texttt{ext2spice} with no capacitance threshold), which adds every junction and wire capacitance; the extracted netlist was put through exactly the same single-input test as in Q3, with the same drivers and load, so the pre- and post-layout columns of Table~\ref{tab:gates} differ only by the layout.
 
-\begin{figure}[htbp]\centering\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/screenshots_inv_x1_expanded.png}\\[1pt]{\scriptsize (a) Inverter}\end{minipage}
+\begin{figure}[tbp]\centering\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.16\textheight,keepaspectratio]{tex_figures/screenshots_inv_x1_expanded.png}\\[1pt]{\scriptsize (a) Inverter}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/screenshots_nand2_x1_expanded.png}\\[1pt]{\scriptsize (b) NAND2}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.16\textheight,keepaspectratio]{tex_figures/screenshots_nand2_x1_expanded.png}\\[1pt]{\scriptsize (b) NAND2}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/screenshots_nor2_x1_expanded.png}\\[1pt]{\scriptsize (c) NOR2}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.16\textheight,keepaspectratio]{tex_figures/screenshots_nor2_x1_expanded.png}\\[1pt]{\scriptsize (c) NOR2}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/screenshots_aoi21_x1_expanded.png}\\[1pt]{\scriptsize (d) AOI21}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.16\textheight,keepaspectratio]{tex_figures/screenshots_aoi21_x1_expanded.png}\\[1pt]{\scriptsize (d) AOI21}\end{minipage}
 \par\medskip
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/screenshots_oai21_x1_expanded.png}\\[1pt]{\scriptsize (e) OAI21}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.16\textheight,keepaspectratio]{tex_figures/screenshots_oai21_x1_expanded.png}\\[1pt]{\scriptsize (e) OAI21}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/screenshots_xor_tg6_x1_expanded.png}\\[1pt]{\scriptsize (f) TG6 XOR}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.16\textheight,keepaspectratio]{tex_figures/screenshots_xor_tg6_x1_expanded.png}\\[1pt]{\scriptsize (f) TG6 XOR}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/screenshots_dff_tspc_opt_expanded.png}\\[1pt]{\scriptsize (g) TSPC flip-flop}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.16\textheight,keepaspectratio]{tex_figures/screenshots_dff_tspc_opt_expanded.png}\\[1pt]{\scriptsize (g) TSPC flip-flop}\end{minipage}
 \par\medskip\caption{MAGIC layouts of the cells (DRC = 0 in every window).}\end{figure}
 
-\begin{figure}[htbp]\centering\begin{minipage}[t]{0.317\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/screenshots_pg4_cells.png}\\[1pt]{\scriptsize (a) P/G block, cell view}\end{minipage}
+\begin{figure}[tbp]\centering\begin{minipage}[t]{0.317\linewidth}\centering\includegraphics[width=\linewidth,height=0.16\textheight,keepaspectratio]{tex_figures/screenshots_pg4_cells.png}\\[1pt]{\scriptsize (a) P/G block, cell view}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.317\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/screenshots_cla4_cells.png}\\[1pt]{\scriptsize (b) Carry block, cell view}\end{minipage}
+\begin{minipage}[t]{0.317\linewidth}\centering\includegraphics[width=\linewidth,height=0.16\textheight,keepaspectratio]{tex_figures/screenshots_cla4_cells.png}\\[1pt]{\scriptsize (b) Carry block, cell view}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.317\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/screenshots_sum4_cells.png}\\[1pt]{\scriptsize (c) Sum block, cell view}\end{minipage}
+\begin{minipage}[t]{0.317\linewidth}\centering\includegraphics[width=\linewidth,height=0.16\textheight,keepaspectratio]{tex_figures/screenshots_sum4_cells.png}\\[1pt]{\scriptsize (c) Sum block, cell view}\end{minipage}
 \par\medskip
-\begin{minipage}[t]{0.317\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/screenshots_pg4_expanded.png}\\[1pt]{\scriptsize (d) P/G block, expanded}\end{minipage}
+\begin{minipage}[t]{0.317\linewidth}\centering\includegraphics[width=\linewidth,height=0.16\textheight,keepaspectratio]{tex_figures/screenshots_pg4_expanded.png}\\[1pt]{\scriptsize (d) P/G block, expanded}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.317\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/screenshots_cla4_expanded.png}\\[1pt]{\scriptsize (e) Carry block, expanded}\end{minipage}
+\begin{minipage}[t]{0.317\linewidth}\centering\includegraphics[width=\linewidth,height=0.16\textheight,keepaspectratio]{tex_figures/screenshots_cla4_expanded.png}\\[1pt]{\scriptsize (e) Carry block, expanded}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.317\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/screenshots_sum4_expanded.png}\\[1pt]{\scriptsize (f) Sum block, expanded}\end{minipage}
+\begin{minipage}[t]{0.317\linewidth}\centering\includegraphics[width=\linewidth,height=0.16\textheight,keepaspectratio]{tex_figures/screenshots_sum4_expanded.png}\\[1pt]{\scriptsize (f) Sum block, expanded}\end{minipage}
 \par\medskip\caption{MAGIC layouts of the three blocks, one row each: cell view (top) and expanded (bottom).}\end{figure}
 
-\begin{figure}[htbp]\centering\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/figures_gate_inv_x1_post-layout.png}\\[1pt]{\scriptsize (a) Inverter}\end{minipage}
+\begin{figure}[tbp]\centering\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.17\textheight,keepaspectratio]{tex_figures/figures_gate_inv_x1_post-layout.png}\\[1pt]{\scriptsize (a) Inverter}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/figures_gate_nand2_x1_post-layout.png}\\[1pt]{\scriptsize (b) NAND2}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.17\textheight,keepaspectratio]{tex_figures/figures_gate_nand2_x1_post-layout.png}\\[1pt]{\scriptsize (b) NAND2}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/figures_gate_nor2_x1_post-layout.png}\\[1pt]{\scriptsize (c) NOR2}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.17\textheight,keepaspectratio]{tex_figures/figures_gate_nor2_x1_post-layout.png}\\[1pt]{\scriptsize (c) NOR2}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/figures_gate_aoi21_x1_post-layout.png}\\[1pt]{\scriptsize (d) AOI21}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.17\textheight,keepaspectratio]{tex_figures/figures_gate_aoi21_x1_post-layout.png}\\[1pt]{\scriptsize (d) AOI21}\end{minipage}
 \par\medskip
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/figures_gate_oai21_x1_post-layout.png}\\[1pt]{\scriptsize (e) OAI21}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.17\textheight,keepaspectratio]{tex_figures/figures_gate_oai21_x1_post-layout.png}\\[1pt]{\scriptsize (e) OAI21}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/figures_gate_xor_tg6_x1_post-layout.png}\\[1pt]{\scriptsize (f) TG6 XOR (sum)}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.17\textheight,keepaspectratio]{tex_figures/figures_gate_xor_tg6_x1_post-layout.png}\\[1pt]{\scriptsize (f) TG6 XOR (sum)}\end{minipage}
 \hfill
-\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{tex_figures/figures_dff_post-layout.png}\\[1pt]{\scriptsize (g) TSPC: clk, D, Q}\end{minipage}
+\begin{minipage}[t]{0.235\linewidth}\centering\includegraphics[width=\linewidth,height=0.17\textheight,keepaspectratio]{tex_figures/figures_dff_post-layout.png}\\[1pt]{\scriptsize (g) TSPC: clk, D, Q}\end{minipage}
 \par\medskip\caption{Post-layout NGSPICE plots on the same inputs as the pre-layout plots.}\end{figure}
 
 \begin{table}[htbp]\centering\scriptsize
