@@ -1,13 +1,14 @@
-# FPGA Implementation (Part III)
+# Part III: Verilog & FPGA Implementation
 
-This folder clubs together all Verilog HDL, testbenches, board wrappers, constraints, and Vivado `.xpr` projects for the **Real Digital Boolean Board** (`xc7s50csga324-1`, 100 MHz clock), covering both **Part I (4-bit Carry-Lookahead Adder)** and **Part II (8-bit SIMD Reconfigurable Adder)**.
+This folder contains all Verilog HDL, testbenches, simulation logs, annotated waveforms, board wrappers, constraints, Vivado `.xpr` projects, synthesized schematics, and hardware captures for the **Real Digital Boolean Board** (`xc7s50csga324-1`, 100 MHz clock), covering both **Part I (4-bit Carry-Lookahead Adder)** and **Part II (8-bit SIMD Reconfigurable Adder)**.
 
 ## Directory Structure
 
 | Folder | Contents |
 |---|---|
-| `vivado_projects/` | Complete Vivado 2019.2 `.xpr` projects (RTL, constraints, board wrappers, HDMI scope, and `fpga_simd_hdmi_top` bitstream/reports) |
 | `Verilog/` | Behavioral Verilog RTL (`cla4`, `cla4_reg`, `simd8`, `simd8_reg`), 7-segment Boolean Board tops, exhaustive Icarus Verilog testbenches (265,293 checks, 0 errors), simulation logs, annotated waveform PNGs, and Vivado Tcl build scripts |
+| `vivado_projects/` | Complete Vivado 2019.2 `.xpr` projects (RTL, constraints, board wrappers, HDMI scope, and `fpga_simd_hdmi_top` bitstream/reports) |
+| `Hardware_Captures/` | Selected Boolean Board & HDMI rolling-scope captures (`fpga_cla4_*`, `fpga_simd_mode0_*`, `fpga_simd_mode1_*`) and Vivado post-synthesis schematics (`fpga_cla4_top_schematic.pdf`, `fpga_simd_top_schematic.pdf`) |
 
 ## Vivado Projects (`vivado_projects/`)
 
@@ -24,7 +25,7 @@ All four projects target `xc7s50csga324-1` and include self-contained sources an
 
 See [Verilog/README.md](Verilog/README.md) for full details on the behavioral RTL, 7-segment display board tops, test vectors, and Vivado batch Tcl scripts (`scripts/create_project.tcl`, `scripts/build.tcl`).
 
-To re-run all Icarus Verilog testbenches from `FPGA-Implementation/Verilog/`:
+To re-run all Icarus Verilog testbenches from `Part-3/Verilog/`:
 
 ```bash
 bash scripts/run_sim.sh

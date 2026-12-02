@@ -8,17 +8,18 @@ VLSI Design Course Project implementing a registered 4-bit Carry-Lookahead Adder
 |---|---|
 | `4-bit-Carry-Lookahead-Adder/` | **Part I:** MAGIC layouts (`Logic_Gates/`, `D_Flip_Flop/`, `Intermediate_Blocks/`, `Full_Layout/`, `screenshots/`, `layout_summary.json`), pre/post-layout NGSPICE netlists (`NGSPICE/`), `Technology Files/`, and `MAGIC/generator/` experiment runners |
 | `8-bit-SIMD-Reconfigurable-Adder/` | **Part II:** MAGIC layouts (`Logic_Gates/`, `D_Flip_Flop/`, `Intermediate_Blocks/`, `Full_Layout/`, `screenshots/`, `layout_summary.json`), pre/post-layout NGSPICE netlists (`NGSPICE/`), `Technology Files/`, and `MAGIC/generator/` experiment runners |
-| `FPGA-Implementation/` | **Part III:** `Verilog/` (behavioral RTL, 7-segment Boolean Board tops, constraints, Icarus Verilog testbenches, logs, waveform plots, Tcl build scripts) and `vivado_projects/` (all four Vivado 2019.2 `.xpr` projects, including the routed `fpga_simd_hdmi_top.bit` bitstream) |
+| `Part-3/` | **Part III:** `Verilog/` (behavioral RTL, 7-segment Boolean Board tops, constraints, Icarus Verilog testbenches, logs, waveform plots, Tcl build scripts), `vivado_projects/` (all four Vivado 2019.2 `.xpr` projects, including `fpga_simd_hdmi_top` reports/bitstream), and `Hardware_Captures/` (selected Boolean Board & HDMI scope captures and synthesized schematics) |
 | `presentation/` | Final evaluation slides (`finalEval.pdf`, `finalEval_handout.pdf`, LaTeX source, and figures) |
-| `report/` | LaTeX source (`report.tex`) and `tex_figures/` for editing and rebuilding `Project_Report.pdf` |
-| `Project_Report.pdf` | Final project report (`15` pages, compiled from `report/report.tex`) |
+| `Project_Report.pdf` | Final two-column IEEE project report (`17` pages) |
+| `Project_Report_Single_Column.pdf` | Clean single-column, 1.5-spaced project report (`27` pages) |
 | `Course_project.pdf` | Course project specification |
+| `dump/` | Auxiliary working files (`report/` LaTeX sources & figures, `guide/` HTML pages, `fpga_photos/` raw `.HEIC` captures) |
 
 ## Circuit & Architecture Highlights
 
 - **4-bit CLA (`adder4`, `cla4_reg`):** Prefix carry tree with OR-type transmit ($t_i = a_i + b_i$), unit-sized NAND2 / NOR2 / AOI21 / OAI21 front-end gates, transmission-gate XOR (`xor_tg6_x1`) sums, and an optimised TSPC D flip-flop (`dff_tspc_opt`).
 - **8-bit SIMD Adder (`simd8`, `reg_simd8`):** Two `adder4` blocks coupled through a carry-gating cell (`cin_hi = cout_lo & ~SIMD_MODE`), operating as one 8-bit adder in mode `0` or two independent 4-bit adders in mode `1`, compared against a directly wired baseline (`base8`, `reg_base8`) and a static-mode variant (`reg_simdnm8`).
-- **FPGA & HDMI Visualizer (`FPGA-Implementation/`):** Behavioral RTL verified across 265,293 Icarus Verilog checks (0 errors) plus four Vivado 2019.2 `.xpr` projects (`fpga_cla4_top`, `fpga_cla4_hdmi_top`, `fpga_simd_top`, `fpga_simd_hdmi_top`) driving Boolean Board switches/LEDs, 4 trigger/control probes, dedicated DSO PMOD outputs (5 pins `{cout, sum[3:0]}` for 4-bit CLA; 9 pins `{cout1, sum[7:0]}` for 8-bit SIMD), and a 640×480 @ 60 Hz DVI-D rolling scope.
+- **FPGA & HDMI Visualizer (`Part-3/`):** Behavioral RTL verified across 265,293 Icarus Verilog checks (0 errors) plus four Vivado 2019.2 `.xpr` projects (`fpga_cla4_top`, `fpga_cla4_hdmi_top`, `fpga_simd_top`, `fpga_simd_hdmi_top`) driving Boolean Board switches/LEDs, 4 trigger/control probes, dedicated DSO PMOD outputs (5 pins `{cout, sum[3:0]}` for 4-bit CLA; 9 pins `{cout1, sum[7:0]}` for 8-bit SIMD), and a 640×480 @ 60 Hz DVI-D rolling scope.
 
 ## Post-Layout Results (TSMC 180 nm)
 
@@ -70,10 +71,10 @@ cd 8-bit-SIMD-Reconfigurable-Adder/MAGIC/generator && DISPLAY=:6 ./run_measure.s
 
 ### Part III (Verilog Simulation & Vivado Projects)
 
-Run all Icarus Verilog testbenches (results logged to `FPGA-Implementation/Verilog/sim_logs/`):
+Run all Icarus Verilog testbenches (results logged to `Part-3/Verilog/sim_logs/`):
 
 ```bash
-bash FPGA-Implementation/Verilog/scripts/run_sim.sh
+bash Part-3/Verilog/scripts/run_sim.sh
 ```
 
-Open any of the four Vivado 2019.2 `.xpr` projects under `FPGA-Implementation/vivado_projects/` (`fpga_cla4_top`, `fpga_cla4_hdmi_top`, `fpga_simd_top`, `fpga_simd_hdmi_top`) — see [FPGA-Implementation/README.md](FPGA-Implementation/README.md) for board controls, probe pinouts, and batch Tcl instructions.
+Open any of the four Vivado 2019.2 `.xpr` projects under `Part-3/vivado_projects/` (`fpga_cla4_top`, `fpga_cla4_hdmi_top`, `fpga_simd_top`, `fpga_simd_hdmi_top`) — see [Part-3/README.md](Part-3/README.md) for board controls, probe pinouts, hardware captures, and batch Tcl instructions.
