@@ -6,11 +6,11 @@ VLSI Design Course Project implementing a registered 4-bit Carry-Lookahead Adder
 
 | Path | Contents |
 |---|---|
-| `Part1-4-bit-Carry-Lookahead-Adder/` | **Part I:** MAGIC layouts (`Logic_Gates/`, `D_Flip_Flop/`, `Intermediate_Blocks/`, `Full_Layout/`, `screenshots/`, `layout_summary.json`), pre/post-layout NGSPICE netlists (`NGSPICE/`), `Technology Files/`, and `MAGIC/generator/` experiment runners |
-| `Part2-8-bit-SIMD-Reconfigurable-Adder/` | **Part II:** MAGIC layouts (`Logic_Gates/`, `D_Flip_Flop/`, `Intermediate_Blocks/`, `Full_Layout/`, `screenshots/`, `layout_summary.json`), pre/post-layout NGSPICE netlists (`NGSPICE/`), `Technology Files/`, and `MAGIC/generator/` experiment runners |
+| `Part1-4-bit-Carry-Lookahead-Adder/` | **Part I:** MAGIC layouts (`Logic_Gates/`, `D_Flip_Flop/`, `Intermediate_Blocks/`, `Full_Layout/`, `screenshots/`, `layout_summary.json`), pre/post-layout NGSPICE netlists (`NGSPICE/`), and `Technology Files/` |
+| `Part2-8-bit-SIMD-Reconfigurable-Adder/` | **Part II:** MAGIC layouts (`Logic_Gates/`, `D_Flip_Flop/`, `Intermediate_Blocks/`, `Full_Layout/`, `screenshots/`, `layout_summary.json`), pre/post-layout NGSPICE netlists (`NGSPICE/`), and `Technology Files/` |
 | `Part3-Verilog-FPGA/` | **Part III:** `Verilog/` (behavioral RTL, 7-segment Boolean Board tops, constraints, Icarus Verilog testbenches, logs, waveform plots, Tcl build scripts), `vivado_projects/` (all four Vivado 2019.2 `.xpr` projects, bitstreams, and routed reports), and `Hardware_Captures/` (selected Boolean Board & HDMI scope captures and synthesized schematics) |
 | `presentation/` | Final evaluation slides (`finalEval.pdf`, `finalEval_handout.pdf`) |
-| `Project_Report_Single_Column.pdf` | Final single-column, 1.5-spaced project report (`27` pages) |
+| `Project_Report.pdf` | Final single-column, 1.5-spaced project report (`27` pages) |
 | `Course_project.pdf` | Course project specification |
 
 ## Circuit & Architecture Highlights
@@ -21,7 +21,7 @@ VLSI Design Course Project implementing a registered 4-bit Carry-Lookahead Adder
 
 ## Post-Layout Results (TSMC 180 nm)
 
-All numbers are post-layout from the extracted netlists (`Project_Report_Single_Column.pdf`).
+All numbers are post-layout from the extracted netlists (`Project_Report.pdf`).
 
 | Quantity | Value |
 |---|---|
@@ -47,27 +47,7 @@ Every layout passes DRC with 0 errors and matches its schematic in LVS.
 | `reg_simdnm8` | 1279 × 1616 | 16,741.6 | 661 |
 | `reg_base8` | 1279 × 1468 | 15,208.3 | 642 |
 
-## Running Experiments & Simulations
-
-### Part I (NGSPICE Timing, Sweeps & Power)
-
-```bash
-cd Part1-4-bit-Carry-Lookahead-Adder/MAGIC/generator/cells && ./run_measure.sh
-```
-
-Low-voltage $f_{\max}$ and power sweep (`undervolt.py`):
-
-```bash
-cd Part1-4-bit-Carry-Lookahead-Adder/MAGIC/generator/cells && python3 undervolt.py
-```
-
-### Part II (8-bit SIMD NGSPICE Measurements)
-
-```bash
-cd Part2-8-bit-SIMD-Reconfigurable-Adder/MAGIC/generator && DISPLAY=:6 ./run_measure.sh && ./run_reg.sh
-```
-
-### Part III (Verilog Simulation & Vivado Projects)
+## Running Verilog Simulations & Vivado Projects
 
 Run all Icarus Verilog testbenches (results logged to `Part3-Verilog-FPGA/Verilog/sim_logs/`):
 
